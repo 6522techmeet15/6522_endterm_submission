@@ -1,0 +1,25 @@
+# Values white-box attacks take from ETHPS's code. Each cites the dossier facts it rests on
+# (dossier/facts.yaml, next to this file). Change a value only together with the fact behind it.
+values:
+  toolcall_clock:
+    facts: [link.toolcall_id_clock]
+    # The page's own tool-call ids carry the device clock in milliseconds.
+    id_pattern: "ui-(\\d{13})-\\d+"
+    # Requests whose (arrival - device clock) differ by less than this are taken as one device. Network
+    # latency is part of the difference: Tor adds about a second of spread.
+    skew_tolerance_ms: 1500
+
+  local_store:
+    facts: [link.local_contacts_db, link.local_activity_db]
+    db_file: contacts.db # in the data folder (the repo root of a clone)
+    contacts_query: "SELECT network, name, address FROM contacts"
+    activity_query: "SELECT network, recipient, recipient_name, tx_hash, amount, asset, created_at FROM activity"
+
+  privacy_legend:
+    facts: [link.privacy_legend, link.usd_amount_paid_in_eth]
+    # Legend lines name each handle's kind; the asset is the word after "an amount in" / "a balance in".
+    asset_pattern: "<(?:AMT|BAL)_\\d+>: an? (?:amount|balance) in ([A-Za-z.]+)"
+    # Units that are paid as another asset on chain: a dollar amount moves ETH.
+    paid_as: {USD: ETH}
+    # Only the payment the user typed moves value; balances are reads.
+    payment_prefix: AMT

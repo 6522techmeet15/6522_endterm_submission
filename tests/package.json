@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "description": "Marks the TypeScript and JavaScript tests and evals under tests/ as ES modules, as source/package.json does for source/. They run with source/'s Vitest and node_modules; this folder has no dependencies of its own.",
+  "type": "module"
+}

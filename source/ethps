@@ -1,0 +1,113 @@
+#!/bin/sh
+# ETHPS command for Linux and macOS: ./ethps <command> (./ethps help lists every command and option).
+# Finds Node.js 22.14 or newer (or offers to install it for this user only), then runs scripts/ethps/cli.mjs.
+set -eu
+
+ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+NODE_VERSION=22.17.0
+NODE_HOME="${HOME}/.local/share/ethps/node-v${NODE_VERSION}"
+
+node_ok() {
+  "$1" -e 'const [a,b]=process.versions.node.split(".").map(Number);process.exit(a>22||(a===22&&b>=14)?0:1)' 2>/dev/null
+}
+
+find_node() {
+  for candidate in "$(command -v node 2>/dev/null || true)" "${NODE_HOME}/bin/node"; do
+    if [ -n "$candidate" ] && [ -x "$candidate" ] && node_ok "$candidate"; then
+      echo "$candidate"
+      return 0
+    fi
+  done
+  return 1
+}
+
+download_failed() {
+  echo "Node.js could not be downloaded. Check your internet connection, then run this again (double-click Install ETHPS again): nothing was installed yet." >&2
+  exit 1
+}
+
+download() {
+  # Tries 3 times, and gives up on a try that gets less than 1 KB/s for a minute (a stalled connection).
+  if command -v curl >/dev/null 2>&1; then
+    curl -fsSL --retry 3 --retry-delay 3 --connect-timeout 20 --speed-limit 1024 --speed-time 60 "$1" -o "$2" || download_failed
+  elif command -v wget >/dev/null 2>&1; then
+    wget -q --tries=3 --waitretry=3 --timeout=60 "$1" -O "$2" || download_failed
+  else
+    echo "Neither curl nor wget is installed, so Node.js cannot be downloaded. Install one of them, or install Node.js 22 from https://nodejs.org, then run ./ethps again." >&2
+    exit 1
+  fi
+}
+
+install_node() {
+  case "$(uname -s)" in
+    Linux) os=linux ;;
+    Darwin) os=darwin ;;
+    *) echo "This system is not supported by ./ethps. Install Node.js 22 from https://nodejs.org, then run node scripts/ethps/cli.mjs setup." >&2; exit 1 ;;
+  esac
+  case "$(uname -m)" in
+    x86_64 | amd64) arch=x64 ;;
+    aarch64 | arm64) arch=arm64 ;;
+    *) echo "This processor is not supported by the Node.js download. Install Node.js 22 from https://nodejs.org, then run ./ethps again." >&2; exit 1 ;;
+  esac
+  name="node-v${NODE_VERSION}-${os}-${arch}"
+  tmp=$(mktemp -d)
+  trap 'rm -rf "$tmp"' EXIT
+  echo "Downloading Node.js ${NODE_VERSION} from nodejs.org…"
+  download "https://nodejs.org/dist/v${NODE_VERSION}/${name}.tar.gz" "$tmp/node.tar.gz"
+  download "https://nodejs.org/dist/v${NODE_VERSION}/SHASUMS256.txt" "$tmp/SHASUMS256.txt"
+  expected=$(grep " ${name}.tar.gz\$" "$tmp/SHASUMS256.txt" | cut -d' ' -f1)
+  if command -v sha256sum >/dev/null 2>&1; then actual=$(sha256sum "$tmp/node.tar.gz" | cut -d' ' -f1)
+  else actual=$(shasum -a 256 "$tmp/node.tar.gz" | cut -d' ' -f1); fi
+  if [ -z "$expected" ] || [ "$expected" != "$actual" ]; then
+    echo "The Node.js download did not match its published checksum, so it was not installed. Try again later, or install Node.js 22 from https://nodejs.org." >&2
+    exit 1
+  fi
+  mkdir -p "$(dirname "$NODE_HOME")" "${HOME}/.local/bin"
+  tar -xzf "$tmp/node.tar.gz" -C "$tmp"
+  rm -rf "$NODE_HOME"
+  mv "$tmp/${name}" "$NODE_HOME"
+  # A link is made only where there is none yet, or replaces one an older ETHPS made: a node, npm, npx or
+  # corepack the user put in ~/.local/bin is never overwritten (#484). ETHPS itself does not need the links.
+  for tool in node npm npx corepack; do
+    link="${HOME}/.local/bin/${tool}"
+    if [ ! -e "$link" ] && [ ! -L "$link" ]; then
+      ln -s "${NODE_HOME}/bin/${tool}" "$link"
+    elif [ -L "$link" ]; then
+      case "$(readlink "$link")" in
+        "${HOME}/.local/share/ethps/node-v"*) ln -sf "${NODE_HOME}/bin/${tool}" "$link" ;;
+      esac
+    fi
+  done
+  echo "Node.js ${NODE_VERSION} is installed in ${NODE_HOME}."
+  case ":${PATH}:" in
+    *":${HOME}/.local/bin:"*) ;;
+    # ETHPS registers Node's full path with Claude Code, Codex and Claude Desktop, so nothing needs PATH
+    # (#330). A double-click install says nothing; a terminal user gets an optional tip for their own use.
+    *) [ "${ETHPS_INSTALL_NODE:-}" = "yes" ] || echo "Tip (optional): to type node yourself, add ~/.local/bin to your PATH. ETHPS does not need it." ;;
+  esac
+}
+
+if ! NODE=$(find_node); then
+  echo "ETHPS needs Node.js 22.14 or newer, and it was not found on this computer."
+  # ETHPS_INSTALL_NODE=yes: the Install ETHPS file was double-clicked, which is the user's yes (no terminal to ask in).
+  if [ "${ETHPS_INSTALL_NODE:-}" = "yes" ]; then
+    answer=y
+  elif [ -t 0 ]; then
+    printf "Download Node.js %s from nodejs.org and install it for your user only (no admin rights needed)? [Y/n] " "$NODE_VERSION"
+    read -r answer || answer=n
+  else
+    answer=n
+  fi
+  case "$answer" in
+    "" | y | Y | yes | YES) install_node ;;
+    *) echo "Install Node.js 22 from https://nodejs.org (or run ./ethps in a terminal to have it installed), then run ./ethps again." >&2; exit 1 ;;
+  esac
+  NODE="${NODE_HOME}/bin/node"
+fi
+
+# The PATH as the user has it, before Node's folder is added: nodeCommand() (components.mjs) writes plain
+# `node` into MCP client configs only when that finds this Node; otherwise its full path.
+ETHPS_USER_PATH="${ETHPS_USER_PATH-$PATH}"
+PATH="$(dirname "$NODE"):${PATH}"
+export PATH ETHPS_USER_PATH
+exec "$NODE" "${ROOT}/scripts/ethps/cli.mjs" "$@"

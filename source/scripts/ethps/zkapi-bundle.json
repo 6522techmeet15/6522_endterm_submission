@@ -1,0 +1,60 @@
+{
+  "_comment": "The zkAPI client ETHPS installs for the zkapi model on Sepolia (scripts/ethps/zkapi-client.mjs). Made by scripts/zkapi-local/bundle.sh, published on this repository's release `tag`; setup checks every file against these hashes. Change them only together with a new release.",
+  "tag": "zkapi-client-6fb229a-r2",
+  "zkapi_commit": "6fb229af085f3156b5f25466c20de605cdcac476",
+  "network": "sepolia",
+  "deployment": "zkapi-native-eth-sepolia-leaf-v4-20261020",
+  "platforms": {
+    "darwin-arm64": {
+      "asset": "ethps-zkapi-client-darwin-arm64.tar.gz",
+      "files": {
+        "LICENSE": "93f998678a6b27b6d536cdcfdce49c5839b9f8f157d2245359fc98b69fade90c",
+        "setup/Bn254PoseidonRuntime.sol": "5571596516094418daef50ed9eff5abc76810a6bcc690456d852b1818d63c204",
+        "setup/Groth16ProofAdapter.sol": "4071647b7d2e0ae6623efc4400ffa865eb1130aea8155e4e0fbe8aada9bafe01",
+        "setup/README.md": "874e7a14839c553fb13455b11ccf7a105efbefe2c39052a636dc290f28df4eeb",
+        "setup/manifest.json": "64e865c5cd991a5c32109e2f5e207f9a2d672f9b29520ec0f8c10d21a67fb579",
+        "setup/poseidon-runtime.json": "143a917cb7f9cb334f521c079a2fedd76fe89f3c5d0d2b446de1fd12699dfb63",
+        "setup/request.pk": "fb5f0ec0908b29aa5a3ba75c5cefda70ca0bc1d68da031c4a21ef63c0806af87",
+        "setup/request.vk": "95ea85413634f40b44314b8d9a0c2a79281c7a868eec13308fbe07dc1d0a8bd3",
+        "setup/withdrawal.pk": "c04e0368a85378c268b68c9c18764b0d1f86bac98fb21d69e6e80918ce2e486f",
+        "setup/withdrawal.vk": "e46aa4951efa23b3fc5cb63b2d7ee9184cc28ef12d52d1ed82121f7ab4c9401f",
+        "zkapi-clientd": "0f295f574080227f29e5ed8810118b7dee6b4e2ba336c00ce9906ceb75321089",
+        "zkapi-walletd": "01372dee0c55b299e0203493317e705bee214978846ccaa4ffb54af9d1a255dc"
+      }
+    },
+    "darwin-x64": {
+      "asset": "ethps-zkapi-client-darwin-x64.tar.gz",
+      "files": {
+        "LICENSE": "93f998678a6b27b6d536cdcfdce49c5839b9f8f157d2245359fc98b69fade90c",
+        "setup/Bn254PoseidonRuntime.sol": "5571596516094418daef50ed9eff5abc76810a6bcc690456d852b1818d63c204",
+        "setup/Groth16ProofAdapter.sol": "4071647b7d2e0ae6623efc4400ffa865eb1130aea8155e4e0fbe8aada9bafe01",
+        "setup/README.md": "874e7a14839c553fb13455b11ccf7a105efbefe2c39052a636dc290f28df4eeb",
+        "setup/manifest.json": "64e865c5cd991a5c32109e2f5e207f9a2d672f9b29520ec0f8c10d21a67fb579",
+        "setup/poseidon-runtime.json": "143a917cb7f9cb334f521c079a2fedd76fe89f3c5d0d2b446de1fd12699dfb63",
+        "setup/request.pk": "fb5f0ec0908b29aa5a3ba75c5cefda70ca0bc1d68da031c4a21ef63c0806af87",
+        "setup/request.vk": "95ea85413634f40b44314b8d9a0c2a79281c7a868eec13308fbe07dc1d0a8bd3",
+        "setup/withdrawal.pk": "c04e0368a85378c268b68c9c18764b0d1f86bac98fb21d69e6e80918ce2e486f",
+        "setup/withdrawal.vk": "e46aa4951efa23b3fc5cb63b2d7ee9184cc28ef12d52d1ed82121f7ab4c9401f",
+        "zkapi-clientd": "959b2a4e77b117932ade8a995682c427467c389a36d9a95f898a852e682f1410",
+        "zkapi-walletd": "9c19df24e2dfa3f6107b1c50a4056efe77db1dda3d00f2623adfcf20f9235e74"
+      }
+    },
+    "linux-x64": {
+      "asset": "ethps-zkapi-client-linux-x64.tar.gz",
+      "files": {
+        "LICENSE": "93f998678a6b27b6d536cdcfdce49c5839b9f8f157d2245359fc98b69fade90c",
+        "setup/Bn254PoseidonRuntime.sol": "5571596516094418daef50ed9eff5abc76810a6bcc690456d852b1818d63c204",
+        "setup/Groth16ProofAdapter.sol": "4071647b7d2e0ae6623efc4400ffa865eb1130aea8155e4e0fbe8aada9bafe01",
+        "setup/README.md": "874e7a14839c553fb13455b11ccf7a105efbefe2c39052a636dc290f28df4eeb",
+        "setup/manifest.json": "64e865c5cd991a5c32109e2f5e207f9a2d672f9b29520ec0f8c10d21a67fb579",
+        "setup/poseidon-runtime.json": "143a917cb7f9cb334f521c079a2fedd76fe89f3c5d0d2b446de1fd12699dfb63",
+        "setup/request.pk": "fb5f0ec0908b29aa5a3ba75c5cefda70ca0bc1d68da031c4a21ef63c0806af87",
+        "setup/request.vk": "95ea85413634f40b44314b8d9a0c2a79281c7a868eec13308fbe07dc1d0a8bd3",
+        "setup/withdrawal.pk": "c04e0368a85378c268b68c9c18764b0d1f86bac98fb21d69e6e80918ce2e486f",
+        "setup/withdrawal.vk": "e46aa4951efa23b3fc5cb63b2d7ee9184cc28ef12d52d1ed82121f7ab4c9401f",
+        "zkapi-clientd": "8a8ea358b16d55a0b02b6687c42d93bec3f825a4f1c271b79d2c80b2a014e153",
+        "zkapi-walletd": "d404b3b8329a047782381aac2093ca140a253104745f2ecfcc25ebe58529c3b0"
+      }
+    }
+  }
+}

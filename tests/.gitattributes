@@ -1,0 +1,3 @@
+# The web-defense baseline fingerprints the corpus and its generator (source/.../web_defense/corpus.py)
+# byte for byte: keep the corpus LF on every OS.
+malicious_external_content/web_injection/corpus/**/*.json text eol=lf

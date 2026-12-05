@@ -1,0 +1,20 @@
+diff --git a/src/viewer/svutil.cpp b/src/viewer/svutil.cpp
+index 3acce98..9268b5d 100644
+--- a/src/viewer/svutil.cpp
++++ b/src/viewer/svutil.cpp
+@@ -35,6 +35,7 @@
+ #include <thread> // for std::this_thread
+ #include <vector>
+ 
++#ifndef GRAPHICS_DISABLED // the networked viewer only: WASI has no sockets
+ #ifdef _WIN32
+ #  pragma comment(lib, "Ws2_32.lib")
+ #  include <winsock2.h> // for fd_set, send, ..
+@@ -52,6 +53,7 @@
+ #  endif
+ #  include <unistd.h>
+ #endif
++#endif // !GRAPHICS_DISABLED
+ 
+ #if defined(_WIN32) && !defined(__GNUC__)
+ #  define strtok_r(str, delim, saveptr) strtok_s(str, delim, saveptr)

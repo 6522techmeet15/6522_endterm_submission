@@ -1,0 +1,10 @@
+.venv
+.tools
+.superpowers
+runs
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+.env
+cases/generated
+plugins/*/.venv

@@ -1,0 +1,6 @@
+#!/bin/sh
+# After a pull or merge: reminders for follow-up work that the merged code still needs
+# (prints only, never blocks). See scripts/repo/check-followups.mjs.
+command -v node >/dev/null 2>&1 || exit 0
+node "$(cd "$(dirname "$0")/.." && pwd)/scripts/repo/check-followups.mjs" || true
+exit 0

@@ -1,0 +1,11 @@
+{
+  "name": "helloworld",
+  "owner": { "name": "helloWorld team" },
+  "plugins": [
+    {
+      "name": "helloworld",
+      "source": "./",
+      "description": "ETHPS wallet assistant (MCP server in apps/mcp)."
+    }
+  ]
+}

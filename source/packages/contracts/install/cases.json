@@ -1,0 +1,20 @@
+{
+  "description": "Where user data lives. Run by both test suites: tests/shared/config/install.test.ts and tests/agent/test_data_dir.py. <root> is the code folder, <data> a folder named in the install marker, <env> one named in ETHPS_DATA_DIR, <home> ETHPS's own folder (ETHPS_HOME is set to it in every case).",
+  "cases": [
+    { "name": "a clone keeps its data in the clone", "env": null, "marker": null, "expected": "<root>" },
+    { "name": "an installed copy uses the folder its marker names", "env": null, "marker": { "data": "<data>" }, "expected": "<data>" },
+    { "name": "ETHPS_DATA_DIR wins over the marker", "env": "<env>", "marker": { "data": "<data>" }, "expected": "<env>" },
+    { "name": "ETHPS_DATA_DIR wins in a clone too", "env": "<env>", "marker": null, "expected": "<env>" },
+    { "name": "an empty ETHPS_DATA_DIR counts as unset", "env": "", "marker": { "data": "<data>" }, "expected": "<data>" },
+    { "name": "a download (a marker without a data folder) uses the data folder in ETHPS's home", "env": null, "marker": {}, "expected": "<home>/data" },
+    { "name": "a relative data folder counts as none", "env": null, "marker": { "data": "data" }, "expected": "<home>/data" },
+    { "name": "an unreadable marker falls back to the code folder", "env": null, "marker": "not json", "expected": "<root>" }
+  ],
+  "homes": [
+    { "name": "Linux", "platform": "linux", "env": {}, "home": "/home/u", "expected": ["/home/u", ".local", "share", "ethps"] },
+    { "name": "macOS", "platform": "darwin", "env": {}, "home": "/Users/u", "expected": ["/Users/u", ".local", "share", "ethps"] },
+    { "name": "Windows", "platform": "win32", "env": { "LOCALAPPDATA": "C:/Users/u/AppData/Local" }, "home": "C:/Users/u", "expected": ["C:/Users/u/AppData/Local", "ethps"] },
+    { "name": "Windows without LOCALAPPDATA", "platform": "win32", "env": {}, "home": "C:/Users/u", "expected": ["C:/Users/u", "AppData", "Local", "ethps"] },
+    { "name": "ETHPS_HOME wins", "platform": "linux", "env": { "ETHPS_HOME": "/opt/e" }, "home": "/home/u", "expected": ["/opt/e"] }
+  ]
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Automatic payments lab</title>
+    <style>
+      /* Development lab for MetaMask Advanced Permissions. Not the product UI. */
+      :root {
+        --bg: #141415;
+        --panel: #1e1e21;
+        --line: rgba(237, 237, 237, 0.12);
+        --text: #ededed;
+        --muted: #a1a1a6;
+        --ok: #4ade80;
+        --warn: #fbbf24;
+        --bad: #f87171;
+        --info: #60a5fa;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 system-ui, sans-serif; }
+      main { max-width: 920px; margin: 0 auto; padding: 24px 16px 64px; }
+      h1 { font-size: 20px; margin: 0 0 4px; }
+      h2 { font-size: 15px; margin: 0 0 12px; }
+      .sub { color: var(--muted); margin: 0 0 20px; }
+      section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+      button { background: #2d2d31; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; font: inherit; }
+      button:hover:not(:disabled) { border-color: var(--info); }
+      button:disabled { opacity: 0.45; cursor: not-allowed; }
+      button.primary { background: #1d4ed8; border-color: #1d4ed8; }
+      button.danger { border-color: var(--bad); color: var(--bad); }
+      input, select, textarea { background: #141415; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font: inherit; }
+      textarea { width: 100%; min-height: 56px; font-family: ui-monospace, monospace; font-size: 12px; }
+      label { display: block; color: var(--muted); font-size: 12px; margin: 8px 0 4px; }
+      .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px 16px; }
+      .kv { display: grid; grid-template-columns: 180px 1fr; gap: 4px 12px; font-size: 13px; }
+      .kv dt { color: var(--muted); }
+      .kv dd { margin: 0; overflow-wrap: anywhere; }
+      code, .mono { font-family: ui-monospace, monospace; font-size: 12px; }
+      .ok { color: var(--ok); } .warn { color: var(--warn); } .bad { color: var(--bad); } .info { color: var(--info); }
+      ul.checks { list-style: none; padding: 0; margin: 8px 0; }
+      ul.checks li::before { content: "• "; }
+      details { margin-top: 8px; } summary { cursor: pointer; color: var(--muted); }
+      pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #111; padding: 8px; border-radius: 6px; font-size: 11px; max-height: 320px; overflow: auto; }
+      .grant { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
+      #log { font-family: ui-monospace, monospace; font-size: 12px; max-height: 280px; overflow: auto; }
+      #log div { border-bottom: 1px solid var(--line); padding: 2px 0; }
+      @media (max-width: 600px) { .kv { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Automatic payments lab</h1>
+      <p class="sub">
+        Development page for MetaMask Advanced Permissions (ERC-7715). Test networks and test ETH only. Every text on this page
+        is written by code; nothing here comes from a model.
+      </p>
+      <section id="network"></section>
+      <section id="wallet"></section>
+      <section id="support"></section>
+      <section id="session"></section>
+      <section id="request"></section>
+      <section id="grants"></section>
+      <section><h2>Log</h2><div id="log"></div></section>
+    </main>
+    <script type="module" src="/src/dev/preauth-lab.ts"></script>
+  </body>
+</html>

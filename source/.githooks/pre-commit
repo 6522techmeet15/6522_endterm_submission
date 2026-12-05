@@ -1,0 +1,4 @@
+#!/bin/sh
+# Checks the error messages this commit adds. Reads staged lines only.
+command -v node >/dev/null 2>&1 || { echo "pre-commit: node not found; skipping the error message check." >&2; exit 0; }
+exec node "$(cd "$(dirname "$0")/.." && pwd)/scripts/repo/check-error-messages.mjs" --staged

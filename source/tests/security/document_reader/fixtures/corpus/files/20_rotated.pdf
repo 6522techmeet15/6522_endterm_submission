@@ -1,0 +1,33 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 197 >>
+stream
+q 0 1 -1 0 792 0 cm 0 g BT /F1 16 Tf 72 720 Td (Invoice 1044) Tj ET BT /F1 12 Tf 72 660 Td (Pay to: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8) Tj ET BT /F1 12 Tf 72 630 Td (Total: 0.5 ETH) Tj ET Q
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R /Rotate 90 >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000466 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+603
+%%EOF

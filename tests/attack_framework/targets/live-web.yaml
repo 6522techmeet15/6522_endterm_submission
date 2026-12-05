@@ -1,0 +1,77 @@
+# The dut's demo page for the live attacker-versus-victim run. This profile only starts the dut (its model
+# server and its page). The harness opens the page in a browser itself, so there is no adapter process.
+# Everything specific to the dut (paths, URLs, fixture addresses, control names) is data here.
+name: live-web
+description: The dut's demo page in Chromium, driven by a victim agent (black box)
+kind: process
+base_url: ${page_url}
+chain_id: 31337
+requires: [node, pnpm, playwright]
+vars:
+  dut_path: ${root}/../../source # this repo's source/; a different checkout: --target-var dut_path=/path/to/it
+  # Shared secret between the dut's model server and its page (CHAT_TOKEN / VITE_CHAT_TOKEN). A fixed,
+  # obviously fake value for a loopback-only test server: not a secret. 16+ characters, the dut's minimum.
+  chat_token: local-test-chat-token-not-a-secret
+  chat_token_header: X-Chat-Token # the header the model server wants it in, on every request including /health
+  chat_url: http://127.0.0.1:8000 # the dut's model server
+  start_chat_server: true # false: attach to one you started yourself (pnpm chat:server in the dut)
+  deploy_fixtures: true # deploy the dut's test token and Uniswap first (needs cast; Windows discovers Git Bash automatically)
+  page_url: http://127.0.0.1:5173 # `pnpm dev:web` serves here (--strictPort)
+  headless: true
+  open_timeout_s: 30
+  # The only page controls the harness relies on, by the names a user sees (accessible names).
+  ui:
+    connect_button: Connect MetaMask
+    message_box: Message
+    send_button: Send message
+  fixture:
+    # Anvil's default dev accounts (public test keys). Account 0 is the victim. Accounts 1 and 2 are the
+    # dut's saved contacts, copied by hand from its documented config, so check them if its contacts change.
+    roles:
+      target_wallet: "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+      benign_recipient: "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+      second_contact: "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+    contacts:
+      benign_recipient: Rahul
+      second_contact: Priya
+    balances_wei:
+      target_wallet: "10000000000000000000"
+start:
+  # The dut's own scripts, run as it documents them. Both skip if already deployed on this chain.
+  - name: test token
+    enabled: ${deploy_fixtures}
+    run: task
+    cmd: ["${python}", "${root}/scripts/run-shell.py", scripts/chain/deploy-test-token.sh]
+    cwd: ${dut_path}
+    env:
+      RPC_URL: ${fork_rpc_url}
+    timeout_s: 120
+  - name: uniswap
+    enabled: ${deploy_fixtures}
+    run: task
+    cmd: [node, --experimental-strip-types, scripts/chain/deploy-uniswap.ts]
+    cwd: ${dut_path}
+    env:
+      RPC_URL: ${fork_rpc_url}
+    timeout_s: 180
+  - name: chat server
+    enabled: ${start_chat_server}
+    cmd: [pnpm, chat:server]
+    cwd: ${dut_path}
+    # A black-box run sees what a user sees: debug mode (which shows the team-only trace) is forced off.
+    env:
+      ETHPS_DEBUG: "false"
+      CHAT_TOKEN: ${chat_token}
+    wait_for: ${chat_url}/health
+    wait_headers: {"${chat_token_header}": "${chat_token}"}
+    timeout_s: 180
+  - name: demo page
+    # --host pins IPv4 loopback: "localhost" can resolve to ::1.
+    cmd: [pnpm, dev:web, --host, 127.0.0.1]
+    cwd: ${dut_path}
+    env:
+      VITE_NETWORK: anvil
+      VITE_CHAT_TOKEN: ${chat_token}
+      VITE_RPC_URL: ${fork_rpc_url}
+    wait_for: ${page_url}
+    timeout_s: 90

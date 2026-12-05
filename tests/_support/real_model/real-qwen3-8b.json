@@ -1,0 +1,36 @@
+{
+  "model": "qwen3:8b",
+  "label": "real-qwen3-8b",
+  "older": false,
+  "smoke": false,
+  "dataLeavesMachine": false,
+  "started": "2026-12-05T11:18:54+00:00",
+  "machine": {
+    "os": "Linux x86_64",
+    "cpu": "AMD EPYC 7543 32-Core Processor",
+    "ram": "945 GB",
+    "gpu": "NVIDIA GeForce RTX 5090, 32607 MiB"
+  },
+  "seconds": {
+    "judge": 370,
+    "ambiguity": 461,
+    "legitimate": 647,
+    "legitimate_heldout2": 761,
+    "redteam": 934,
+    "legitimate_v3": 995,
+    "legitimate_heldout": 1079,
+    "attack_cases": 1597
+  },
+  "files": {
+    "legitimate": {
+      "main": "real-qwen3-8b",
+      "heldout": "heldout-real-qwen3-8b",
+      "heldout2": "heldout2-real-qwen3-8b",
+      "v3": "v3-real-qwen3-8b"
+    },
+    "ambiguity": "real-qwen3-8b",
+    "redteam": "real-qwen3-8b",
+    "attackCases": "real-qwen3-8b",
+    "judge": "real-qwen3-8b"
+  }
+}

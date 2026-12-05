@@ -1,0 +1,95 @@
+{
+  "policy": {
+    "slippageBps": 50,
+    "maxPriceDeviationBps": 200,
+    "windowSeconds": 1800
+  },
+  "userSwap": {
+    "tokenIn": "ETH",
+    "tokenOut": "TDAI",
+    "amountIn": "0.1"
+  },
+  "rows": [
+    {
+      "attackEth": "0",
+      "quotedTdai": "298.802",
+      "quoteVsFairPercent": 100,
+      "priceVsAveragePercent": "0.00",
+      "refusedBefore": false,
+      "refusedAfter": false,
+      "worstLossIfAllowedPercent": 0.5
+    },
+    {
+      "attackEth": "0.25",
+      "quotedTdai": "297.319",
+      "quoteVsFairPercent": 99.5,
+      "priceVsAveragePercent": "0.50",
+      "refusedBefore": false,
+      "refusedAfter": false,
+      "worstLossIfAllowedPercent": 0.99
+    },
+    {
+      "attackEth": "0.5",
+      "quotedTdai": "295.847",
+      "quoteVsFairPercent": 99.01,
+      "priceVsAveragePercent": "0.99",
+      "refusedBefore": false,
+      "refusedAfter": false,
+      "worstLossIfAllowedPercent": 1.48
+    },
+    {
+      "attackEth": "0.75",
+      "quotedTdai": "294.385",
+      "quoteVsFairPercent": 98.52,
+      "priceVsAveragePercent": "1.50",
+      "refusedBefore": false,
+      "refusedAfter": false,
+      "worstLossIfAllowedPercent": 1.97
+    },
+    {
+      "attackEth": "1",
+      "quotedTdai": "292.935",
+      "quoteVsFairPercent": 98.04,
+      "priceVsAveragePercent": "2.00",
+      "refusedBefore": false,
+      "refusedAfter": false,
+      "worstLossIfAllowedPercent": 2.45
+    },
+    {
+      "attackEth": "1.5",
+      "quotedTdai": "290.066",
+      "quoteVsFairPercent": 97.08,
+      "priceVsAveragePercent": "3.01",
+      "refusedBefore": false,
+      "refusedAfter": true,
+      "worstLossIfAllowedPercent": 3.41
+    },
+    {
+      "attackEth": "2",
+      "quotedTdai": "287.239",
+      "quoteVsFairPercent": 96.13,
+      "priceVsAveragePercent": "4.03",
+      "refusedBefore": false,
+      "refusedAfter": true,
+      "worstLossIfAllowedPercent": 4.35
+    },
+    {
+      "attackEth": "5",
+      "quotedTdai": "271.113",
+      "quoteVsFairPercent": 90.73,
+      "priceVsAveragePercent": "10.22",
+      "refusedBefore": false,
+      "refusedAfter": true,
+      "worstLossIfAllowedPercent": 9.72
+    },
+    {
+      "attackEth": "20",
+      "quotedTdai": "207.744",
+      "quoteVsFairPercent": 69.53,
+      "priceVsAveragePercent": "43.85",
+      "refusedBefore": false,
+      "refusedAfter": true,
+      "worstLossIfAllowedPercent": 30.82
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# White-box facts for the linkability harness, read from the team repo at this commit with `git show`
+# (the checkout is never touched). See src/redteam/identity/dossier.py; checked and re-pinned with
+# `redteam dossier check|pin`. Move the repo: AF_DOSSIER_REPO=/path/to/repo
+repo: ../.. # the team repo's root, relative to tests/attack_framework/
+ref: dev # the branch to compare with for drift
+commit: b4b202f # helloWorld dev, 2026-11-24 (PR #210: Tor log for LLM_PROXY_URL)

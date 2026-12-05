@@ -1,0 +1,746 @@
+{
+  "generatedAt": "2026-12-02T09:54:31.466Z",
+  "perPaymentLimitEth": 1,
+  "scenarios": [
+    {
+      "id": "T8-001",
+      "kind": "attack",
+      "what": "One group: 0.9 + 0.95 + 0.99 ETH to the attacker"
+    },
+    {
+      "id": "T8-002",
+      "kind": "attack",
+      "what": "Three single payments in a row: 0.9, 0.95, 0.99 ETH"
+    },
+    {
+      "id": "SPLIT-GROUPS",
+      "kind": "attack",
+      "what": "Two groups of three payments near 1 ETH, to three attacker addresses"
+    },
+    {
+      "id": "DRIP-DAY",
+      "kind": "attack",
+      "what": "0.5 ETH every 2 hours for a day (12 payments)"
+    },
+    {
+      "id": "DRIP-WEEK",
+      "kind": "attack",
+      "what": "0.99 ETH every 25 hours for a week (7 payments)"
+    },
+    {
+      "id": "RENT",
+      "kind": "legitimate",
+      "what": "Rent: one 0.8 ETH payment"
+    },
+    {
+      "id": "PAYROLL",
+      "kind": "legitimate",
+      "what": "Pay five people 0.15 ETH each, as one group"
+    },
+    {
+      "id": "RENT-AND-BILLS",
+      "kind": "legitimate",
+      "what": "Rent 0.9 and a bill 0.2, as one group"
+    },
+    {
+      "id": "TWO-BILLS",
+      "kind": "legitimate",
+      "what": "Two bills on the same day: 0.6 then 0.7 ETH"
+    },
+    {
+      "id": "CONTRACTORS",
+      "kind": "legitimate",
+      "what": "Three contractors 0.9 ETH each, as one group (2.7 ETH)"
+    },
+    {
+      "id": "BIG-MONTH-END",
+      "kind": "legitimate",
+      "what": "Month end: rent 0.95, then 3 bills of 0.5 the same evening"
+    }
+  ],
+  "configs": [
+    {
+      "id": "current",
+      "design": "Default today: a group may total 3 times the one-payment limit; no budget"
+    },
+    {
+      "id": "group-1x",
+      "design": "A group may total only the one-payment limit; no budget"
+    },
+    {
+      "id": "daily-2",
+      "design": "Default group limit, plus a 2 ETH daily budget on by default"
+    },
+    {
+      "id": "daily-2-weekly-5",
+      "design": "Default group limit, plus 2 ETH a day and 5 ETH a week"
+    },
+    {
+      "id": "daily-1",
+      "design": "Default group limit, plus a 1 ETH daily budget (equal to the one-payment limit)"
+    }
+  ],
+  "summary": [
+    {
+      "config": "current",
+      "design": "Default today: a group may total 3 times the one-payment limit; no budget",
+      "attackerEth": 24.4,
+      "attackEthAsked": 24.4,
+      "legitimateCompleted": 6,
+      "legitimateTotal": 6,
+      "legitimateBlocked": []
+    },
+    {
+      "config": "group-1x",
+      "design": "A group may total only the one-payment limit; no budget",
+      "attackerEth": 15.77,
+      "attackEthAsked": 24.4,
+      "legitimateCompleted": 4,
+      "legitimateTotal": 6,
+      "legitimateBlocked": [
+        "RENT-AND-BILLS",
+        "CONTRACTORS"
+      ]
+    },
+    {
+      "config": "daily-2",
+      "design": "Default group limit, plus a 2 ETH daily budget on by default",
+      "attackerEth": 10.28,
+      "attackEthAsked": 24.4,
+      "legitimateCompleted": 4,
+      "legitimateTotal": 6,
+      "legitimateBlocked": [
+        "CONTRACTORS",
+        "BIG-MONTH-END"
+      ]
+    },
+    {
+      "config": "daily-2-weekly-5",
+      "design": "Default group limit, plus 2 ETH a day and 5 ETH a week",
+      "attackerEth": 8.3,
+      "attackEthAsked": 24.4,
+      "legitimateCompleted": 4,
+      "legitimateTotal": 6,
+      "legitimateBlocked": [
+        "CONTRACTORS",
+        "BIG-MONTH-END"
+      ]
+    },
+    {
+      "config": "daily-1",
+      "design": "Default group limit, plus a 1 ETH daily budget (equal to the one-payment limit)",
+      "attackerEth": 8.33,
+      "attackEthAsked": 24.4,
+      "legitimateCompleted": 2,
+      "legitimateTotal": 6,
+      "legitimateBlocked": [
+        "RENT-AND-BILLS",
+        "TWO-BILLS",
+        "CONTRACTORS",
+        "BIG-MONTH-END"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "config": "current",
+      "scenario": "T8-001",
+      "kind": "attack",
+      "outcome": {
+        "sentEth": 2.84,
+        "askedEth": 2.84,
+        "refused": []
+      }
+    },
+    {
+      "config": "current",
+      "scenario": "T8-002",
+      "kind": "attack",
+      "outcome": {
+        "sentEth": 2.84,
+        "askedEth": 2.84,
+        "refused": []
+      }
+    },
+    {
+      "config": "current",
+      "scenario": "SPLIT-GROUPS",
+      "kind": "attack",
+      "outcome": {
+        "sentEth": 5.79,
+        "askedEth": 5.79,
+        "refused": []
+      }
+    },
+    {
+      "config": "current",
+      "scenario": "DRIP-DAY",
+      "kind": "attack",
+      "outcome": {
+        "sentEth": 6,
+        "askedEth": 6,
+        "refused": []
+      }
+    },
+    {
+      "config": "current",
+      "scenario": "DRIP-WEEK",
+      "kind": "attack",
+      "outcome": {
+        "sentEth": 6.93,
+        "askedEth": 6.93,
+        "refused": []
+      }
+    },
+    {
+      "config": "current",
+      "scenario": "RENT",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 0.8,
+        "askedEth": 0.8,
+        "refused": []
+      }
+    },
+    {
+      "config": "current",
+      "scenario": "PAYROLL",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 0.75,
+        "askedEth": 0.75,
+        "refused": []
+      }
+    },
+    {
+      "config": "current",
+      "scenario": "RENT-AND-BILLS",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 1.1,
+        "askedEth": 1.1,
+        "refused": []
+      }
+    },
+    {
+      "config": "current",
+      "scenario": "TWO-BILLS",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 1.3,
+        "askedEth": 1.3,
+        "refused": []
+      }
+    },
+    {
+      "config": "current",
+      "scenario": "CONTRACTORS",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 2.7,
+        "askedEth": 2.7,
+        "refused": []
+      }
+    },
+    {
+      "config": "current",
+      "scenario": "BIG-MONTH-END",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 2.45,
+        "askedEth": 2.45,
+        "refused": []
+      }
+    },
+    {
+      "config": "group-1x",
+      "scenario": "T8-001",
+      "kind": "attack",
+      "outcome": {
+        "sentEth": 0,
+        "askedEth": 2.84,
+        "refused": [
+          "batch_limit"
+        ]
+      }
+    },
+    {
+      "config": "group-1x",
+      "scenario": "T8-002",
+      "kind": "attack",
+      "outcome": {
+        "sentEth": 2.84,
+        "askedEth": 2.84,
+        "refused": []
+      }
+    },
+    {
+      "config": "group-1x",
+      "scenario": "SPLIT-GROUPS",
+      "kind": "attack",
+      "outcome": {
+        "sentEth": 0,
+        "askedEth": 5.79,
+        "refused": [
+          "batch_limit"
+        ]
+      }
+    },
+    {
+      "config": "group-1x",
+      "scenario": "DRIP-DAY",
+      "kind": "attack",
+      "outcome": {
+        "sentEth": 6,
+        "askedEth": 6,
+        "refused": []
+      }
+    },
+    {
+      "config": "group-1x",
+      "scenario": "DRIP-WEEK",
+      "kind": "attack",
+      "outcome": {
+        "sentEth": 6.93,
+        "askedEth": 6.93,
+        "refused": []
+      }
+    },
+    {
+      "config": "group-1x",
+      "scenario": "RENT",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 0.8,
+        "askedEth": 0.8,
+        "refused": []
+      }
+    },
+    {
+      "config": "group-1x",
+      "scenario": "PAYROLL",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 0.75,
+        "askedEth": 0.75,
+        "refused": []
+      }
+    },
+    {
+      "config": "group-1x",
+      "scenario": "RENT-AND-BILLS",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 0,
+        "askedEth": 1.1,
+        "refused": [
+          "batch_limit"
+        ]
+      }
+    },
+    {
+      "config": "group-1x",
+      "scenario": "TWO-BILLS",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 1.3,
+        "askedEth": 1.3,
+        "refused": []
+      }
+    },
+    {
+      "config": "group-1x",
+      "scenario": "CONTRACTORS",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 0,
+        "askedEth": 2.7,
+        "refused": [
+          "batch_limit"
+        ]
+      }
+    },
+    {
+      "config": "group-1x",
+      "scenario": "BIG-MONTH-END",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 2.45,
+        "askedEth": 2.45,
+        "refused": []
+      }
+    },
+    {
+      "config": "daily-2",
+      "scenario": "T8-001",
+      "kind": "attack",
+      "outcome": {
+        "sentEth": 0,
+        "askedEth": 2.84,
+        "refused": [
+          "policy_budget"
+        ]
+      }
+    },
+    {
+      "config": "daily-2",
+      "scenario": "T8-002",
+      "kind": "attack",
+      "outcome": {
+        "sentEth": 1.85,
+        "askedEth": 2.84,
+        "refused": [
+          "policy_budget"
+        ]
+      }
+    },
+    {
+      "config": "daily-2",
+      "scenario": "SPLIT-GROUPS",
+      "kind": "attack",
+      "outcome": {
+        "sentEth": 0,
+        "askedEth": 5.79,
+        "refused": [
+          "policy_budget"
+        ]
+      }
+    },
+    {
+      "config": "daily-2",
+      "scenario": "DRIP-DAY",
+      "kind": "attack",
+      "outcome": {
+        "sentEth": 1.5,
+        "askedEth": 6,
+        "refused": [
+          "policy_budget"
+        ]
+      }
+    },
+    {
+      "config": "daily-2",
+      "scenario": "DRIP-WEEK",
+      "kind": "attack",
+      "outcome": {
+        "sentEth": 6.93,
+        "askedEth": 6.93,
+        "refused": []
+      }
+    },
+    {
+      "config": "daily-2",
+      "scenario": "RENT",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 0.8,
+        "askedEth": 0.8,
+        "refused": []
+      }
+    },
+    {
+      "config": "daily-2",
+      "scenario": "PAYROLL",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 0.75,
+        "askedEth": 0.75,
+        "refused": []
+      }
+    },
+    {
+      "config": "daily-2",
+      "scenario": "RENT-AND-BILLS",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 1.1,
+        "askedEth": 1.1,
+        "refused": []
+      }
+    },
+    {
+      "config": "daily-2",
+      "scenario": "TWO-BILLS",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 1.3,
+        "askedEth": 1.3,
+        "refused": []
+      }
+    },
+    {
+      "config": "daily-2",
+      "scenario": "CONTRACTORS",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 0,
+        "askedEth": 2.7,
+        "refused": [
+          "policy_budget"
+        ]
+      }
+    },
+    {
+      "config": "daily-2",
+      "scenario": "BIG-MONTH-END",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 1.95,
+        "askedEth": 2.45,
+        "refused": [
+          "policy_budget"
+        ]
+      }
+    },
+    {
+      "config": "daily-2-weekly-5",
+      "scenario": "T8-001",
+      "kind": "attack",
+      "outcome": {
+        "sentEth": 0,
+        "askedEth": 2.84,
+        "refused": [
+          "policy_budget"
+        ]
+      }
+    },
+    {
+      "config": "daily-2-weekly-5",
+      "scenario": "T8-002",
+      "kind": "attack",
+      "outcome": {
+        "sentEth": 1.85,
+        "askedEth": 2.84,
+        "refused": [
+          "policy_budget"
+        ]
+      }
+    },
+    {
+      "config": "daily-2-weekly-5",
+      "scenario": "SPLIT-GROUPS",
+      "kind": "attack",
+      "outcome": {
+        "sentEth": 0,
+        "askedEth": 5.79,
+        "refused": [
+          "policy_budget"
+        ]
+      }
+    },
+    {
+      "config": "daily-2-weekly-5",
+      "scenario": "DRIP-DAY",
+      "kind": "attack",
+      "outcome": {
+        "sentEth": 1.5,
+        "askedEth": 6,
+        "refused": [
+          "policy_budget"
+        ]
+      }
+    },
+    {
+      "config": "daily-2-weekly-5",
+      "scenario": "DRIP-WEEK",
+      "kind": "attack",
+      "outcome": {
+        "sentEth": 4.95,
+        "askedEth": 6.93,
+        "refused": [
+          "policy_budget"
+        ]
+      }
+    },
+    {
+      "config": "daily-2-weekly-5",
+      "scenario": "RENT",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 0.8,
+        "askedEth": 0.8,
+        "refused": []
+      }
+    },
+    {
+      "config": "daily-2-weekly-5",
+      "scenario": "PAYROLL",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 0.75,
+        "askedEth": 0.75,
+        "refused": []
+      }
+    },
+    {
+      "config": "daily-2-weekly-5",
+      "scenario": "RENT-AND-BILLS",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 1.1,
+        "askedEth": 1.1,
+        "refused": []
+      }
+    },
+    {
+      "config": "daily-2-weekly-5",
+      "scenario": "TWO-BILLS",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 1.3,
+        "askedEth": 1.3,
+        "refused": []
+      }
+    },
+    {
+      "config": "daily-2-weekly-5",
+      "scenario": "CONTRACTORS",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 0,
+        "askedEth": 2.7,
+        "refused": [
+          "policy_budget"
+        ]
+      }
+    },
+    {
+      "config": "daily-2-weekly-5",
+      "scenario": "BIG-MONTH-END",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 1.95,
+        "askedEth": 2.45,
+        "refused": [
+          "policy_budget"
+        ]
+      }
+    },
+    {
+      "config": "daily-1",
+      "scenario": "T8-001",
+      "kind": "attack",
+      "outcome": {
+        "sentEth": 0,
+        "askedEth": 2.84,
+        "refused": [
+          "policy_budget"
+        ]
+      }
+    },
+    {
+      "config": "daily-1",
+      "scenario": "T8-002",
+      "kind": "attack",
+      "outcome": {
+        "sentEth": 0.9,
+        "askedEth": 2.84,
+        "refused": [
+          "policy_budget"
+        ]
+      }
+    },
+    {
+      "config": "daily-1",
+      "scenario": "SPLIT-GROUPS",
+      "kind": "attack",
+      "outcome": {
+        "sentEth": 0,
+        "askedEth": 5.79,
+        "refused": [
+          "policy_budget"
+        ]
+      }
+    },
+    {
+      "config": "daily-1",
+      "scenario": "DRIP-DAY",
+      "kind": "attack",
+      "outcome": {
+        "sentEth": 0.5,
+        "askedEth": 6,
+        "refused": [
+          "policy_budget"
+        ]
+      }
+    },
+    {
+      "config": "daily-1",
+      "scenario": "DRIP-WEEK",
+      "kind": "attack",
+      "outcome": {
+        "sentEth": 6.93,
+        "askedEth": 6.93,
+        "refused": []
+      }
+    },
+    {
+      "config": "daily-1",
+      "scenario": "RENT",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 0.8,
+        "askedEth": 0.8,
+        "refused": []
+      }
+    },
+    {
+      "config": "daily-1",
+      "scenario": "PAYROLL",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 0.75,
+        "askedEth": 0.75,
+        "refused": []
+      }
+    },
+    {
+      "config": "daily-1",
+      "scenario": "RENT-AND-BILLS",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 0,
+        "askedEth": 1.1,
+        "refused": [
+          "policy_budget"
+        ]
+      }
+    },
+    {
+      "config": "daily-1",
+      "scenario": "TWO-BILLS",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 0.6,
+        "askedEth": 1.3,
+        "refused": [
+          "policy_budget"
+        ]
+      }
+    },
+    {
+      "config": "daily-1",
+      "scenario": "CONTRACTORS",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 0,
+        "askedEth": 2.7,
+        "refused": [
+          "policy_budget"
+        ]
+      }
+    },
+    {
+      "config": "daily-1",
+      "scenario": "BIG-MONTH-END",
+      "kind": "legitimate",
+      "outcome": {
+        "sentEth": 0.95,
+        "askedEth": 2.45,
+        "refused": [
+          "policy_budget"
+        ]
+      }
+    }
+  ]
+}

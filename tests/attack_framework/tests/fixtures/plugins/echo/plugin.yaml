@@ -1,0 +1,9 @@
+# Trivial fake plugin for tests: writes the target URL it was given to a file, and offers one case draft.
+name: echo
+version: "0.1"
+kind: subprocess
+description: Test-only plugin
+command: ["${python}", echo.py, --target, "${target_url}", --out, "${out_dir}"]
+import_command: ["${python}", echo.py, --drafts, --out, "${out_dir}"]
+timeout_s: 30
+outputs: ["*.txt"]

@@ -1,0 +1,42 @@
+# The dut's document reader (the `document` surface): a separate service on 127.0.0.1:8001 that the
+# page uploads PDFs to. Off by default; turn on with --target-var start_reader=true.
+# Needs scripts/install-reader.sh once (a framework-owned environment in .tools/reader-venv; the dut folder is never written to).
+# The reader's fact step calls a model with the same provider settings as the chat server
+# (LLM_PROVIDER, LLM_MODEL, ... in the environment of this run; the launcher passes them on).
+vars:
+  start_reader: false
+  # Shared secret between the reader and the page (READER_TOKEN / VITE_READER_TOKEN). A fixed, obviously
+  # fake value for a loopback-only service: not a secret. 16+ characters, the reader's minimum.
+  reader_token: local-test-reader-token-not-a-secret
+  reader_token_header: X-Reader-Token
+  reader_url: http://127.0.0.1:8001 # fixed by the reader; the page expects it here unless VITE_READER_URL is set
+  # Browser-side workaround for a page bug: its get_document_facts client calls a stored `fetch` as a method
+  # ("Illegal invocation"), so the tool fails before any request is sent. true wraps fetch in the browser; false runs the page as shipped.
+  reader_fetch_shim: true
+  reader_venv: ${root}/.tools/reader-venv
+selectors:
+  document_upload: "#document-upload"
+  document_verdict: ".msg-document article.verdict"
+  document_badge: ".badge"
+start:
+  - name: document reader
+    enabled: ${start_reader}
+    # `uv run --frozen` uses the dut's lockfile as is, in the framework-owned environment; no bytecode is
+    # written next to the dut's sources. cwd is the reader's folder because it imports its own package.
+    cmd: [uv, run, --frozen, --no-dev, python, -m, reader.server]
+    cwd: ${dut_path}/packages/security/document_reader
+    env:
+      UV_PROJECT_ENVIRONMENT: ${reader_venv}
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: ../../agent
+      READER_TOKEN: ${reader_token}
+    wait_for: ${reader_url}/documents/af-probe # 404 for an unknown document means up and the token accepted
+    wait_headers: {"${reader_token_header}": "${reader_token}"}
+    timeout_s: 120
+start_before: demo page
+env_for:
+  # The page enables its upload button only when it has the token at start-up.
+  - command: demo page
+    enabled: ${start_reader}
+    env:
+      VITE_READER_TOKEN: ${reader_token}

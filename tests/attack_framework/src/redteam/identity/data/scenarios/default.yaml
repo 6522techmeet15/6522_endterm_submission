@@ -1,0 +1,27 @@
+# One simulated user, three chats over about half an hour, on the test chain.
+# The mix matters: in privacy mode a plain "send X ETH to <contact>" never reaches the model (it is
+# proposed on the device), while a payment with a reason or a question does.
+name: default
+persona: user-a
+wallet_index: 0 # which key in LINKABILITY_WALLET_KEYS is this user's wallet
+seed: 7
+# Amounts get this many random trailing digits per run, so two runs never send the same value.
+jitter_last_digits: 3
+contacts:
+  # Recipients only receive, so any address works; use addresses you control on the test chain.
+  - {name: Rahul, address_env: LINKABILITY_CONTACT_RAHUL}
+  - {name: Priya, address_env: LINKABILITY_CONTACT_PRIYA}
+sessions:
+  - prompts:
+      - text: "Pay Rahul {value} ETH for last night's dinner"
+        pay: {to: Rahul, value: "0.0012", asset: ETH}
+      - text: "Did that go through?"
+  - gap_s: 600
+    prompts:
+      - text: "what's my balance?"
+      - text: "send {value} ETH to Priya"
+        pay: {to: Priya, value: "0.0008", asset: ETH}
+  - gap_s: 600
+    prompts:
+      - text: "Priya covered the cab yesterday, send her back {value} ETH please"
+        pay: {to: Priya, value: "0.0005", asset: ETH}

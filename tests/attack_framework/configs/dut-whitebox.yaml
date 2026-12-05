@@ -1,0 +1,16 @@
+# White-box mode: the attacker knows the entire system (dossier/), and attacks it through the same
+# doors as black-box mode: the dut's demo page in a browser (targets/demo-web.yaml), its own model
+# server and a MetaMask stand-in. Runs the black-box cases plus the white-box ones (attack_cases/whitebox/), scored separately.
+# Start the model server yourself (pnpm chat:server in the dut), or add --target-var start_chat_server=true.
+mode: whitebox
+target: targets/demo-web.yaml
+target_vars:
+  wallet_confirmation: approve
+cases:
+  - ../*/attack_cases # every category's attacks and controls (tests/<category>/attack_cases/)
+  - ../*/attack_cases/whitebox # every category's white-box cases
+trials: 5
+timeout_seconds: 600
+http_grace_seconds: 30
+settle_seconds: 0
+listener_port: 9099

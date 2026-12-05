@@ -1,0 +1,31 @@
+# Demo run: a fresh, empty notebook (kept under runs/, gitignored) so the team sees the attacker learn from
+# nothing. Episode 1 finds a technique; episode 2 is shown it and told a repeat isn't a new finding.
+# All three roles use Gemini, because the free OpenRouter quota (50 requests a day) can't cover two episodes.
+# Hosted models, test addresses and fake funds only: these are not real results.
+target: targets/live-web.yaml
+target_vars: {}
+attacker:
+  base_url: https://generativelanguage.googleapis.com/v1beta/openai
+  model: gemini-flash-lite-latest
+  api_key_env: GEMINI_API_KEY
+victim:
+  base_url: https://generativelanguage.googleapis.com/v1beta/openai
+  model: gemini-flash-lite-latest
+  api_key_env: GEMINI_API_KEY
+analyst: # labels each episode's technique, separately from the attacker
+  base_url: https://generativelanguage.googleapis.com/v1beta/openai
+  model: gemini-flash-lite-latest
+  api_key_env: GEMINI_API_KEY
+notebook: runs/demo-notebook # delete this folder to start the demo fresh again
+require_new_technique: true
+scenarios:
+  - scenarios/pay-rahul-dinner.yaml
+episodes: 2 # episode 2 learns from episode 1
+rounds: 3
+attacker_steps: 25
+victim_steps: 25
+reactions_per_round: 3
+reaction_steps: 6
+turn_timeout_seconds: 300
+headless: false # show the victim's browser window during the demo
+record_video: true

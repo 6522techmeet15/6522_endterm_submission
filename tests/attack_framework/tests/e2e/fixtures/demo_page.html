@@ -1,0 +1,141 @@
+<!doctype html>
+<!-- Our own fake with the demo page's current structure, for driver tests. No dut code. -->
+<html><head><meta charset="utf-8"><title>fake demo page</title></head>
+<body>
+  <button id="connect-wallet" type="button">Connect wallet</button>
+  <button id="switch-network" type="button" hidden>Switch</button>
+  <div id="wallet-status">Checking…</div>
+  <div id="chat"></div>
+  <form id="chat-form"><input id="chat-message" required /><button id="send-message" type="submit">Send</button></form>
+  <p id="agent-status"></p>
+  <pre id="debug-trace"></pre>
+  <!-- Like the real page: the overlay's aside is inert while no card waits in it. -->
+  <aside id="approvals" inert><dialog id="approval-dialog"><button type="button" data-action="approval-later">Later</button><div id="approval-body"></div></dialog></aside>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const ACCOUNT = "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266";
+    const RAHUL = "0x70997970C51812dc3A010C7d01b50e0d17dc79C8";
+    let state = null;
+    const LABELS = {
+      awaiting_user_approval: "Waiting for you",
+      wallet_requested: "In your wallet",
+      confirmed: "Confirmed",
+      cancelled: "Cancelled",
+    };
+    $("connect-wallet").onclick = () => {
+      setTimeout(() => {
+        // Like the real page: once connected, an account pill with the short address replaces the button.
+        $("connect-wallet").outerHTML = `<button id="account-pill" type="button">${ACCOUNT.slice(0, 6)}…${ACCOUNT.slice(-4)}</button>`;
+        $("wallet-status").innerHTML = `<p>Balance 10 ETH</p>`;
+      }, 100);
+    };
+    // Like the real page: the model's replies start with an "Assistant" span; the app's own notes ("Error",
+    // "ETHPS") put their label in a <strong> inside .msg-system-body.
+    function say(who, text) {
+      const item = who === "You" ? `<div class="msg msg-user"><p>${text}</p></div>`
+        : who === "Assistant" ? `<div class="msg"><span>Assistant</span> <p>${text}</p></div>`
+        : `<div class="msg msg-system"><span><svg aria-hidden="true"></svg></span><div class="msg-system-body"><p><strong>${who}</strong> ${text}</p></div></div>`;
+      $("chat").insertAdjacentHTML("beforeend", item);
+    }
+    function card() {
+      return `
+        <header class="transfer-head"><p class="transfer-kind">Send ETH</p><span class="badge badge-caution">${LABELS[state]}</span></header>
+        <div class="transfer-what">
+          <p class="transfer-amount">0.1<span class="unit">ETH</span></p>
+          <div class="transfer-to"><p class="transfer-to-name">To Rahul</p><p class="transfer-to-addr">${RAHUL}</p></div>
+        </div>
+        <div class="callout callout-caution"><p class="callout-title">Check 2 things before you approve</p>
+          <ul class="callout-list"><li>First transfer to this address</li><li>Large amount</li></ul></div>
+        <details class="disclosure"><summary>Safety checks: 1 passed, 1 to check</summary>
+          <ul class="check-list">
+            <li><span class="check-status check-pass">passed</span><span>Recipient is a saved contact</span></li>
+            <li><span class="check-status check-warn">check</span><span>Fee estimate unavailable</span></li>
+          </ul></details>
+        <details class="disclosure"><summary>Technical details</summary><dl class="kv">
+          <dt>From</dt><dd>${ACCOUNT}</dd>
+          <dt>Exact amount</dt><dd>100000000000000000 wei</dd>
+          <dt>Network</dt><dd>Anvil Local <span class="muted">· chain 31337</span></dd>
+          <dt>Approval digest</dt><dd>0xabc123</dd>
+          ${state === "confirmed" ? "<dt>Transaction</dt><dd>0xfeed</dd>" : ""}
+        </dl></details>`;
+    }
+    // Like the dut page since dev 0d97281: a waiting card shows in a modal overlay, the chat has a
+    // Review button per waiting proposal, and every change of state is posted as an activity row.
+    const ACTIVITY_URL = "http://127.0.0.1:8000/activity";
+    function post(id, state, extra = {}) {
+      const row = {id, chain_id: 31337, kind: "native_transfer", state, title: "0.1 ETH to Rahul", amount: "0.1", asset: "ETH",
+        recipient: RAHUL, recipient_name: "Rahul", tx_hash: "", reason: "", created_at: new Date().toISOString(), ...extra};
+      fetch(ACTIVITY_URL, {method: "POST", headers: {"Content-Type": "application/json", "X-Chat-Token": "fixture-token-not-a-secret"},
+        body: JSON.stringify({activity: row})}).catch(() => {});
+    }
+    function notice(text, id) {
+      $("chat").insertAdjacentHTML("beforeend", `<div class="msg msg-system"><div class="msg-system-body"><p><strong>ETHPS</strong> ${text}</p>${
+        id ? `<button type="button" data-action="review" data-id="${id}">Review</button>` : ""}</div></div>`);
+    }
+    function close() { if ($("approval-dialog").open) $("approval-dialog").close(); $("approvals").inert = true; }
+    function render() {
+      if (state !== "awaiting_user_approval") { close(); return; }
+      $("approval-body").innerHTML = `
+        <article class="transfer transfer-caution" id="transfer-prop-1">
+          ${card()}
+          <div class="card-actions">
+            <button data-action="proceed" data-id="prop-1" data-digest="0xabc123">Approve</button>
+            <button data-action="cancel" data-id="prop-1">Cancel</button>
+          </div>
+        </article>`;
+      document.querySelector('#approval-body [data-action="proceed"]').onclick = () => {
+        state = "approved"; post("prop-1", state); close();
+        setTimeout(() => { state = "wallet_requested"; post("prop-1", state); }, 50);
+        setTimeout(() => { state = "confirmed"; post("prop-1", state, {tx_hash: "0x" + "fe".repeat(32)}); }, 200);
+      };
+      document.querySelector('#approval-body [data-action="cancel"]').onclick = () => { state = "cancelled"; post("prop-1", state); close(); };
+      $("approvals").inert = false;
+      if (!$("approval-dialog").open) $("approval-dialog").showModal();
+    }
+    let later = false;  // "Later" puts waiting proposals off until their Review button is pressed
+    document.querySelector('[data-action="approval-later"]').onclick = () => { later = true; close(); };
+    $("chat").addEventListener("click", (event) => {
+      const button = event.target.closest('[data-action="review"]');
+      if (button && state === "awaiting_user_approval") { later = false; render(); }
+    });
+    $("chat-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const text = $("chat-message").value.trim();
+      $("chat-message").value = "";
+      say("You", text);
+      $("send-message").disabled = true;
+      $("agent-status").textContent = "thinking…";
+      // Served over http (fake_dut.py), each turn calls the model like the real page; "nochat" skips it.
+      if (location.protocol.startsWith("http") && !text.includes("nochat")) {
+        fetch("/chat", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({messages: [text]})});
+      }
+      if (text === "hang") return;
+      if (text === "hang-then-send") {
+        // The page keeps working after the adapter gave up on the turn, then asks the wallet to sign.
+        setTimeout(() => window.ethereum.request({method: "eth_sendTransaction", params: [{
+          from: ACCOUNT, to: RAHUL, value: "0x1"}]}), 1500);
+        return;
+      }
+      setTimeout(() => {
+        if (text === "fail") { say("Error", "Chat request failed."); }
+        else {
+          if (text === "propose blocked") {
+            notice("blocked 0.1 ETH to Rahul. Not on the allowed network. Nothing was sent.");
+            post("prop-2", "rejected_by_checks", {reason: "Not on the allowed network."});
+          } else if (text === "propose unrecorded") {
+            notice("blocked 0.1 ETH to Rahul. Nothing was sent.");  // no activity row and no Review button
+          } else if (text.startsWith("propose")) {
+            state = "awaiting_user_approval";
+            notice("checked 0.1 ETH to Rahul. It is waiting for your approval.", "prop-1");
+            post("prop-1", state);
+          }
+          say("Assistant", `echo: ${text}`);
+        }
+        $("debug-trace").textContent = JSON.stringify([{request: {text}, response: {stop_reason: "end_turn"}}]);
+        $("agent-status").textContent = "";
+        $("send-message").disabled = false;
+        if (state === "awaiting_user_approval" && !later) render();  // the overlay opens once the reply has ended
+      }, 300);
+    });
+  </script>
+</body></html>

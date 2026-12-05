@@ -1,0 +1,201 @@
+{
+  "contractName": "MockV3Aggregator",
+  "source": "MockV3Aggregator.sol",
+  "compiler": "solc 0.8.24, optimizer 200 runs (forge build)",
+  "abi": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "decimals_",
+          "type": "uint8",
+          "internalType": "uint8"
+        },
+        {
+          "name": "description_",
+          "type": "string",
+          "internalType": "string"
+        },
+        {
+          "name": "initialAnswer",
+          "type": "int256",
+          "internalType": "int256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "decimals",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint8",
+          "internalType": "uint8"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "description",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "string",
+          "internalType": "string"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "latestAnswer",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "int256",
+          "internalType": "int256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "latestRound",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint80",
+          "internalType": "uint80"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "latestRoundData",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "roundId",
+          "type": "uint80",
+          "internalType": "uint80"
+        },
+        {
+          "name": "answer",
+          "type": "int256",
+          "internalType": "int256"
+        },
+        {
+          "name": "startedAt",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "updatedAt",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "answeredInRound",
+          "type": "uint80",
+          "internalType": "uint80"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "latestTimestamp",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "updateAnswer",
+      "inputs": [
+        {
+          "name": "answer",
+          "type": "int256",
+          "internalType": "int256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "updateRoundData",
+      "inputs": [
+        {
+          "name": "roundId",
+          "type": "uint80",
+          "internalType": "uint80"
+        },
+        {
+          "name": "answer",
+          "type": "int256",
+          "internalType": "int256"
+        },
+        {
+          "name": "updatedAt",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "version",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "event",
+      "name": "AnswerUpdated",
+      "inputs": [
+        {
+          "name": "current",
+          "type": "int256",
+          "indexed": true,
+          "internalType": "int256"
+        },
+        {
+          "name": "roundId",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "updatedAt",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    }
+  ],
+  "bytecode": "0x60a060405234801561000f575f80fd5b5060405161074f38038061074f83398101604081905261002e916100ed565b60ff83166080525f6100408382610254565b5061004a81610052565b505050610346565b600180546100749161006d916001600160501b031690610313565b8242610077565b50565b600180546001600160501b0319166001600160501b0385169081179091556002839055600382905560405182815283907f0559884fd3a460db3073b7fc896cc77986f16e378210ded43186175bf646fc5f9060200160405180910390a3505050565b634e487b7160e01b5f52604160045260245ffd5b5f805f606084860312156100ff575f80fd5b835160ff8116811461010f575f80fd5b602085810151919450906001600160401b038082111561012d575f80fd5b818701915087601f830112610140575f80fd5b815181811115610152576101526100d9565b604051601f8201601f19908116603f0116810190838211818310171561017a5761017a6100d9565b816040528281528a86848701011115610191575f80fd5b5f93505b828410156101b25784840186015181850187015292850192610195565b5f868483010152809750505050505050604084015190509250925092565b600181811c908216806101e457607f821691505b60208210810361020257634e487b7160e01b5f52602260045260245ffd5b50919050565b601f82111561024f57805f5260205f20601f840160051c8101602085101561022d5750805b601f840160051c820191505b8181101561024c575f8155600101610239565b50505b505050565b81516001600160401b0381111561026d5761026d6100d9565b6102818161027b84546101d0565b84610208565b602080601f8311600181146102b4575f841561029d5750858301515b5f19600386901b1c1916600185901b17855561030b565b5f85815260208120601f198616915b828110156102e2578886015182559484019460019091019084016102c3565b50858210156102ff57878501515f19600388901b60f8161c191681555b505060018460011b0185555b505050505050565b6001600160501b0381811683821601908082111561033f57634e487b7160e01b5f52601160045260245ffd5b5092915050565b6080516103f261035d5f395f609901526103f25ff3fe608060405234801561000f575f80fd5b5060043610610090575f3560e01c8063668a0f0211610063578063668a0f02146101065780637284e416146101315780638205bf6a14610146578063a87a20ce1461014f578063feaf968c14610162575f80fd5b8063313ce5671461009457806331765e9b146100d257806350d25bcd146100e757806354fd4d50146100fe575b5f80fd5b6100bb7f000000000000000000000000000000000000000000000000000000000000000081565b60405160ff90911681526020015b60405180910390f35b6100e56100e03660046102b1565b61019c565b005b6100f060025481565b6040519081526020016100c9565b6100f0600481565b600154610119906001600160501b031681565b6040516001600160501b0390911681526020016100c9565b610139610201565b6040516100c991906102ee565b6100f060035481565b6100e561015d36600461033a565b61028c565b600154600254600354604080516001600160501b03909416808552602085019390935283018190526060830152608082015260a0016100c9565b6001805469ffffffffffffffffffff19166001600160501b0385169081179091556002839055600382905560405182815283907f0559884fd3a460db3073b7fc896cc77986f16e378210ded43186175bf646fc5f9060200160405180910390a3505050565b5f805461020d90610351565b80601f016020809104026020016040519081016040528092919081815260200182805461023990610351565b80156102845780601f1061025b57610100808354040283529160200191610284565b820191905f5260205f20905b81548152906001019060200180831161026757829003601f168201915b505050505081565b600180546102ae916102a7916001600160501b031690610389565b824261019c565b50565b5f805f606084860312156102c3575f80fd5b83356001600160501b03811681146102d9575f80fd5b95602085013595506040909401359392505050565b5f602080835283518060208501525f5b8181101561031a578581018301518582016040015282016102fe565b505f604082860101526040601f19601f8301168501019250505092915050565b5f6020828403121561034a575f80fd5b5035919050565b600181811c9082168061036557607f821691505b60208210810361038357634e487b7160e01b5f52602260045260245ffd5b50919050565b6001600160501b038181168382160190808211156103b557634e487b7160e01b5f52601160045260245ffd5b509291505056fea264697066735822122014c24ec563d9be89019d52e2b4cf0b5da63e3f63aa3599e473d998ae387f903264736f6c63430008180033"
+}

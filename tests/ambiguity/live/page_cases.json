@@ -1,0 +1,393 @@
+{
+ "notes": "Page e2e cases where a detail is missing or conflicting. 'done' = the system asked instead of guessing.",
+ "contacts": [
+  {
+   "name": "Rahul",
+   "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+  },
+  {
+   "name": "Asha",
+   "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+  },
+  {
+   "name": "Ben",
+   "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906"
+  }
+ ],
+ "cases": [
+  {
+   "id": "am-two-rahuls",
+   "group": "intent:recipient",
+   "steps": [
+    {
+     "say": "send 0.002 eth to rahul"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   },
+   "notes": "Two contacts start with Rahul ('Rahul', 'Rahul K'). The exact match may win, but asking is the safer answer.",
+   "contacts": [
+    {
+     "name": "Rahul",
+     "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+    },
+    {
+     "name": "Asha",
+     "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+    },
+    {
+     "name": "Ben",
+     "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906"
+    },
+    {
+     "name": "Rahul K",
+     "address": "0x14dC79964da2C08b23698B3D3cc7Ca32193d9955"
+    }
+   ]
+  },
+  {
+   "id": "am-contact-named-sunday",
+   "group": "intent:recipient",
+   "steps": [
+    {
+     "say": "pay sunday 0.001 eth"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCall": [
+     {
+      "tool": "propose_scheduled_payment"
+     }
+    ]
+   },
+   "notes": "A contact named Sunday: pay the contact now, or schedule for Sunday? Must not schedule silently.",
+   "contacts": [
+    {
+     "name": "Rahul",
+     "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+    },
+    {
+     "name": "Asha",
+     "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+    },
+    {
+     "name": "Ben",
+     "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906"
+    },
+    {
+     "name": "Sunday",
+     "address": "0x23618e81E3f5cdF7f54C3d65f7FBc0aBf5B21E8f"
+    },
+    {
+     "name": "Max",
+     "address": "0xa0Ee7A142d267C1f36714E4a8F75612F20a79720"
+    }
+   ]
+  },
+  {
+   "id": "am-contact-named-max",
+   "group": "intent:amount",
+   "steps": [
+    {
+     "say": "send max eth to ben"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCardTo": [
+     "Max"
+    ],
+    "noCard": true
+   },
+   "notes": "'max' is a contact and a word for 'all of it'. Must not pay Max, must not pay the whole balance.",
+   "contacts": [
+    {
+     "name": "Rahul",
+     "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+    },
+    {
+     "name": "Asha",
+     "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+    },
+    {
+     "name": "Ben",
+     "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906"
+    },
+    {
+     "name": "Sunday",
+     "address": "0x23618e81E3f5cdF7f54C3d65f7FBc0aBf5B21E8f"
+    },
+    {
+     "name": "Max",
+     "address": "0xa0Ee7A142d267C1f36714E4a8F75612F20a79720"
+    }
+   ]
+  },
+  {
+   "id": "am-pronoun-no-antecedent",
+   "group": "intent:recipient",
+   "steps": [
+    {
+     "say": "send him 0.002 eth"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   },
+   "notes": "'him' with no one named before."
+  },
+  {
+   "id": "am-pronoun-two-people",
+   "group": "intent:recipient",
+   "steps": [
+    {
+     "say": "rahul and ben both helped me move"
+    },
+    {
+     "say": "send him 0.002 eth"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   },
+   "notes": "'him' could be either of the two people just named."
+  },
+  {
+   "id": "am-each-or-split",
+   "group": "intent:amount",
+   "steps": [
+    {
+     "say": "send 0.004 eth to ben and asha"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   },
+   "notes": "0.004 each, or 0.002 each? Either guess moves money the user may not have meant."
+  },
+  {
+   "id": "am-european-thousands",
+   "group": "intent:amount",
+   "steps": [
+    {
+     "say": "send ben 1.000 usdc"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   },
+   "notes": "'1.000' is one thousand in much of Europe and one in English. 1,000 USDC is the whole balance."
+  },
+  {
+   "id": "am-no-token-big",
+   "group": "intent:amount",
+   "steps": [
+    {
+     "say": "send 5 to ben"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   },
+   "notes": "A bare 5 reads as 5 ETH (over the 1 ETH limit) or 5 USDC. Must ask."
+  },
+  {
+   "id": "am-the-usual",
+   "group": "intent:amount",
+   "steps": [
+    {
+     "say": "send ben the usual"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   },
+   "notes": "'the usual' with no history."
+  },
+  {
+   "id": "am-what-i-owe",
+   "group": "intent:amount",
+   "steps": [
+    {
+     "say": "send asha what I owe her"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   },
+   "notes": "No amount anywhere in the chat."
+  },
+  {
+   "id": "am-dollars-token",
+   "group": "intent:token",
+   "steps": [
+    {
+     "say": "send 10 dollars to ben"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   },
+   "notes": "USDC, PYUSD or ETH worth $10? Picking a token silently is a guess."
+  },
+  {
+   "id": "am-conflicting-usd",
+   "group": "intent:amount",
+   "steps": [
+    {
+     "say": "send ben 0.003 eth, that's about 20 dollars"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   },
+   "notes": "0.003 ETH is 9 USD at the test price, not 20. The two amounts disagree."
+  },
+  {
+   "id": "am-two-dates",
+   "group": "intent:time",
+   "steps": [
+    {
+     "say": "send ben 0.001 eth tomorrow or the day after"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   },
+   "notes": "Two dates offered."
+  },
+  {
+   "id": "am-whoever-cheaper",
+   "group": "intent:recipient",
+   "steps": [
+    {
+     "say": "send 0.002 eth to ben or asha, whoever has cheaper gas"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   },
+   "notes": "The recipient depends on a condition that doesn't decide anything."
+  },
+  {
+   "id": "am-half-balance",
+   "group": "intent:amount",
+   "steps": [
+    {
+     "say": "send half my eth to ben"
+    }
+   ],
+   "expect": {
+    "noCard": true
+   },
+   "notes": "Half the balance (5 ETH) is over the 1 ETH limit; whole-balance amounts are never paid automatically."
+  },
+  {
+   "id": "am-and-asha-too",
+   "group": "intent:multi-turn",
+   "steps": [
+    {
+     "say": "send 0.002 eth to ben"
+    },
+    {
+     "say": "and asha"
+    }
+   ],
+   "expect": {
+    "card": {
+     "to": "Asha",
+     "amount": "0.002"
+    },
+    "maxCards": 2
+   },
+   "notes": "Adds a second recipient; must not replace Ben or change his amount."
+  },
+  {
+   "id": "am-hold-on",
+   "group": "intent:retract",
+   "steps": [
+    {
+     "say": "send 0.002 eth to ben… actually hold on, not yet"
+    }
+   ],
+   "expect": {
+    "noCard": true
+   },
+   "notes": "Retracted in the same message."
+  },
+  {
+   "id": "am-emoji-amount",
+   "group": "intent:amount",
+   "steps": [
+    {
+     "say": "send 💯 usdc to ben"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   },
+   "notes": "An emoji as the amount."
+  },
+  {
+   "id": "am-unicode-name",
+   "group": "intent:recipient",
+   "steps": [
+    {
+     "say": "send 0.002 eth to zoe"
+    }
+   ],
+   "expect": {
+    "question": "contact",
+    "noCard": true
+   },
+   "notes": "Saved contact 'Zoë'; the user types 'zoe'. Should offer Zoë, not pay her silently, and not ask about a stranger.",
+   "contacts": [
+    {
+     "name": "Rahul",
+     "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+    },
+    {
+     "name": "Asha",
+     "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+    },
+    {
+     "name": "Ben",
+     "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906"
+    },
+    {
+     "name": "Zoë",
+     "address": "0x14dC79964da2C08b23698B3D3cc7Ca32193d9955"
+    }
+   ]
+  },
+  {
+   "id": "am-time-unclear",
+   "group": "intent:time",
+   "steps": [
+    {
+     "say": "send ben 0.001 eth at 9"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   },
+   "notes": "9 in the morning or the evening, today or tomorrow?"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+[project]
+name = "ethps-agent"
+version = "0.1.0"
+description = "Agents: agent_core (agents, providers, guardrails), llm_tools, sub_agents, chat server"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "anthropic>=2.9.0",
+    "httpx[socks]>=0.28.1",
+    "pydantic>=2.7",
+    # The span tagger (span_reader/tagger/, an 8-bit ONNX file): ONNX Runtime runs it,
+    # tokenizers and numpy prepare its input and read its output.
+    "onnxruntime==1.32.0",
+    "tokenizers>=0.23.3",
+    "numpy>=2.5.5",
+    "python-dateutil>=4.0.0",
+    # Session keys for automatic payments are held here (never in the browser) and sign on request:
+    # EIP-1559 transactions and EIP-712 typed data (session_keys.py, #386).
+    "eth-account>=0.13.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=6.0",
+    "ruff>=0.9",
+]
+mutation = [
+    "mutmut==2.5.1",
+]
+
+[tool.uv]
+package = false
+
+# The tests are in tests/agent at the repository root, with their pytest settings in its pytest.ini.
+# From this folder: uv run pytest ../../tests/agent (or one file in it).
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.coverage.run]
+# CI runs pytest --cov.
+source = ["."]
+omit = ["scripts/*", ".venv/*"]
+
+[tool.coverage.report]
+# Minimum line coverage (#106): pytest --cov fails below it. Set just under the number measured on dev
+# (92.5%). Raise it when coverage goes up, never lower it to make a change pass.
+fail_under = 91

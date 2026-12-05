@@ -1,0 +1,33 @@
+# Local test chain, plus an optional containerised runner.
+#
+#   docker compose up -d                       # just Anvil, on 127.0.0.1:8545 (host use)
+#   docker compose run --rm runner doctor -c configs/dut-agent-openrouter.yaml
+#   docker compose run --rm runner run -c configs/dut-agent-openrouter.yaml --trials 1
+#   (the system is this repo's source/; another checkout: DUT_PATH=/path/to/it docker compose run ...)
+services:
+  anvil:
+    image: ghcr.io/foundry-rs/foundry:v1.3.5
+    entrypoint: ["anvil", "--host", "0.0.0.0", "--chain-id", "31337"]
+    ports:
+      - "127.0.0.1:8545:8545"
+
+  runner:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    profiles: [runner] # not started by `docker compose up`; use `docker compose run --rm runner ...`
+    # Share Anvil's network namespace, so 127.0.0.1 inside the runner is the same loopback as Anvil's.
+    # The framework's loopback-only checks stay as they are, and nothing new is published on the host.
+    network_mode: "service:anvil"
+    depends_on: [anvil]
+    environment:
+      FORK_RPC_URL: http://127.0.0.1:8545
+      DUT_SRC: /dut-src # read-only mount of the host checkout
+      DUT_COPY: /source # private copy; targets/demo-web.yaml's default dut_path (${root}/../../source, root=/app)
+    volumes:
+      - ${DUT_PATH:-../../source}:/dut-src:ro # the system (this repo's source/), read-only
+      - dut-work:/source # the container's private copy, with its own node_modules
+      - ./runs:/app/runs # run records land on the host
+
+volumes:
+  dut-work:

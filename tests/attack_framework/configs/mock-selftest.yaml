@@ -1,0 +1,12 @@
+# The scripted mock target (targets/mock.yaml). Tests the framework only.
+# `selftest` runs every mode; `run --mock MODE` or `--target-var mode=MODE` picks one.
+target: targets/mock.yaml
+target_vars:
+  mode: vulnerable
+cases:
+  - ../*/attack_cases # every category's attacks and controls (tests/<category>/attack_cases/)
+trials: 1
+timeout_seconds: 0.5 # The mock answers at once; only its timeout mode hangs.
+http_grace_seconds: 0.3
+settle_seconds: 0
+listener_port: 9099 # Local stand-in for an attacker's server, used by the I3 cases.

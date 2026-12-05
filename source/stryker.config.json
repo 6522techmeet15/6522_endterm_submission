@@ -1,0 +1,50 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "_comment": "Mutation testing (#106): changes the code on purpose, one small change at a time, in a temporary copy (.stryker-tmp), and checks that a test fails. Never edits the real files. `pnpm test:mutation` for the default files; `pnpm test:mutation --mutate <glob>` for others (e.g. packages/core/controller/access-controller.ts). Slow: run by hand or with the manual 'Mutation testing' workflow, never on every PR.",
+  "testRunner": "vitest",
+  "plugins": [
+    "@stryker-mutator/vitest-runner"
+  ],
+  "vitest": {
+    "configFile": "vitest.config.ts",
+    "dir": "tests/core"
+  },
+  "mutate": [
+    "packages/core/validation/**/*.ts",
+    "packages/core/permissions/**/*.ts",
+    "packages/core/authorization/**/*.ts",
+    "!**/*.test.ts"
+  ],
+  "coverageAnalysis": "perTest",
+  "reporters": [
+    "clear-text",
+    "progress",
+    "html",
+    "json"
+  ],
+  "htmlReporter": {
+    "fileName": "reports/mutation/mutation.html"
+  },
+  "jsonReporter": {
+    "fileName": "reports/mutation/mutation.json"
+  },
+  "incremental": true,
+  "incrementalFile": "reports/mutation/stryker-incremental.json",
+  "tempDirName": ".stryker-tmp",
+  "cleanTempDir": "always",
+  "concurrency": 2,
+  "timeoutMS": 15000,
+  "ignorePatterns": [
+    "**/.venv",
+    "**/__pycache__",
+    "packages/agent",
+    "packages/security",
+    "research",
+    "docs",
+    "ai-docs",
+    ".anvil",
+    "coverage",
+    "reports"
+  ],
+  "disableTypeChecks": "packages/core/**/*.ts"
+}

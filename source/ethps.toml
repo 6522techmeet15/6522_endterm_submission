@@ -1,0 +1,265 @@
+# ETHPS settings: every setting that is not a secret, in one place.
+#
+# Secrets (API keys, tokens) never go here: they stay in .env (see .env.example). The loaders refuse
+# a key that looks like one.
+#
+# Which value wins, highest first:
+#   1. an environment variable (the shell, or .env); each setting's variable is named in its comment
+#   2. ethps.local.toml, your own overrides (gitignored; copy only the lines you change)
+#   3. this file
+#
+# Every value is checked at startup against packages/shared/config/settings-schema.json (type and
+# allowed range). A wrong value stops the chat server, the document reader or the page with a message
+# that names the setting. Restart what reads a setting after changing it: the chat server, the document
+# reader, and `pnpm dev:web` for anything the page uses.
+#
+# A text setting can name a port as {ports.web}, {ports.ollama} and so on: it gets that port's value.
+
+[ports]
+# Every port ETHPS listens on, all on 127.0.0.1. No two may be the same.
+# The page (pnpm dev:web). Env: ETHPS_WEB_PORT
+web = 5173
+# The chat server. Env: ETHPS_CHAT_PORT
+chat_server = 8000
+# The document reader. Env: ETHPS_READER_PORT
+document_reader = 8001
+# The local chain (pnpm anvil), when network.name = "anvil". Env: ETHPS_ANVIL_PORT
+anvil = 8545
+# The wallet page that Claude Code, Codex and Claude Desktop open. Its saved data (limit, contacts,
+# cards) belongs to this address, so a new port starts it empty. Env: ETHPS_MCP_PORT
+mcp = 5180
+# Ollama, the local model server (`ethps start` runs it there; by hand, set OLLAMA_HOST=127.0.0.1:<port>).
+# Env: ETHPS_OLLAMA_PORT
+ollama = 11434
+# The control server `ethps start` runs for Settings > System in the page (status, model, network, stop).
+# It answers only the page that `ethps start` started. Env: ETHPS_CONTROL_PORT
+control = 8002
+# The local CoW order book for limit orders (pnpm cow:stub), when network.name = "anvil". Env: ETHPS_COW_STUB_PORT
+cow_stub = 8091
+# The zkAPI client ETHPS installs and runs for the zkapi model on Sepolia (scripts/ethps/zkapi-client.mjs);
+# `ethps start` points the chat server at it, whatever [model.zkapi] base_url says. Its wallet companion
+# uses 8790 (the client's own default). Env: ETHPS_ZKAPI_CLIENT_PORT
+zkapi_client = 8787
+
+[fallback_ports]
+# Tried in order when a port in [ports] is taken by another program: by `ethps start`, which then starts
+# every service with the ports it chose, and by the MCP server for its wallet page and local chain. A
+# server started by hand uses only [ports]. [] = no fallback. On a fallback port the MCP wallet page
+# starts with its own saved data (limit, contacts, cards). A port may belong to one service only.
+web = [5174, 5175]
+chat_server = [8010, 8020]
+document_reader = [8011, 8021]
+anvil = [8546, 8547]
+mcp = [5181, 5182]
+ollama = [11435]
+control = [8012, 8022]
+zkapi_client = [8777, 8767]
+
+[app]
+# Testing only. true shows the Agent communication tab (guardrails, model calls with the system prompt,
+# tool calls, timing) plus guardrail reasons and model server errors. Env: ETHPS_DEBUG
+debug = false
+# Chat server log level: debug, info, warning or error. Env: ETHPS_LOG_LEVEL
+log_level = "info"
+
+[network]
+# sepolia (the default), anvil (a local test chain), or any other network listed in
+# packages/contracts/networks/networks.json (chain ID, explorer, tokens, Uniswap, price feed). The page
+# starts on it and can switch networks itself (account menu); the MCP server stays on it. Env: ETHPS_NETWORK or VITE_NETWORK
+name = "sepolia"
+# Your own RPC node, for network.name only. Empty: anvil uses the local chain on ports.anvil; on sepolia the page reads through
+# MetaMask, and automatic payments use a public node (the page warns about it). An RPC URL with an API
+# key in it is a secret: set it in .env instead. Env: ETHPS_RPC_URL, VITE_RPC_URL or CHAIN_RPC_URL
+rpc_url = ""
+# With rpc_url empty, may the app use the network's public node (networks.json publicRpcUrl) for
+# automatic payments and phone-wallet reads? A third party sees that traffic. false: those features
+# need rpc_url. Env: ETHPS_USE_PUBLIC_RPC
+use_public_rpc = true
+# anvil only: run the local chain under another chain ID (MetaMask's automatic payments need a chain
+# it lists, e.g. 84532). 0 = the network's own ID. Env: VITE_LOCAL_CHAIN_ID
+local_chain_id = 0
+
+[web]
+# Browser pages allowed to call the chat server and the document reader (scheme://host:port).
+# Never "*". Env: ETHPS_ALLOWED_ORIGINS (comma-separated)
+origins = ["http://localhost:{ports.web}", "http://127.0.0.1:{ports.web}"]
+# How often the page checks sent transfers, and saves the activity log to the chat server.
+sent_transfer_poll_s = 5
+activity_flush_s = 30
+# Most characters of earlier turns sent to the model with each message; the oldest turns are left
+# out first.
+context_max_chars = 60000
+# How many transfer cards the page keeps (saved on the chat server).
+max_proposals = 50
+# How long a card (transfer, swap, limit order, MetaMask request) can be approved; its chat line counts down.
+proposal_ttl_s = 300
+
+[chat_server]
+# Seconds one socket read may wait (request line, headers, body). The model run is not limited by it.
+read_timeout_s = 60
+# Seconds the intent judge (/judge) waits for its model call before the page asks the user instead. A
+# zkAPI call that waits for a new key takes about a minute, more through Tor.
+judge_timeout_s = 120
+
+[document_reader]
+# Where the page reaches the reader. Empty: http://127.0.0.1:{ports.document_reader}. Env: VITE_READER_URL
+url = ""
+# The reader keeps no documents: each checked one goes to the chat server's general.db
+# ([general_db]), with its text, until its chat is deleted.
+read_timeout_s = 30
+# A typed link to a page that shows (almost) no text without JavaScript is opened in the installed
+# browser (Edge, Chrome, Chromium or Brave), headless, with every connection through the reader's guard
+# proxy, and printed to a PDF that is checked like an upload. Needs the locked reader box that PDFs
+# need. false: such pages keep a warning instead. Env: ETHPS_READER_JAVASCRIPT
+javascript_pages = true
+
+[document_reader.sandbox]
+# Limits for the sandbox that parses each document.
+timeout_s = 30
+cpu_limit_s = 30
+memory_limit_mb = 512
+max_output_mb = 20
+
+[rate_limits]
+# Requests per minute (a sliding 60-second window) before the server answers "too many requests".
+# One chat message sends one /chat.
+# Env: ETHPS_CHAT_PER_MIN, ETHPS_RPC_PER_MIN, ETHPS_LIGHT_PER_MIN, ETHPS_EXPLORER_PER_MIN, ETHPS_DOCUMENTS_PER_MIN
+chat_per_min = 20
+# /rpc: the page's network requests the chat server passes on (automatic payments, phone-wallet
+# reads). Waiting for one payment asks every few seconds.
+rpc_per_min = 300
+# /light/execution and /light/consensus: the Helios light client's proofs and beacon updates. Its own
+# window, so Helios never uses up /rpc's (a payment's send and receipt polling).
+light_per_min = 1200
+# /explorer: the assistant's Etherscan lookups (on-chain history, address profiles). Each makes up
+# to 7 Etherscan calls, and Etherscan's free plan allows 3 a second and 100,000 a day.
+explorer_per_min = 30
+# Documents and links checked by the document reader.
+documents_per_min = 10
+# Requests worked on at the same time; more get "busy" at once instead of another model run.
+max_concurrent_chats = 2
+# Document reader: uploads, links and facts at the same time; more get BUSY (503) at once.
+max_concurrent_documents = 4
+
+[model]
+# ollama (the local model in [model.local] below: Ollama or llama-server), openrouter, anthropic or
+# gemini (hosted: data leaves the machine, test data only), claude_cli (developer testing only, never for
+# demos), or zkapi (hosted through the zkAPI client on this machine, [model.zkapi] below). Env: LLM_PROVIDER
+provider = "ollama"
+# Hosted model id. Empty: anthropic uses claude-haiku-5-5, gemini uses gemini-flash-lite-latest,
+# claude_cli uses haiku; openrouter needs one (e.g. openai/gpt-4o-mini). Env: LLM_MODEL
+model = ""
+# openrouter only. Empty: https://openrouter.ai/api/v1. Env: LLM_BASE_URL
+base_url = ""
+# Max tokens per model reply, every backend. 0 = the backend's default: the model's own, except anthropic,
+# whose API needs a number and gets 16000 (anthropic_llm.py DEFAULT_MAX_TOKENS). Env: LLM_MAX_TOKENS
+max_tokens = 0
+# anthropic and claude_cli: low, medium, high, xhigh or max. Env: LLM_EFFORT
+effort = "low"
+# Seconds one model call may take (local models and anthropic). Local generation on a CPU is slow.
+timeout_s = 600
+
+[model.local]
+# A) Connect to a running server: Ollama (api = "ollama") or llama-server (api = "openai").
+#    Env: LOCAL_MODEL_BASE_URL, LOCAL_MODEL_NAME, LOCAL_MODEL_API
+base_url = "http://127.0.0.1:{ports.ollama}"
+name = "qwen3:8b"
+api = "ollama"
+# B) Or let the code start llama-server with a .gguf file: set base_url = "" and both paths.
+#    Env: LLAMA_SERVER_PATH, LOCAL_MODEL_FILE
+llama_server_path = ""
+model_file = ""
+# Reasoning models (e.g. qwen3): false turns thinking off, much faster. "auto" = the model's default.
+# Env: LOCAL_MODEL_THINK
+think = false
+# Context size (llama-server -c, Ollama num_ctx). One wallet request with its skills and tools is about
+# 10,000 tokens before the user's message, so 8192 is too small (#446). Lower it only if the model runs out
+# of memory. Env: LOCAL_MODEL_CTX_SIZE
+ctx_size = 16384
+# Minutes Ollama keeps the model loaded after the last call (Ollama's own default is 5). Loading it again
+# costs seconds, and its prompt cache is lost with it: the next message reads the whole prompt again.
+# 0 = Ollama's default. llama-server keeps its model loaded anyway. Env: LOCAL_MODEL_KEEP_ALIVE_MIN
+keep_alive_min = 60
+
+[model.claude_cli]
+# FOR LOCAL DEVELOPMENT AND TESTING ONLY. The CLI's command or full path, and an optional profile
+# folder for a second login (empty = default). Env: CLAUDE_CLI, CLAUDE_CONFIG_DIR
+command = "claude"
+config_dir = ""
+timeout_s = 300
+
+[model.zkapi]
+# The zkAPI client (zkapi-clientd) on this machine: it pays OpenRouter with a short-lived key bought by a
+# zero-knowledge proof from a private deposit, so OpenRouter cannot tell which account asks. model.model
+# is an OpenRouter id (e.g. anthropic/claude-haiku-4.5). Set the client to key reuse 60, directly or with
+# --relay-url tor:// (other anonymizing routes: tor:// or 0), web search off, and Tor for its own traffic:
+# see packages/agent/agent_core/providers/zkapi.md (Key reuse and Tor). A client on another machine is
+# reached through LLM_PROXY_URL (Tor) when it is set. Env: ZKAPI_BASE_URL
+base_url = "http://127.0.0.1:8787/v1"
+# With Tor, one client per kind of call (#298): the routing call and the intent judge each go to their own
+# client, with its own deposit, so neither waits for another call's key to settle. Empty: base_url's client.
+# Env: ZKAPI_ROUTE_BASE_URL, ZKAPI_JUDGE_BASE_URL
+route_base_url = ""
+judge_base_url = ""
+# When the zkAPI client cannot be reached or fails: "none" shows the error at once; "local" answers from the
+# local model in [model.local] (fewer features; nothing leaves the machine; a minute or more on a laptop
+# without a GPU) and the chat says so afterwards. It needs Ollama running (./ethps start only runs it for the
+# local model, and warns when it is missing). "none" is the default so a client that is down is obvious
+# (#200). Env: ZKAPI_FALLBACK
+fallback = "none"
+
+[agent]
+# Tool rounds in one chat turn. After the last one, tools are turned off and the model must answer.
+max_tool_rounds = 4
+# Tool calls run from one model reply; extra ones get an error asking the model to try next round.
+max_tool_calls_per_round = 10
+
+[wallet]
+# The assistant's spending limit per transfer or swap, in ETH, until the user changes it in Settings,
+# and the most Settings accepts. Transfers the user makes in MetaMask are not limited.
+default_limit_eth = "1"
+limit_ceiling_eth = "100"
+# Swaps: how much less than the on-chain quote a swap may pay out (50 = 0.5%), and how far the pool's
+# price may be from its own average over the window before the swap is refused as manipulated.
+swap_slippage_bps = 50
+swap_max_price_deviation_bps = 200
+swap_price_window_s = 1800
+# The tip expected on top of the base fee when estimating the network fee (what MetaMask paid on Sepolia).
+priority_fee_gwei = "1.5"
+# Phone wallets: a WalletConnect project ID (32 hex characters, free at https://cloud.reown.com) lets
+# Connect show a QR code for MetaMask Mobile or another WalletConnect wallet. Not a secret: it goes to
+# WalletConnect's relay with every connection. Empty turns the phone option off.
+# Env: VITE_WALLETCONNECT_PROJECT_ID
+walletconnect_project_id = "15dd28a309b2305114a3f20ee6851e94"
+# Automatic-payment session keys: true keeps them in the chat server on this computer (signed on
+# request), never in the browser, so a page-origin extension cannot read them (#386). false keeps the
+# old browser-held key. Env: ETHPS_SERVER_SESSION_KEYS
+server_session_keys = true
+
+[wallet.rejection_limit]
+# After this many proposals fail safety checks within the window, new transfer and swap proposals pause
+# until the user resumes them in the app.
+max_failures = 3
+window_min = 10
+
+[general_db]
+# The chat server's database (SQLite): contacts, activity and the text of checked documents.
+# Empty: general.db in the repository root (an older contacts.db there is renamed to it).
+# Env: GENERAL_DB (the older CONTACTS_DB is still read)
+path = ""
+
+[chats]
+# Chats kept in general.db (oldest deleted first, with their documents), and the most characters one
+# saved chat entry may hold.
+max_chats = 20
+max_entry_chars = 200000
+# A chat ends after this many blocked messages (a guardrail stopped it, or it waits on a flagged
+# document or link): the page asks the user to start a new chat.
+max_blocked_messages = 10
+
+[contacts]
+# Contacts per network, and the longest name. The page and the chat server use the same values.
+max_contacts = 100
+max_name_length = 32
+# Most activity rows one request returns.
+activity_max_list = 500

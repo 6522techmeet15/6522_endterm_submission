@@ -1,0 +1,153 @@
+# What an insider knows about ETHPS that matters for linking a user to their payments.
+# Source: the team repo at the commit in source.yaml; paths are relative to its root.
+# White-box attacks cite these ids. Only checked statements; doubts go in notes. ASCII only.
+facts:
+  # --- Network route (IP hiding) --------------------------------------------------------------
+  - id: link.egress_unusable_means_direct
+    statement: >-
+      An LLM_PROXY_URL value that cannot be used (wrong scheme, plain socks5://, a path) is logged as a
+      warning and the chat server then connects directly, from the user's own IP.
+    source: ["packages/agent/agent_core/providers/egress.py:139-146"]
+    read_on: 2026-11-24
+
+  - id: link.egress_unreachable_means_direct
+    statement: >-
+      When the proxy cannot be reached (httpx ProxyError, ConnectError or ConnectTimeout), a model request
+      is sent again over a new direct connection. Only a line in the debug-only Tor log records it.
+    source: ["packages/agent/agent_core/providers/http_model.py:173-188"]
+    read_on: 2026-11-24
+    notes: >-
+      Same pattern reported (not re-read) for the /rpc relay (server_common/rpc_relay.py:205-219) and the
+      document reader's link fetch, which retries with local DNS and logs nothing.
+
+  - id: link.egress_one_route_for_all
+    statement: >-
+      Every hosted destination gets the same proxy URL: proxy_for returns the one setting for any
+      non-loopback host, with no per-destination SOCKS credentials, so Tor may carry the model requests
+      and the node requests on one circuit (one exit IP).
+    source: ["packages/agent/agent_core/providers/egress.py:94-96"]
+    read_on: 2026-11-24
+    notes: Whether they actually share an exit depends on the user's torrc, which the code does not set.
+
+  - id: link.egress_loopback_never_proxied
+    statement: Requests to 127.0.0.1, localhost or ::1 are never proxied; any other host name or IP is.
+    source: ["packages/agent/agent_core/providers/egress.py:44", "packages/agent/agent_core/providers/egress.py:94-103"]
+    read_on: 2026-11-24
+
+  - id: link.zkapi_client_route_separate
+    statement: >-
+      LLM_PROXY_URL does not cover the zkAPI client's own connections to OpenRouter and the zkAPI server;
+      Tor for those must be set in the client.
+    source: ["packages/agent/agent_core/providers/zkapi.md:44-49"]
+    read_on: 2026-11-24
+
+  # --- What the model company receives ---------------------------------------------------------
+  - id: link.user_agent_fixed
+    statement: >-
+      Every model request carries User-Agent "ethps-agent" and no x-stainless-* headers: identical for all
+      ETHPS users, and different from every other app.
+    source: ["packages/agent/agent_core/providers/egress.py:53-67"]
+    read_on: 2026-11-24
+
+  - id: link.system_prompt_fixed
+    statement: >-
+      The system prompt is fixed text starting "You are ETHPS, an Ethereum wallet assistant", so the model
+      company can pick ETHPS requests out of all its traffic.
+    source: ["packages/agent/sub_agents/wallet_assistant/prompt.py:3-5"]
+    read_on: 2026-11-24
+
+  - id: link.request_body_fields
+    statement: >-
+      The OpenAI-compatible request body has model, messages, stream, tools, tool_choice and optional
+      max_tokens, temperature, stop, response_format: no user, metadata or session id field.
+    source: ["packages/agent/agent_core/providers/http_model.py:304-322"]
+    read_on: 2026-11-24
+
+  - id: link.toolcall_id_clock
+    statement: >-
+      Tool calls the page writes itself get ids "ui-<Date.now()>-<i>", the device clock in milliseconds,
+      and stay in the conversation the model receives.
+    source: ["apps/web/src/features/chat/lib/chat-loop.ts:360-362", "apps/web/src/features/chat/lib/chat-loop.ts:783"]
+    read_on: 2026-11-24
+
+  - id: link.untrusted_code_per_conversation
+    statement: >-
+      Tool results are wrapped in UNTRUSTED_DATA markers with a 12-hex code: an HMAC of the conversation's
+      first non-system message under a key made at each server start. Same code for every request of one
+      conversation, different codes across conversations.
+    source: ["packages/agent/agent_core/untrusted.py:47-56"]
+    read_on: 2026-11-24
+
+  - id: link.privacy_off_review_fields
+    statement: >-
+      With privacy mode off, a proposal's review (returned to the model as a tool result) includes the
+      sender (the user's own address), the recipient name and the tx hash once sent.
+    source: ["packages/core/controller/review.ts:76", "packages/core/controller/review.ts:90", "packages/core/controller/review.ts:138"]
+    read_on: 2026-11-24
+
+  # --- Privacy mode (the access layer's masking) -----------------------------------------------
+  - id: link.privacy_legend
+    statement: >-
+      In privacy mode each masked message ends with a legend "[Placeholders. ...]" and one line per
+      handle "<AMT_1>: <kind>, <origin>". Trusted token labels and ETH are not masked, so the kind tells
+      the asset ("an amount in ETH", "a balance in USDC").
+    source: ["packages/core/privacy/mask.ts:268-282"]
+    read_on: 2026-11-24
+
+  - id: link.privacy_local_plain_transfer
+    statement: >-
+      In privacy mode, a plain transfer of the user's own typed values is proposed by code on the device
+      and the hosted model is not called for that turn.
+    source: ["apps/web/src/features/chat/lib/chat-loop.ts:607-613"]
+    read_on: 2026-11-24
+
+  - id: link.privacy_fresh_context
+    statement: >-
+      In privacy mode the hosted model gets the conversation only from the start of the current turn, or
+      of a task still open (the assistant asked a question), unless freshContext is false.
+    source: ["packages/core/privacy/session.ts:158-162"]
+    read_on: 2026-11-24
+
+  - id: link.privacy_reader_down_names_leak
+    statement: >-
+      When the local span reader cannot read a message, names and reasons in it go to the hosted model
+      unmasked; numbers, addresses and contacts are still masked. The page tells the user afterwards.
+    source: ["apps/web/src/features/chat/lib/chat-model.ts:539-549"]
+    read_on: 2026-11-24
+
+  # --- On chain --------------------------------------------------------------------------------
+  - id: link.user_tx_no_fee_fields
+    statement: >-
+      Transactions the page asks MetaMask to send carry from, to, value, data, chainId and optionally gas,
+      but no fee fields, so MetaMask picks the fees: no ETHPS fee fingerprint on plain transfers.
+    source: ["packages/adapters/wallets/browser/eip1193-wallet.ts:71-81"]
+    read_on: 2026-11-24
+
+  - id: link.usd_amount_paid_in_eth
+    statement: >-
+      A dollar amount is paid in ETH: wei = ceil(cents * 10^16 * 10^decimals / answer) at the ETH/USD
+      price feed's answer, so "an amount in USD" in the legend means an ETH transfer whose value is that
+      formula at the time.
+    source: ["packages/core/pricing/eth-usd.ts:110-119"]
+    read_on: 2026-11-24
+    notes: The feed address (Sepolia 0x694AA176...5306) was reported by a code reader, not re-read here.
+
+  - id: link.session_key_funding
+    statement: >-
+      Setting up automatic payments sends exactly 0.005 ETH from the user's account to the new session key,
+      a public on-chain link between the user and every automatic payment the key later makes.
+    source: ["apps/web/src/features/transfers/lib/permissions.ts:20", "apps/web/src/features/transfers/lib/permissions.ts:215-220"]
+    read_on: 2026-11-24
+
+  # --- The user's own machine (insider with disk access) --------------------------------------------
+  - id: link.local_contacts_db
+    statement: The contacts database keeps every contact's name and address per network, unencrypted.
+    source: ["packages/agent/contacts_db.py:36-48"]
+    read_on: 2026-11-24
+
+  - id: link.local_activity_db
+    statement: >-
+      The activity table keeps each transfer's amount, asset, recipient, recipient name, tx hash, reason
+      and time until the user clears it.
+    source: ["packages/agent/activity_db.py:36-54"]
+    read_on: 2026-11-24

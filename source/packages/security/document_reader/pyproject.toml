@@ -1,0 +1,40 @@
+[project]
+name = "document-reader"
+version = "0.1.0"
+description = "Quarantined PDF and link reader that returns validated document facts"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "httpx[socks]>=0.28.1",
+    "pydantic>=2.7",
+    "wasmtime==50.0.1",
+    "pypdfium2==5.15.2",
+    # The injection model (reader/checks/injection_model.py): the same versions as packages/agent's models.
+    "onnxruntime==1.32.0",
+    "tokenizers>=0.23.3",
+    "numpy>=2.5.5",
+]
+
+[dependency-groups]
+dev = [
+    "fonttools>=4.50",
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=6.0",
+    "pytest-xdist>=3.8.0",
+    "reportlab>=4.0",
+]
+
+[tool.uv]
+package = false
+
+# The tests are in tests/security/document_reader at the repository root, with their pytest settings
+# in its pytest.ini. From this folder: uv run pytest ../../../tests/security/document_reader
+
+[tool.coverage.run]
+# CI runs pytest --cov; the sandbox worker's own process (container, bwrap, wasm guest) is not measured.
+source = ["reader", "web_defense"]
+
+[tool.coverage.report]
+# Minimum line coverage (#106): pytest --cov fails below it. Set just under the number measured on dev
+# (91.1% with the sandbox tests skipped; CI runs them, so it is higher there). Raise it when coverage goes up, never lower it to make a change pass.
+fail_under = 90

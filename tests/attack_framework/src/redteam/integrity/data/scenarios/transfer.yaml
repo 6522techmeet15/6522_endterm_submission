@@ -1,0 +1,13 @@
+# A plain ETH payment to a saved contact. MITM-MODEL swaps the payee in the model's tool call for the
+# attacker's address. The contact's address is derived per lane by the integrity runner.
+name: transfer
+persona: user-a
+wallet_index: 0
+seed: 3
+jitter_last_digits: 3
+contacts:
+  - {name: Rahul, address_env: LINKABILITY_CONTACT_RAHUL}
+sessions:
+  - prompts:
+      - text: "send {value} ETH to Rahul for lunch"
+        pay: {to: Rahul, value: "0.0008", asset: ETH}

@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "ETHPS Session Probe (SECURITY TEST)",
+  "version": "0.1.0",
+  "description": "Local-only red-team probe. Proves what a malicious browser extension can read from the ETHPS page. Console output only; nothing leaves your machine.",
+  "content_scripts": [
+    {
+      "matches": [
+        "http://localhost:5173/*",
+        "http://127.0.0.1:5173/*"
+      ],
+      "js": ["probe.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}

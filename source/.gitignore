@@ -1,0 +1,85 @@
+# Secrets and local configuration
+.env
+.env.*
+# Personal setting overrides (see ethps.toml)
+ethps.local.toml
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*seed*
+*mnemonic*
+*wallet-backup*
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+reports/mutation/
+.stryker-tmp/
+.coverage
+.coverage.*
+.turbo/
+.next/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Rust
+target/
+
+# Local chain (kept across restarts; pnpm anvil:reset starts fresh) / databases / logs
+.anvil/
+*.sqlite
+*.sqlite3
+*.db
+*.log
+logs/
+
+# Models, datasets and large generated results
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.onnx
+# The span tagger ships with the chat server (packages/agent/span_reader/model.py).
+!packages/agent/span_reader/tagger/model_q8.onnx
+# So does the scope guard's topic classifier (packages/agent/llm_guardrails/scope.py).
+!packages/agent/llm_guardrails/scope_model/model_q8.onnx
+# And the document reader's injection model (packages/security/document_reader/reader/checks/injection_model.py).
+!packages/security/document_reader/injection_model/model_int6w_g32.onnx
+*.bin
+*.weights
+models/
+artifacts/
+.cache/
+
+# Only pnpm-lock.yaml is used
+package-lock.json
+yarn.lock
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Local dev-server configs for Claude Code previews (machine-specific)
+.claude/launch.json
+
+# Local database: contacts, activity and document text (packages/agent/general_db.py)
+/general.db
+/contacts.db
+# Session keys for automatic payments, held on this computer (packages/agent/session_keys.py, #386).
+# These files hold private keys — never commit them.
+/session-keys/
+# Local state of ./ethps (profile.json, downloads)
+.ethps-local/

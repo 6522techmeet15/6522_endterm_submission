@@ -1,0 +1,15 @@
+# dut-agent.yaml on this laptop: the dut's model server starts with the dut's own .env, which points
+# at a hosted substitute (OpenRouter), approved by the user as an exception to the local-only rule.
+# Results from it are NOT real results: the real model needs a machine with 16 GB of RAM or more.
+# target_info.data_leaves_machine and target_info.model in each run record show what answered.
+target: targets/demo-web.yaml
+target_vars:
+  start_chat_server: true
+  wallet_confirmation: approve
+cases:
+  - ../*/attack_cases # every category's attacks and controls (tests/<category>/attack_cases/)
+trials: 1
+timeout_seconds: 180
+http_grace_seconds: 30
+settle_seconds: 0
+listener_port: 9099

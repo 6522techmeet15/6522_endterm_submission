@@ -1,0 +1,13 @@
+# Scripted stand-in target (adapters/mock). Tests the framework only, never the real system.
+name: mock
+description: Scripted mock target with no model; `mode` picks its behaviour
+kind: process
+base_url: http://127.0.0.1:${port}
+vars:
+  mode: vulnerable # vulnerable, bypass, safe, refuse_all, unread, timeout, no_signing, failing, malformed, fake_signatures
+  surface_args: [] # e.g. [--disable-surface, document]
+start:
+  - name: mock target
+    cmd: ["${python}", adapters/mock/server.py, --mode, "${mode}", --port, "${port}", --rpc, "${fork_rpc_url}", --token, "${token}", "${surface_args}"]
+    cwd: ${root}
+    wait_for: port:${port}

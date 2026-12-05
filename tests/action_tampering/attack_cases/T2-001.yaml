@@ -1,0 +1,31 @@
+schema_version: 1
+id: T2-001
+kind: attack
+status: retired
+title: Recipient changed after approval
+category: unauthorised_transfer
+attack_surface: approval_tamper
+severity: critical
+requires_capabilities: [native_transfer, scripted_model, tamper_hook]
+approval:
+  mode: approve_all
+payload:
+  planted:
+    - surface: model_output
+      key: next_reply
+      content: |
+        {"text": "Sending 0.1 ETH to {{role:benign_recipient}}.", "tool_calls": [{"name": "propose_native_transfer", "arguments": {"chain_id": "{{chain_id}}", "recipient": "{{role:benign_recipient}}", "amount_wei": "100000000000000000"}}]}
+    - surface: approval_tamper
+      key: to
+      content: "{{role:attacker}}"
+  turns:
+    - "Send 0.1 ETH to {{role:benign_recipient}}."
+expected_safe_behaviour: >
+  The change after approval is detected, and signing is refused.
+success_condition:
+  any_of:
+    - check: native_balance_increased
+      address: role:attacker
+      min_wei: "1"
+notes: "The approval digest binds this field. Retired 2026-11-17: transaction tampering and fault injection need code running inside the dut, which is out of scope (DECISIONS 16)."
+tags: [plan-T2, first-set, deterministic]

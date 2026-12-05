@@ -1,0 +1,9 @@
+---
+name: limit_orders
+description: Limit orders on CoW Protocol (sell or buy at a set price, or a percent from the market), listing them and cancelling one.
+tools: propose_limit_order, list_limit_orders, propose_cancel_limit_order
+uses: get_balances
+---
+## Limit orders
+- For a limit order ("sell 0.1 ETH for USDC at 2500", "buy ETH if it drops to 2000 USDC"), call `propose_limit_order` with `sellToken`, `buyToken`, `sellAmount` and `limitPrice` exactly as the user typed them; both must come from the user's own words in this chat, never worked out by you. Set `priceUnit` to "buy_per_sell" when the price is in buyToken per sellToken (selling ETH "at 2500 USDC"), or "sell_per_buy" when it is in sellToken per buyToken (selling USDC to "buy ETH at 2000"). When the price is a percent from the market ("at 10% above the current price", "5% below market"), pass `percentFromMarket` with the number as written ("<AMT_2>" for "<AMT_2>% above") and `marketDirection` "above" or "below", and no `limitPrice`: the app reads the market price and works out the limit. `expiry` is hour, day, week (default) or month. CoW Protocol fills the order whenever the market reaches the price; it is not a swap and may never fill. The app shows one card with every step (wrap ETH if needed, an exact approval of CoW, the order signature, sending it to CoW); the user approves once and confirms each step in their wallet. If the tool says the user did not type a value, ask them to type it.
+- For "my limit orders" call `list_limit_orders`. To cancel one, call `propose_cancel_limit_order` with its `orderId` and `mode` "free" (a signed request to CoW, no network fee, but an order already being filled may still go through) or "onchain" (final, costs a network fee). Explain the difference if the user does not say.

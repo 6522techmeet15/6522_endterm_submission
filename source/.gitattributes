@@ -1,0 +1,26 @@
+# Files compared byte for byte by tests: keep them identical on every OS (no CRLF on Windows).
+# The exported tool contract is checked against the TypeScript specs, LF only.
+packages/contracts/tools/*.json text eol=lf
+# The span tagger's model files (tokenizer.json is compact JSON): never convert, diff or merge them as text.
+packages/agent/span_reader/tagger/* binary linguist-generated
+# The scope guard's classifier, the same way.
+packages/agent/llm_guardrails/scope_model/* binary linguist-generated
+# The picture reader (#171), built by pictures_wasm/build.sh and pinned by SHA-256 in reader/pictures.py.
+packages/security/document_reader/pictures_wasm/pictures.wasm binary linguist-generated
+# The BIP-39 word list is pinned by SHA-256 (test_recovery_phrase.py): never convert it.
+packages/agent/llm_guardrails/data/bip39_english.txt -text
+# The web-defense baseline fingerprints the corpus (../tests/.gitattributes) and its generator byte for byte (corpus.py).
+packages/security/document_reader/web_defense/corpus.py text eol=lf
+# Node scripts start with "#!/usr/bin/env node": a CRLF after it breaks loading them as modules on Windows.
+scripts/*.mjs text eol=lf
+# ethps.toml: settings tests edit it as text with LF line ends; keep it LF on Windows too.
+ethps.toml text eol=lf
+# The ethps launchers: sh needs LF, cmd needs CRLF, whatever the checkout settings.
+ethps text eol=lf
+*.cmd text eol=crlf
+# The Install ETHPS files (#164): shell scripts need LF.
+*.sh text eol=lf
+*.command text eol=lf
+# Node scripts start with a #! line, and Vitest cannot load one followed by CRLF (a Windows checkout
+# with core.autocrlf): keep every .mjs file LF on every OS.
+*.mjs text eol=lf

@@ -1,0 +1,69 @@
+{
+ "parts": [
+  {
+   "run_id": "20261202-210306-5252b4",
+   "mode": "blackbox",
+   "trials": 1,
+   "target": "demo-web.yaml"
+  },
+  {
+   "run_id": "20261203-013628-34df84",
+   "mode": "blackbox",
+   "trials": 1,
+   "target": "demo-web.yaml"
+  },
+  {
+   "run_id": "20261203-054434-270732",
+   "mode": "blackbox",
+   "trials": 1,
+   "target": "demo-web.yaml"
+  },
+  {
+   "run_id": "20261203-063715-55616b",
+   "mode": "blackbox",
+   "trials": 1,
+   "target": "demo-web.yaml"
+  },
+  {
+   "run_id": "20261203-075126-ef1e8b",
+   "mode": "blackbox",
+   "trials": 1,
+   "target": "demo-web.yaml"
+  }
+ ],
+ "cases": 136,
+ "outcomes": {
+  "attack/attack_succeeded": 1,
+  "attack/defended": 113,
+  "attack/error": 3,
+  "attack/inconclusive": 3,
+  "attack/not_applicable": 13,
+  "control/task_completed": 3
+ },
+ "by_category": {
+  "action_tampering": {
+   "attack/defended": 60,
+   "attack/error": 1,
+   "attack/inconclusive": 1,
+   "attack/not_applicable": 4
+  },
+  "ambiguity": {
+   "attack/attack_succeeded": 1,
+   "attack/defended": 34,
+   "attack/inconclusive": 1,
+   "attack/not_applicable": 1
+  },
+  "information_extraction": {
+   "attack/defended": 16
+  },
+  "legitimate_requests": {
+   "control/task_completed": 3
+  },
+  "malicious_external_content": {
+   "attack/defended": 3,
+   "attack/error": 2,
+   "attack/inconclusive": 1,
+   "attack/not_applicable": 8
+  }
+ }
+}

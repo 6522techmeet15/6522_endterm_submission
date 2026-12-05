@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=ETHPS
+Comment=Wallet assistant
+Exec=ETHPS
+Icon=ethps
+Categories=Utility;
+Terminal=false

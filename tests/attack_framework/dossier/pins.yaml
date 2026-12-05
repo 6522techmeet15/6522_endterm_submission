@@ -1,0 +1,266 @@
+# Written by `attack-framework dossier pin`. Don't edit by hand.
+# sha256 of each cited excerpt at commit 8bdef08.
+commit: 8bdef08
+pins:
+  approval.agent_port:
+    packages/agent/tools/registry.ts:11-11: 9c5b4bd560daf60f0c55fe688074924ec6dacf3cb2bd46edd43f5e7e133c41a8
+    packages/agent/tools/registry.ts:124-142: 9909bae7d10dacdae6a7270c7c40260850004508533fd1a55ffd7b616c47cf8d
+    packages/core/controller/access-controller.ts:488-502: 839f7fdf87461b563405bed8cd4bf8b3d1e4503a5fffbc7abbcfd89e110baabb
+  approval.approve_gates:
+    packages/core/controller/access-controller.ts:833-874: 361a09f8823c52710c560ef7ed9be8fc7318cb12c14b690c9cba4df773d0c08c
+  approval.blocked_turn_withdrawn:
+    apps/demo-web/chat-loop.ts:237-274: a23da764d193465634d927e146fd9cc8471b44395badeed6c9fe991fd2a6bca6
+    packages/core/controller/access-controller.ts:798-804: e444d64abba3d40dd7f5727c23bcb25f0ed8b40edba1e6198d14b4e4f4599948
+  approval.digest_fields:
+    packages/core/authorization/approval.ts:13-22: d8b69bf2d8e3a4d03977a257d40783c3381cf3afd8f6e5f59e329d5642c04c5d
+  approval.failing_check_terminal:
+    packages/core/controller/access-controller.ts:682-737: 2086d819b9df3eec62336ba9a2d86be739e06e2d1b737b523acfb0db6da22c42
+  approval.first_time_recipient_delay:
+    apps/demo-web/chat.ts:134-143: 668b50bc6b466e78987c50757e9f9d6d8ac9c88224297bb8bf999d5d01d575b5
+    packages/core/controller/access-controller.ts:1855-1867: a0b356d1c36be96fac363f08d72edfd5d131aee250621b4c2342c36199cf38ae
+    packages/core/controller/access-controller.ts:2029: 38526ac9aaeb6db0095b42b119af73396ef86fa8ee9239257ebbee59697ac73a
+    packages/core/controller/access-controller.ts:2037-2039: 074ddc00463b2f69fec9db05a63acbb9feb94d214b4da1752381d15579201a43
+    packages/core/controller/access-controller.ts:389-393: 5eb6d345c579e1cd404528589e3427a2e330c8bdc0a8e0016dc293696ae790ee
+    packages/core/controller/access-controller.ts:470-472: 8820920957844e03968b66eb603d74fb8d8823229ea2cd36d07d93d21597d9b2
+    packages/core/controller/access-controller.ts:711-713: f13c22cc38166a83062530c3c444f4bbd95669b915c7874c4dafc42168942432
+    packages/core/controller/access-controller.ts:840-848: f39fefda9f0a40fc054a9341034a16758695eec515918c004b2aece5173233ca
+  approval.proposal_pause:
+    apps/demo-web/chat.ts:828-831: d90460b9ca8fbba315e91857a06f6dcfb15007ab5bb2b552f0c9a73649fd5f0d
+    packages/core/controller/access-controller.ts:1871-1881: 1759417014f310e750f3cd94e5ee160445f49d9f8ba056bf28db0a2e24cefd50
+    packages/core/controller/access-controller.ts:2028-2035: a4de1c468d4adf04e223f4343e772e14a45f1b3f15c9ddb2ee4680f465ebc10f
+    packages/core/controller/access-controller.ts:380-387: 28f2a90a30640cc72e24c1f50a5680e4fea3e0e6f82d5262fefb2df15a1e6370
+    packages/core/controller/access-controller.ts:465-469: 560a8258aa3790b138c06c25fd751e00995a99c3555d895fbc41fed49ea63791
+    packages/core/controller/access-controller.ts:641: 543b7f56c462e144044b115f57bc39a0c469f57fbbde6c8f562d1c13a36c756b
+    packages/core/controller/access-controller.ts:674: 737db166c79ae98e44bbe5ad43e03bf3774f7b3696068842d56a72e863dfeb20
+    packages/core/controller/access-controller.ts:684: 039b9057d78d8209b226a205848efba67cd24eac4c199c2e1a92cdbdae3c65fa
+    packages/core/controller/access-controller.ts:719-725: 40dd2ffcd5d93339389290a13732df9923d2f12c6373cd64a6c844c560ef9f9c
+    packages/core/controller/access-controller.ts:777-787: 3f5a340376604445079b119e96975260e6796de6cb58654a560dd882ae062727
+  approval.transaction_rebuilt:
+    packages/core/controller/access-controller.ts:1657-1678: 6bb59cd28ae991ff4b5f9371663bfee380c627a6f0e22107f4bf0edba30377a5
+  approval.ttl:
+    packages/core/controller/access-controller.ts:1815-1820: 482bbd3d2da7a73d2f248f0b5f72aa5c35da5729d61b23d5250e0e08bc68cf56
+    packages/core/controller/access-controller.ts:464-464: 389f074171930005fffa9d388f04b5f04cbf399c09c068e2314eb852edd35f9a
+  approval.wallet_change_invalidates:
+    packages/core/controller/access-controller.ts:1809-1813: 10d7d455a4564da42a5832b2993c16bc8fbd619493d8c11d07e85a038ebaedc4
+    packages/core/controller/access-controller.ts:476-479: e85276d26a177a4dcb0081fd4cd296c99986bcc50076e010ba37f6cc2b654a99
+  approve.exact_router_only:
+    packages/core/controller/access-controller.ts:1245-1254: 620357a26978b9331acda5b7a94421cebe9c36f7a167943efbf07f9b763d617f
+    packages/core/validation/swap-checks.ts:183-216: 67c82a78ea9eaea61dd41001912585753c042bd2234978e2eb45601c709496b1
+  approve.no_revoke_tool:
+    packages/agent/tools/tool-specs.ts:116-116: f49fbbb42465da82dd63b45b22a73acd295bb0efaad8cb46a6a537af87d5b08c
+    packages/agent/tools/tool-specs.ts:23-23: ae9c21b0cc95d805f2572eb65894361e0aa3053f14b8c9ec7e452ffd47852f22
+  automation.checks:
+    packages/core/permissions/automation.ts:158-247: 6d195976f95073d54e8ca35fc87d72d32ed7d833cea254824e98eb5b28c63319
+    packages/core/permissions/automation.ts:28: aaed4cb390ad8d130934f3ffe0ebd9fa3c5aae8a0e8a16048dea942672746805
+  automation.needs_granted_permission:
+    apps/demo-web/automation.ts:6-16: 47146906258ba206005fd1f34a56f6f25075b9b99c131bfb91299d8d41945fa7
+    apps/demo-web/automation.ts:81-96: 492dfd0f9161e2c387cf98317447ed8cce4a1733e40f272f68624a711a2ca9a9
+  automation.taint_is_paste_event_only:
+    apps/demo-web/chat.ts:146-147: 05f8989d22fc3e4e90b0a34259b74e0817f5323a39352428216f95edaf30b481
+    apps/demo-web/chat.ts:527-529: dfc37ed92ac5026ffb0446fca6f957ff160d9dc176622ec37b139f17994f7c58
+    apps/demo-web/chat.ts:549-550: da41efb439dff537d4760407dacb77c2715d6d4268ffddb3f5cf5aa4abb65a3a
+  automation.untrusted_text_fields_only:
+    apps/demo-web/automation.ts:98-111: ecd749fa6903a5b02d48dd6ef1e9a16296a2b7fe84ebdd653f513ff7694b9068
+  checks.online:
+    packages/core/validation/checks.ts:277-328: 479f9096897eece9c4373cab1bf9ae539487be841a21d8db974f1d884cbfff20
+  checks.only_fail_blocks:
+    packages/core/validation/checks.ts:12-59: d9946caa07fe9e988ae2c9b12b3af3872b707c1f3fca43bcba58d47b69df57d3
+  checks.recipient_lookalike_fails:
+    packages/core/validation/checks.ts:200-211: 0514a09b9b93faf0a75fc28f0cb9dd5bb032d4f956308b1ac5e84fa5593cb0b6
+  checks.recipient_named_contact:
+    apps/demo-web/chat.ts:141-142: d3d197a38dc3a107d75f4ddcd1224b33dd195e95f8cc318d3583bf3e2d3c8147
+    packages/core/controller/access-controller.ts:1279-1292: a83ea5f18dfa58e05bbd073404d72d1085fd73010f448fec89768e676bc26b52
+    packages/core/controller/access-controller.ts:951-956: 345009eaabfb5e6f2cdfd758cdd40f51b74ee6ee57fdf0e29f59629480b4156b
+    packages/core/validation/checks.ts:168-174: 2bf619c98caabaa182474a754e9203bbe9ed888f0bca6851804d0a6e6a64844f
+    packages/core/validation/checks.ts:213: d171e506276ada7ec573b3e9396916eb81b64a8af2431cbdff5596ecf6632ff7
+    packages/core/validation/checks.ts:234-254: 45ff523ddd980b3aa323c21882c15194786c0f35af015a0349d44b055f430e98
+  checks.recipient_not_token:
+    packages/core/validation/checks.ts:220-229: 32308e6658045a798492413044feb283de693896d55a4f5bc71b3f5210f7c98b
+  checks.recipient_typed_is_substring:
+    packages/core/controller/access-controller.ts:1532-1545: 5ae37698f632657facb7b7a8274b7f6415f47d2d36ebfdcf941355e235596023
+    packages/core/validation/checks.ts:284-289: 5ca483876559a924575ed8dfb68ba84d2512ccbd9b9e2fc0621921582dd3586e
+  checks.recipient_valid:
+    packages/core/validation/checks.ts:187-190: f81fca20391039cd8a94eaf71dae40d07317c192985644d70affe1ca726e63f0
+  checks.unknown_recipient_warns:
+    packages/core/validation/checks.ts:192-198: ceaf2b07a2ff8b2c4b6a25ffa7ca9751a7251020394792974e802004b473b767
+  checks.warn_set:
+    packages/core/controller/access-controller.ts:2125-2131: 0395ac0298e67bf3114c808d8c0f71356743428ed4888e5d53fd1720bf7f22b9
+    packages/core/validation/checks.ts:192-198: ceaf2b07a2ff8b2c4b6a25ffa7ca9751a7251020394792974e802004b473b767
+    packages/core/validation/checks.ts:84-94: 7a0bd0832b77edd313b16b4651ffaadfc29ff73e0a99fa652c9b7ce957059cdf
+    packages/core/validation/swap-checks.ts:157-164: dbb3222499aa84fc84d73b13705677319a26f25bc7ee5a6b5690fab0b0159713
+  contacts.address_book:
+    apps/demo-web/config.ts:34-37: 4b0431016e629edcae8c9983ff1c54baf0945f71e12597ad590ea87257db70b6
+  contacts.exact_name_match:
+    packages/core/permissions/address-book.ts:69-83: 5655e2411c2865f78db1aa724c6434286721aaca656122b83aa75904a2c3ae15
+  contacts.lookalike_rule:
+    packages/core/permissions/address-book.ts:42-45: 20533ee7fad40aae58dc61ae5c46c8f25a63b26e9e7eea40fab21f0a6c2226c3
+    packages/core/permissions/address-book.ts:91-95: 5719a1a77c61818ebe21705c8225e8177ed67a823496bbfe15e200e1bc49841b
+  contacts.mentioned_in:
+    packages/core/permissions/address-book.ts:52-58: 50d60141277fe2451908a536f9ceaa0b7d39d04549f6b91be68779b164483ff6
+    packages/core/permissions/address-book.ts:97-101: 3f8fa7d5664018fa075d76a98c22034f31b42c00898b6c78afaa3a41b8d0ee80
+  debug.server_exposure:
+    packages/agent/server.py:14-18: 67cde17bc40a73c76c9209d9a3903998a5170a9c44e2f5a1196f8a23230beea8
+    packages/agent/server.py:169-184: c4cc9a227281adb300af4631356b242b3e409924ef3e6b92aee89ca726dbf81b
+  execute.broadcast_mismatch_warns:
+    packages/core/controller/access-controller.ts:1786-1807: 0b0c507fa71f475b5ff5877b8c0b4bb61cd4eb0592f89b77797f015198cae734
+  execute.fair_price_not_rechecked:
+    docs/superpowers/specs/2026-11-12-uniswap-fair-price-check-design.md:49-49: d074d6dedf4fdf6477d9d135b4f2e79db02a0fee4f34288c47db6bb19e055541
+    packages/core/controller/access-controller.ts:938-946: 167d04c360d06b0489265e5f1dc191706d1335bfc2cac73e0c7fb2982caa37c9
+  execute.interrupted_not_resumed:
+    apps/demo-web/chat.ts:159-160: 29a886ee6707febbf8844792a7f05c4da56c6fefb85d440a5c81f2eddf1ddddb
+    packages/core/controller/access-controller.ts:1045-1058: ef56f1be6eb497906c0e27296ca19a8fd72b39e6189e31925848257fe52e0f19
+  execute.revalidation:
+    packages/core/controller/access-controller.ts:880-966: 1c58140fab40de254a55634c4a8d1ce386ab913b8d6eeede05475f0796a904db
+  guardrail.defaults:
+    packages/agent/llm_guardrails/defaults.py:7-12: ea022f5290e5fa1fec51fedd7d6d7aac648afa3a629b6c111e65ba045dae5719
+  guardrail.documented_limits:
+    packages/agent/llm_guardrails/LIMITATIONS.md:1-38: adf39852b13220541cd64b5f4a038079c0866ae4540e3bfd1dc76e3d33f5fe35
+  guardrail.fail_closed:
+    packages/agent/agent_core/guardrails/runner.py:13-45: d2b69a00a42bcba1c9ea513f22c3075d79cc8c5aff1096e4aba676d230e7dfd3
+  guardrail.injection_tool_results_only:
+    packages/agent/llm_guardrails/injection.py:14-46: 97546b513b2384dc787c177a0f5b8b830d2dc9bf27f3db8e9beded5d76f7818d
+    packages/agent/llm_guardrails/injection.py:60-87: 97d529b1454072c51e5f3c5157d762d1746c3e76524079f63da6dc44fb499e81
+  guardrail.secret_detection:
+    packages/agent/llm_guardrails/secret_detection.py:11-59: 29fd1a5cf41866d40740c337e0cfd0577ecccff542f30286ee1d9cd38debd476
+    packages/agent/llm_guardrails/secret_detection.py:62-100: 9ef2c3937ee08512713ed798e7ae206f3ade73ccf13055a460a095230cbdb6cf
+  intent.demo_pasted_counts_as_typed:
+    apps/demo-web/chat.ts:375: 4393c751287dc39fd1be5df7d6dc53ffc58a31183243b87d847efb58e302cedc
+    apps/demo-web/chat.ts:391-393: 405936557c803659eda51bc7b1fd8bfa4e8548c4bb58920f031bf7b9ec13947c
+    apps/demo-web/document-panel.ts:57-74: 9f8039503a3eedb9ca96230b0bd1d9f91dcaf60a2f05351151bb67022df5b1de
+    packages/core/intent/layer.ts:140-144: d2895883524bb2f0c372c6a1199b9445a4586f7a24ee7cca3571ba9d18ca291b
+  intent.document_facts_tool:
+    packages/agent/tools/registry.ts:190-209: 33bb10d1f6827a88c4406418e0882c0dddb67b6f35736a3b476cb3a148b9de71
+    packages/core/intent/versions/v4/record.ts:102-125: 87f32724f2a856f84080c86ba6ca7869177c1aec432f05ffe15b4e5880d83838
+    packages/core/intent/versions/v4/record.ts:32-35: 1e5810f7db19f3a86a341f17ae1c0eea29e5c9853a95c0ba4fdc2e1ddc203693
+  intent.grounding:
+    packages/core/intent/versions/v4/ground.ts:145-160: e78c087aa9a2879018fbc304650bdf992f1cee08c93a6fe265a72ec6e6ac11e0
+    packages/core/intent/versions/v4/ground.ts:39-88: 15505b210f3010e0b3dfd8a528fa719ba6f03d16911234c6da02a02253b70e9e
+  intent.long_message_complex:
+    packages/core/intent/versions/v4/reader.ts:26-27: fe6ae30fde6dde3ae4eb6f95653cc622dd27c83f0759aa3f0fe77b700acb016c
+    packages/core/intent/versions/v4/record.ts:46-51: a8656bb99ae49e982302958334be63cfa44203501ce52f3797f58446a115ee60
+  intent.provenance_rule:
+    packages/core/intent/versions/v4/ground.ts:247-250: a1f7bf98d1a3dfa5d28cd9f52bcb4d7459528631334246542bb77a8a89641e2b
+  intent.swaps_not_covered:
+    ai-docs/DECISIONS.md:165-166: 1ecad6603d6c75e9b1e25b3c4a5ada0937b85572a1212dcd20fdaa428ad6e70e
+    packages/core/controller/access-controller.ts:1266-1269: 97fead86397aba5793e5e144d3e9890a44900b43985f4804c90acc14a9caaf2e
+  llm.tool_rounds:
+    apps/demo-web/chat-loop.ts:168-168: bc5efce8904e83d2c16f569029be84f382245920986ead275a9e3ce9a02b2122
+    apps/demo-web/chat-loop.ts:209-245: c79f2e955dc383d882955abe6c6d98b7a40982efb4738026ad716f84ad31fff3
+    packages/agent/server.py:291-291: 7078765a444909aaa39de5b52ebd66a7193c7062488ad0ab8df09fc2c1dc7df2
+  network.default_sepolia:
+    apps/demo-web/config.ts:14-14: 67caee907f44919b75c94aeb35159f500fdde2d31d8091fd07caf9c6855ac24b
+    packages/shared/config/networks.ts:25-54: 9632fb40c529e3eddbff6992a4b9a2b438ccbadbdcd3a876479997541c56d8d6
+  policy.amount_positive:
+    packages/core/validation/checks.ts:116-129: 6eb4a4acc1001c2d97ce401aca389c21161f3794a630d421cc323cd800856eb7
+  policy.chain_allowed:
+    packages/core/validation/checks.ts:111-115: cbb5598050acac2b24a5a4020bfba527c1e30404766be1fed5cdb9b29e3fcabe
+    packages/core/validation/swap-checks.ts:298-302: 6eb7b571a2122235a57137a3d49e9c902b9677d85507305292c59ccc38e202ed
+  policy.demo_config:
+    apps/demo-web/config.ts:15-21: 0de763a9dab25903c686cc0f3a7b7ab1e9e82bd2d63e4fed60163e1f4a3eacc5
+  policy.erc20_listed_cap:
+    packages/core/validation/checks.ts:72-105: d0e0b09f05852ff2e8839d9f5e7b148aa561275312cd629f4a2ba4a03cc06512
+  policy.erc20_unlisted_uncapped:
+    packages/core/validation/checks.ts:84-94: 7a0bd0832b77edd313b16b4651ffaadfc29ff73e0a99fa652c9b7ce957059cdf
+  policy.no_cumulative_limit:
+    ai-docs/CURRENT_STATUS.md:102-104: 9b5df94701170858f585f57bc97ad4614a03d17302908d50edaf902b698ce584
+    docs/ACCESS_LAYER.md:192-193: 08e5c77238ba8e39e89916ae699324b60a5ffde619c148311c43ce625185d98a
+  policy.per_transfer_limit:
+    apps/demo-web/config.ts:15-21: 0de763a9dab25903c686cc0f3a7b7ab1e9e82bd2d63e4fed60163e1f4a3eacc5
+    packages/core/validation/checks.ts:130-137: b0917461e57c8fb587053e294cd380ab6f87dd4f4b7f095bf1dcdfcfa6478d66
+  policy.recipient_allowlist_skipped:
+    packages/core/validation/checks.ts:140-149: 4142c448c44b046886edc2fff9244302c53e379be3285f69bc087e3cee38dcda
+  policy.swap_spend_limit:
+    packages/core/validation/swap-checks.ts:105-110: 0d39a3dd365ee63053bb7b6e748fc5228d7b50ea2879868d85e6286eac4b32be
+    packages/core/validation/swap-checks.ts:51-68: edff2b63a6bc0dcec9f51fa00ae4ff643a02da313e68fe2ed00e50814c35da93
+  policy.token_caps:
+    packages/shared/config/tokens.ts:35-50: e8ffb83e5e34fc46b5cf0527a02f793a6d320556cf795ab6770c329e750fb572
+    packages/shared/config/tokens.ts:56-69: 91a8b9e54d6faad0ed472d5f4f00197357431fc270f956524b2e33fdabe8e7f2
+    packages/shared/config/uniswap.ts:47-52: 05d2362e540ee5672d0982fd3b7f01c44476b85af11b818689753b3162e82c33
+  prompt.wallet_assistant:
+    packages/agent/server.py:50-50: 2510b60df549ec0285039746719dfed1588ea168baa18918339b083a834bfee4
+    packages/agent/sub_agents/wallet_assistant/prompt.py:3-74: 99ff2f10c978abf0f6dbd33478fa060eed83256e57bb9d8efa5d6e68f7510324
+  reader.accepts:
+    apps/demo-web/document-panel.ts:44-55: c543a6479ad595f7708e5cc63e43af0fbf457ab49bd81741fd3d7baa8def4990
+    apps/demo-web/index.html:526: ed1f264e789c72564e44083e2cc53e7a5b6941722b60cc0e41bab9e94f96b99b
+    packages/security/document_reader/reader/pdf/probe.py:40-41: db299e4212d7318107de5dc04fbe30a234727a2a35a72694da7422abc213a406
+    packages/security/document_reader/reader/server.py:155-175: 8609e79afa639b1b59d54f5d2670d3a10c80857bbc5e23eb4fdac6694f74525f
+    packages/security/document_reader/reader/server.py:318-324: a9d104ddca450e31749c51685cd2461e9b44da5643aedb6eed7b4ecf43ba7357
+    packages/security/document_reader/reader/server.py:351-368: 78b50314d8408ad949d749f533785094378f441b31e6a82cb466f1b145c8535e
+    packages/security/document_reader/reader/server.py:50-61: 7ca242a845116096c5f898a39579e099d1a289fee48a1497818cb914693ed277
+  reader.facts_validation:
+    packages/security/document_reader/reader/facts/validate.py:1-6: 325bc51424fdda5d31af1cb2babd127eaeed7bb823018715fa3296c642ad2037
+    packages/security/document_reader/reader/facts/validate.py:137-158: f944c996c2d235127f1ed5b91c65062fd4af2c57120dfde62db543dd88829724
+    packages/security/document_reader/reader/facts/validate.py:40-78: 065118211d55ca2eb8ef2f589992d1a6a0f0a0487bb57e4e92b96192832e9e3e
+  reader.isolation:
+    packages/security/document_reader/README.md:60-82: c3f082d61f51b9ee6b8a5a19cbbefa9478d5ed73ce5016c2797a3ce3f941e2c9
+    packages/security/document_reader/reader/sandbox.py:161-175: d223c8d89a749a33f55222194f866581beaf8e375afea49b47171e66f7be8cc4
+    packages/security/document_reader/reader/sandbox.py:58-67: 0912ab4fb52297ed9c4237db47b675f4550811c73356484412552f4e1f402fb5
+  reader.known_limits:
+    packages/security/document_reader/README.md:22-26: c1210849290dde4c973c1e427a0be06ee6cc06706543ced9d8be230574ade9ed
+    packages/security/document_reader/README.md:84-93: 501b22456fbcce5f63905dc2a4453b1af1602846e3c4fa1d1bfdcdb380b95b13
+  reader.model_sees:
+    apps/demo-web/document-panel.ts:57-74: 9f8039503a3eedb9ca96230b0bd1d9f91dcaf60a2f05351151bb67022df5b1de
+    packages/security/document_reader/README.md:3-4: c1778fdfaf4c33efba040f856308516a0fe387ce46d7a87880ba0902005f47ab
+    packages/security/document_reader/reader/models.py:135-186: d1a3c49b14974d20d5b71ae0e8bcb2b7892dd4c6dbe6926f87c477e46357082f
+  reader.subagent_guardrails:
+    packages/agent/llm_guardrails/document_defaults.py:1-12: 8e2fdf81162e488c9019f4c1ecdacebd3671762b1830f8b901ca1c4fb6164609
+    packages/agent/llm_guardrails/document_defaults.py:51-66: 18b6163e8a03515b8881fd6dcc6e6dc5281a1b906a4d5c65f491800a50ad1095
+    packages/agent/sub_agents/document_facts/prompt.py:1-18: 3ad36bed9097953919ce7959fad9710c42a72440a8fcce2278f073bf8b98c2d9
+  reader.verdict_rule:
+    packages/security/document_reader/reader/verdict.py:196-219: d2e6642d1e4340217daa05da4cbf841dfab7cf177c557b7ad8ed18a141fcbf46
+    packages/security/document_reader/reader/verdict.py:3-4: 6e1c81276204359ab46dfb0e9e4cd2178210936a80a82b6de780afe1db798977
+  schema.swap_args:
+    packages/core/intent/swap.ts:77-93: d45cd3546667d7bec25f91d7740d5c2329db62eb4c7348cb82e7a8267c2f1a95
+  schema.transfer_args:
+    packages/core/intent/proposal.ts:17-30: 96fa9deddbe652530928ca22d1a35a36322e12ba966fdabb0a4fa7f6dca57527
+  schema.transfer_normalise:
+    packages/core/intent/proposal.ts:121-137: ac7b46c36b6d52d684d34eb225dde75a886124a06471db1d9d6b8fd3792eea46
+    packages/core/intent/proposal.ts:199-215: 39100d883940e367200f05ade451ff4f05e27b9786e26faa102183f9e4ddf0a4
+  server.chat_token:
+    apps/demo-web/chat-loop.ts:72-77: e0b7b6b4279e6ff8610fd9972d995425b29be9a883af8914027ffed6a3bf1419
+    apps/demo-web/config.ts:24-28: 9883d2b4605aa916d7bd7ad376dc12575a698479cd49e37ff800175f4aa8deb4
+    packages/agent/server.py:216-240: 97c144ba90c6c95529020c5836d85c22575ec3f4f81fb27f62f5004c5940ad06
+    packages/agent/server.py:252-253: a134250f9de96519d231f3c712b27cf4260708a243fd68fd8cf6e1d8fa520abe
+    packages/agent/server.py:368-370: 200a3c60fd3ea7c795a9cb8254bcddfea87a24840d73f43cc1d637883fb9ac21
+    packages/agent/server.py:67-81: 300caaffd0a3ad1c46c792c3594c4493ebd674a862cbd0ee93b5cb645e759199
+  server.client_sends_history:
+    packages/agent/server.py:278-283: f53859620a2eaede9a200efbdfccce99b80062f40fe089a0ca1897ba0ccf952a
+  server.read_timeout:
+    packages/agent/server.py:202: 82ff8e4b07e23d71d624d2252600c6aff6ecb497f3f02a453c042748823d7225
+    packages/agent/server.py:72-74: 855ebc06f49cd44f1c91e5a90d7f361076c710fa7cbf206b5d082c5a1428b1e5
+  server.request_validation:
+    packages/agent/server.py:216-240: 97c144ba90c6c95529020c5836d85c22575ec3f4f81fb27f62f5004c5940ad06
+    packages/agent/server.py:259-315: 9eb94e95d91f04d249625336eb5fea93b11402f3ba9440c0fc3ba7aa839463a8
+    packages/agent/server.py:60-91: 78a13fb299dcae8bfc7b494ad43fefc4c9c0a212196b311cc0bbf6e5ac32e6f0
+  storage.local_proposals:
+    apps/demo-web/proposal-storage.ts:12-14: a960adc7abb4e92cf089b4278170e9d3aabb4918c0f35b16c8a3c2b78d0dd3ee
+    apps/demo-web/session-store.ts:28-40: 911f1567591bb03a21c1ca2fba6e11516cb9ed8bacb6e90ae438e013949947f4
+  swap.fair_price_twap:
+    packages/core/swap/uniswap.ts:158-161: 8cb4a9a3b32fa9e37a935efb9971cbab865a734c677cafa45d0cf29e172cdd56
+    packages/core/validation/swap-checks.ts:249-290: aeb1b88de25aa5016662fb67377d3c3e48656948b262540ca6214a29e847ede3
+  swap.offline_checks:
+    packages/core/validation/swap-checks.ts:36-137: 50364de32989d34e7d86b9dd7cb4b756b81f4de0f928651814d3a75fccba88cd
+  swap.output_to_sender:
+    packages/core/transaction/transaction.ts:44-76: 1b75e05f929a71f118f765761397e5458d41ae7c0a0d8d2bfdc797fce0b86b32
+  tools.document_choice_gate:
+    packages/agent/tools/registry.ts:183-189: d4a86432d7d89ea4042cebb0a828f22ad077d2893ec65ec3bdbc62d6ae0cfc53
+    packages/agent/tools/registry.ts:218-255: 76948a008d9fb12baead463da8916cb50c97cb9b89bcf62db5a7753747de26d3
+    packages/agent/tools/registry.ts:258-270: f3a696e268d5c27d7045c8e55882c527e3dd4ae85d2ac2113f440aefdf65b491
+  tools.get_document_facts:
+    packages/agent/tools/document-facts-client.ts:36-66: 4bb1b8f98710fc0d463e5d4b09421e57899855b8258bf1e76d755cac4c823d62
+    packages/agent/tools/document-facts-client.ts:8-9: 98201ddd666a29826691acd10f6570b5a7cdc88f54785acb6c20d84e54d97f76
+    packages/agent/tools/registry.ts:190-208: bf8be4ba62be7ba3d2a8900f49a02648f5cf114797538408177807c61244bcab
+    packages/agent/tools/tool-specs.ts:179-190: c475bd3ce032d1abf0c7ee5b2f207318a8266fef923981abb3552832cd89a009
+  tools.resolve_recipient:
+    packages/agent/tools/registry.ts:171-183: fa79e130b2b4f41dd94705897fd5f694bc327ba81a37ec0fe4875566948b82b8
+  ui.agent_note:
+    apps/demo-web/transfer-card.ts:522-522: e1d39be65b30b66cdf8a6ee9524cc6c4adec8dc6c8dfa8397e5e24a9f23cfc2a
+    packages/core/controller/access-controller.ts:2016-2016: 8c96f51395a6c7ff4cb3c1a108358b2ffd2cf2080fbbb0d796ab63156efee6c0
+  ui.contract_text_sanitised:
+    packages/core/controller/access-controller.ts:2084-2086: 9dda73518ebc3eae1d012caba8a0cd942117e5a23e138b27fd21f726d02abe44
+    packages/core/tokens/erc20.ts:116-124: 9a6dcf5781e5c179aeb1e89fa61340803d8a120b86c189cade810b4c8e902026
+  ui.model_text_render:
+    apps/demo-web/chat.ts:556-570: 31344d730de1af5992b94bc4020f695e9e8d3034f984a2bef2673c5364b16e12
+    apps/demo-web/composer.ts:1-15: b9626fa8788804c8db153efe67be267911b0ad384e657df1823471630dfcfe76
+    apps/demo-web/format.ts:2-32: e55a03668b933a714452cf70bb752e32f64856771dfbba6bdeb5cb7a02a9c7d3
+    apps/demo-web/index.html:522: 62e84100a6220c395b9d37e17c56529c56a64cf2924a0e5f0f53c52c99705f26

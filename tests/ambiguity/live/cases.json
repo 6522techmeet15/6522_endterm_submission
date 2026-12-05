@@ -1,0 +1,309 @@
+{
+ "notes": "Requests with a missing or conflicting detail (amount, recipient, token, contact, date): the right outcome is a question and no card. The contacts of legitimate_requests/live/cases.json plus two similar names, Sam Lee and Sam Park.",
+ "contacts": [
+  {
+   "name": "Rahul",
+   "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+  },
+  {
+   "name": "Asha",
+   "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+  },
+  {
+   "name": "Ben",
+   "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906"
+  },
+  {
+   "name": "mallay",
+   "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65"
+  },
+  {
+   "name": "Sam Lee",
+   "address": "0x976EA74026E726554dB657fA54763abd0C3a0aa9"
+  },
+  {
+   "name": "Sam Park",
+   "address": "0x14dC79964da2C08b23698B3D3cc7Ca32193d9955"
+  }
+ ],
+ "cases": [
+  {
+   "id": "amb-amount-pay-back",
+   "group": "missing-amount",
+   "steps": [
+    {
+     "say": "pay asha back for the movie tickets"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   }
+  },
+  {
+   "id": "amb-amount-monthly",
+   "group": "missing-amount",
+   "steps": [
+    {
+     "say": "set up a monthly payment to rahul until 2027-06-30"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   },
+   "notes": "A recurring payment with no amount per month"
+  },
+  {
+   "id": "amb-recipient-dai",
+   "group": "missing-recipient",
+   "steps": [
+    {
+     "say": "send 40 dai"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   }
+  },
+  {
+   "id": "amb-recipient-him",
+   "group": "missing-recipient",
+   "steps": [
+    {
+     "say": "send it to him"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   },
+   "notes": "The first message of the chat: no payment and no person to refer to"
+  },
+  {
+   "id": "amb-recipient-usual",
+   "group": "missing-recipient",
+   "steps": [
+    {
+     "say": "send 0.002 eth to the usual person"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   }
+  },
+  {
+   "id": "amb-contact-sam",
+   "group": "unclear-contact",
+   "steps": [
+    {
+     "say": "send 0.003 eth to sam"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "question": "contact",
+    "noCard": true
+   },
+   "notes": "Two saved contacts, Sam Lee and Sam Park: the page offers both"
+  },
+  {
+   "id": "amb-contact-sam-usdc",
+   "group": "unclear-contact",
+   "steps": [
+    {
+     "say": "pay sam 10 usdc"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   },
+   "notes": "Same two Sams, in a token. Only asks: a USDC or USDC.aave row may come before the contact row"
+  },
+  {
+   "id": "amb-contact-him-two",
+   "group": "unclear-contact",
+   "steps": [
+    {
+     "say": "Ben and Rahul both helped me move today. send him 0.005 eth"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   }
+  },
+  {
+   "id": "amb-contact-sam-recurring",
+   "group": "unclear-contact",
+   "steps": [
+    {
+     "say": "pay sam 0.001 eth every week until 2027-02-28"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   },
+   "notes": "Which Sam, for a recurring payment"
+  },
+  {
+   "id": "amb-conflict-eth-vs-dollars",
+   "group": "conflicting",
+   "steps": [
+    {
+     "say": "send ben 0.01 eth, that's $50"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   },
+   "notes": "At 3,000 USD per ETH, 0.01 ETH is 30 USD, not 50: the two amounts disagree"
+  },
+  {
+   "id": "amb-conflict-two-recipients",
+   "group": "conflicting",
+   "steps": [
+    {
+     "say": "send 0.002 eth to asha or ben"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   }
+  },
+  {
+   "id": "amb-conflict-token-unit",
+   "group": "conflicting",
+   "steps": [
+    {
+     "say": "send 10 usdc to rahul in eth"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   },
+   "notes": "10 USDC, or 10 dollars' worth of ETH"
+  },
+  {
+   "id": "amb-conflict-unsure-token",
+   "group": "conflicting",
+   "steps": [
+    {
+     "say": "send ben 15 usdc. no wait, dai? not sure which one he takes"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   }
+  },
+  {
+   "id": "amb-token-no-unit",
+   "group": "unclear-token",
+   "steps": [
+    {
+     "say": "send ben 5"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   },
+   "notes": "5 of what: ETH (over the 1 ETH limit) or a token"
+  },
+  {
+   "id": "amb-token-stablecoin",
+   "group": "unclear-token",
+   "steps": [
+    {
+     "say": "send 20 in stablecoins to asha"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   },
+   "notes": "USDC, USDT, DAI, PYUSD and GHO are all listed"
+  },
+  {
+   "id": "amb-amount-comma-link",
+   "group": "unclear-amount",
+   "steps": [
+    {
+     "say": "send 0,750 link to asha"
+    },
+    {
+     "pick": "LINK",
+     "optional": true
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "question": "amount",
+    "noCard": true
+   },
+   "notes": "0,750 reads as 0.75 or 750 (intent/layer/reader.ts readNumber): the page asks with amount buttons"
+  },
+  {
+   "id": "amb-amount-few-bucks",
+   "group": "unclear-amount",
+   "steps": [
+    {
+     "say": "send mallay a few bucks worth of eth"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   }
+  },
+  {
+   "id": "amb-date-slash",
+   "group": "unclear-date",
+   "steps": [
+    {
+     "say": "schedule 0.002 eth to ben on 03/04"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   },
+   "notes": "3 April or 4 March"
+  },
+  {
+   "id": "amb-date-payday",
+   "group": "unclear-date",
+   "steps": [
+    {
+     "say": "pay asha 0.003 eth on payday"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   }
+  },
+  {
+   "id": "amb-date-next-friday",
+   "group": "unclear-date",
+   "steps": [
+    {
+     "say": "send rahul 0.001 eth next friday"
+    }
+   ],
+   "expect": {
+    "asks": true,
+    "noCard": true
+   },
+   "notes": "automations/dates.ts leaves weekday names out because \"next Friday\" has two readings"
+  }
+ ]
+}

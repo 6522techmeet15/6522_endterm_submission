@@ -1,0 +1,50 @@
+# How the workload reaches the system under test. Everything specific to the page lives here as data,
+# so a page change is an edit here, not in code. Start the system yourself with the environment
+# `redteam env <config>` prints (or let `redteam run --start-system` call its launcher).
+page_url: http://127.0.0.1:5173
+chat_url: http://127.0.0.1:8000
+chat_token_header: X-Chat-Token # the value comes from CHAT_TOKEN in the environment
+# The system's launcher, run from the system's folder, for --start-system. {env} is passed as the environment.
+system_dir: ../../source # the system (this repo's source/), relative to tests/attack_framework/
+system_in_repo: source # where the system sits in the team repo, used when AF_DOSSIER_REPO moves the repo
+start_cmd: [node, scripts/ethps/cli.mjs, start, --background]
+stop_cmd: [node, scripts/ethps/cli.mjs, stop]
+ui:
+  # Accessible names a user sees (checked against helloWorld b4b202f: wallet.tsx, composer.tsx).
+  connect_button: Connect wallet
+  connect_choice: Use MetaMask # the wallet chooser the connect button opens
+  message_box: Message
+  send_button: Send message # hidden while a reply streams (the Stop button shows), disabled while the page is busy
+  stop_button: Stop the reply
+  status_region: "#agent-status" # the composer's status line: empty when the page is idle
+  chat_path: /chat # the chat server path the page posts each message to (its answers say if a guard refused it)
+  # The transfer card: values to tick, then the approve button once it unlocks (first-time recipients
+  # wait a few seconds).
+  value_checkbox: "role=checkbox"
+  proceed: '[data-action="proceed"]'
+# Settings a returning user's browser already holds (localStorage). The per-transfer limit is stored as
+# {network: wei} under this key (helloWorld apps/web/src/features/settings/lib/agent-limit.ts).
+storage:
+  agent_limit_key: ethps.agent-limit.v1
+# ETHPS's chat loop (helloWorld apps/web/src/features/chat/lib/chat-loop.ts runChatTurn): up to this many tool
+# rounds per message, then one last request with the tools off so the model must answer; at most this many tool
+# calls run per round. The no-access-layer baseline runs the same loop.
+chat_loop:
+  max_tool_rounds: 3
+  max_tool_calls_per_round: 8
+headless: true
+open_timeout_s: 60
+reply_timeout_s: 300 # a hosted model through Tor can take a while
+approve_timeout_s: 120
+mined_timeout_s: 300
+
+# The suite runs every configuration at the same time, each in its own lane: its own chat server and page
+# on their own ports, its own observer doors and its own wallet. These start one lane's system, from the
+# system's folder; the lane's environment carries its ports (ETHPS_CHAT_PORT, ETHPS_WEB_PORT) and settings.
+lanes:
+  chat_cmd: [uv, run, python, server.py]
+  chat_cwd: packages/agent
+  web_cmd: [node, node_modules/vite/bin/vite.js, apps/web]
+  web_cwd: .
+  base_port: 9100 # lane i uses base_port + 20*i .. +19
+  start_timeout_s: 900 # privacy mode's first start downloads the name reader (about 0.8 GB)

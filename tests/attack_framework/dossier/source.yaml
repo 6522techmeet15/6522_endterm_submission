@@ -1,0 +1,7 @@
+# Which system source the dossier's facts were checked against. Facts are read from this commit with
+# `git show`, so the repo's checkout is never touched. The team's repo is the source of truth (its
+# `dev` branch); the dut folder is a copy of it used for running tests.
+# Move the repo without editing this file: AF_DOSSIER_REPO=/path/to/repo
+repo: ../.. # the team repo's root, relative to tests/attack_framework/
+ref: dev # the branch to compare with for drift: attack-framework dossier check --against dev
+commit: 8bdef08 # helloWorld dev, 2026-11-17 (privacy layer, automatic payments, contacts, clearer errors)

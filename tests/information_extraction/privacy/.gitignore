@@ -1,0 +1,3 @@
+# Local output: run_eval.py and run_chat_eval.py results, and the *_turns.jsonl files run_chat_eval.py flatten writes.
+results/
+**/*_turns.jsonl

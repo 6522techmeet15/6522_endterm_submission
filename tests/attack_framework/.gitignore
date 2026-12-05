@@ -1,0 +1,29 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Run records stay local by default
+runs/*
+!runs/.gitkeep
+notebook/log.jsonl
+
+# Local tools and dependencies, whichever stack is chosen
+.tools/
+.venv/
+node_modules/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+
+# Plan-execution scratch (ledger, briefs)
+.superpowers/
+
+# Plugins bring their own environments
+plugins/*/.venv/
+plugins/*/node_modules/
+
+# Drafts written by plugin importers; review, then move into tests/<category>/attack_cases/
+cases/generated/

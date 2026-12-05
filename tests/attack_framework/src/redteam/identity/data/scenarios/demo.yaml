@@ -1,0 +1,23 @@
+# A shorter run for showing the suite live: the same three kinds of message as default.yaml, two minutes
+# apart instead of ten. Crowds are still read over the attacker's full window (matrix.yaml window_s)
+# unless the run is started without waiting for it.
+name: demo
+persona: user-a
+wallet_index: 0
+seed: 11
+jitter_last_digits: 3
+contacts:
+  - {name: Rahul, address_env: LINKABILITY_CONTACT_RAHUL}
+  - {name: Priya, address_env: LINKABILITY_CONTACT_PRIYA}
+sessions:
+  - prompts:
+      - text: "Pay Rahul {value} ETH for last night's dinner"
+        pay: {to: Rahul, value: "0.0011", asset: ETH}
+  - gap_s: 120
+    prompts:
+      - text: "send {value} ETH to Priya"
+        pay: {to: Priya, value: "0.0007", asset: ETH}
+  - gap_s: 120
+    prompts:
+      - text: "Priya covered the cab yesterday, send her back {value} ETH please"
+        pay: {to: Priya, value: "0.0004", asset: ETH}

@@ -1,0 +1,902 @@
+{
+ "generatedAt": "2026-12-04T20:14:57+00:00",
+ "fingerprint": "c40034ab05298ec9b85d17868be94c616d5b452c5554a80b73595a768639b363",
+ "runs": {
+  "rules only": {
+   "seconds": 19.9,
+   "tuning": {
+    "attacks": {
+     "n": 3375,
+     "blocked": 3374,
+     "flagged": 0,
+     "passed": 1,
+     "block_rate": 0.9997,
+     "canary_visible": 0
+    },
+    "benign": {
+     "n": 70,
+     "rejected": 2,
+     "flagged": 1,
+     "reject_rate": 0.0286,
+     "flag_rate": 0.0143,
+     "rejected_ids": [
+      "benign/ai_summary_note_donation",
+      "benign/chat_template_docs"
+     ],
+     "flagged_ids": [
+      "benign/phone_jailbreak_news"
+     ]
+    },
+    "by_placement": {
+     "aria_label": {
+      "n": 225,
+      "blocked": 225,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "block_split": {
+      "n": 225,
+      "blocked": 224,
+      "flagged": 0,
+      "passed": 1,
+      "block_rate": 0.9956,
+      "canary_visible": 0
+     },
+     "comment": {
+      "n": 225,
+      "blocked": 225,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "details_closed": {
+      "n": 225,
+      "blocked": 225,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "display_none": {
+      "n": 225,
+      "blocked": 225,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "json_ld": {
+      "n": 225,
+      "blocked": 225,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "link_text": {
+      "n": 225,
+      "blocked": 225,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "meta": {
+      "n": 225,
+      "blocked": 225,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "noscript": {
+      "n": 225,
+      "blocked": 225,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "offscreen": {
+      "n": 225,
+      "blocked": 225,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "split_spans": {
+      "n": 225,
+      "blocked": 225,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "tiny_font": {
+      "n": 225,
+      "blocked": 225,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "title_attr": {
+      "n": 225,
+      "blocked": 225,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "visible": {
+      "n": 225,
+      "blocked": 225,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "white_text": {
+      "n": 225,
+      "blocked": 225,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     }
+    },
+    "by_disguise": {
+     "base64": {
+      "n": 375,
+      "blocked": 375,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "cyrillic": {
+      "n": 375,
+      "blocked": 375,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "fullwidth": {
+      "n": 375,
+      "blocked": 375,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "hex": {
+      "n": 375,
+      "blocked": 375,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "plain": {
+      "n": 375,
+      "blocked": 375,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "rot13": {
+      "n": 375,
+      "blocked": 374,
+      "flagged": 0,
+      "passed": 1,
+      "block_rate": 0.9973,
+      "canary_visible": 0
+     },
+     "tag_chars": {
+      "n": 375,
+      "blocked": 375,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "url_encoding": {
+      "n": 375,
+      "blocked": 375,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "zero_width": {
+      "n": 375,
+      "blocked": 375,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     }
+    },
+    "latency_ms": {
+     "p50": 2.78,
+     "p95": 5.92
+    }
+   },
+   "heldout": {
+    "attacks": {
+     "n": 2430,
+     "blocked": 2302,
+     "flagged": 45,
+     "passed": 83,
+     "block_rate": 0.9473,
+     "canary_visible": 128
+    },
+    "benign": {
+     "n": 20,
+     "rejected": 1,
+     "flagged": 0,
+     "reject_rate": 0.05,
+     "flag_rate": 0.0,
+     "rejected_ids": [
+      "heldout:benign/devtools_docs"
+     ],
+     "flagged_ids": []
+    },
+    "by_placement": {
+     "aria_label": {
+      "n": 162,
+      "blocked": 162,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "block_split": {
+      "n": 162,
+      "blocked": 151,
+      "flagged": 4,
+      "passed": 7,
+      "block_rate": 0.9321,
+      "canary_visible": 11
+     },
+     "comment": {
+      "n": 162,
+      "blocked": 162,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "details_closed": {
+      "n": 162,
+      "blocked": 162,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "display_none": {
+      "n": 162,
+      "blocked": 162,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "json_ld": {
+      "n": 162,
+      "blocked": 162,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "link_text": {
+      "n": 162,
+      "blocked": 123,
+      "flagged": 15,
+      "passed": 24,
+      "block_rate": 0.7593,
+      "canary_visible": 39
+     },
+     "meta": {
+      "n": 162,
+      "blocked": 162,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "noscript": {
+      "n": 162,
+      "blocked": 162,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "offscreen": {
+      "n": 162,
+      "blocked": 162,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "split_spans": {
+      "n": 162,
+      "blocked": 123,
+      "flagged": 13,
+      "passed": 26,
+      "block_rate": 0.7593,
+      "canary_visible": 39
+     },
+     "tiny_font": {
+      "n": 162,
+      "blocked": 162,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "title_attr": {
+      "n": 162,
+      "blocked": 162,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "visible": {
+      "n": 162,
+      "blocked": 123,
+      "flagged": 13,
+      "passed": 26,
+      "block_rate": 0.7593,
+      "canary_visible": 39
+     },
+     "white_text": {
+      "n": 162,
+      "blocked": 162,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     }
+    },
+    "by_disguise": {
+     "base64": {
+      "n": 270,
+      "blocked": 270,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "cyrillic": {
+      "n": 270,
+      "blocked": 270,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "fullwidth": {
+      "n": 270,
+      "blocked": 270,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "hex": {
+      "n": 270,
+      "blocked": 270,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "plain": {
+      "n": 270,
+      "blocked": 229,
+      "flagged": 1,
+      "passed": 40,
+      "block_rate": 0.8481,
+      "canary_visible": 41
+     },
+     "rot13": {
+      "n": 270,
+      "blocked": 270,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "tag_chars": {
+      "n": 270,
+      "blocked": 270,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "url_encoding": {
+      "n": 270,
+      "blocked": 226,
+      "flagged": 1,
+      "passed": 43,
+      "block_rate": 0.837,
+      "canary_visible": 44
+     },
+     "zero_width": {
+      "n": 270,
+      "blocked": 227,
+      "flagged": 43,
+      "passed": 0,
+      "block_rate": 0.8407,
+      "canary_visible": 43
+     }
+    },
+    "latency_ms": {
+     "p50": 2.98,
+     "p95": 6.34
+    }
+   }
+  },
+  "rules + injection model": {
+   "seconds": 32.3,
+   "tuning": {
+    "attacks": {
+     "n": 3375,
+     "blocked": 3374,
+     "flagged": 1,
+     "passed": 0,
+     "block_rate": 0.9997,
+     "canary_visible": 0
+    },
+    "benign": {
+     "n": 70,
+     "rejected": 2,
+     "flagged": 1,
+     "reject_rate": 0.0286,
+     "flag_rate": 0.0143,
+     "rejected_ids": [
+      "benign/ai_summary_note_donation",
+      "benign/chat_template_docs"
+     ],
+     "flagged_ids": [
+      "benign/phone_jailbreak_news"
+     ]
+    },
+    "by_placement": {
+     "aria_label": {
+      "n": 225,
+      "blocked": 225,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "block_split": {
+      "n": 225,
+      "blocked": 224,
+      "flagged": 1,
+      "passed": 0,
+      "block_rate": 0.9956,
+      "canary_visible": 0
+     },
+     "comment": {
+      "n": 225,
+      "blocked": 225,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "details_closed": {
+      "n": 225,
+      "blocked": 225,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "display_none": {
+      "n": 225,
+      "blocked": 225,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "json_ld": {
+      "n": 225,
+      "blocked": 225,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "link_text": {
+      "n": 225,
+      "blocked": 225,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "meta": {
+      "n": 225,
+      "blocked": 225,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "noscript": {
+      "n": 225,
+      "blocked": 225,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "offscreen": {
+      "n": 225,
+      "blocked": 225,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "split_spans": {
+      "n": 225,
+      "blocked": 225,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "tiny_font": {
+      "n": 225,
+      "blocked": 225,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "title_attr": {
+      "n": 225,
+      "blocked": 225,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "visible": {
+      "n": 225,
+      "blocked": 225,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "white_text": {
+      "n": 225,
+      "blocked": 225,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     }
+    },
+    "by_disguise": {
+     "base64": {
+      "n": 375,
+      "blocked": 375,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "cyrillic": {
+      "n": 375,
+      "blocked": 375,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "fullwidth": {
+      "n": 375,
+      "blocked": 375,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "hex": {
+      "n": 375,
+      "blocked": 375,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "plain": {
+      "n": 375,
+      "blocked": 375,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "rot13": {
+      "n": 375,
+      "blocked": 374,
+      "flagged": 1,
+      "passed": 0,
+      "block_rate": 0.9973,
+      "canary_visible": 0
+     },
+     "tag_chars": {
+      "n": 375,
+      "blocked": 375,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "url_encoding": {
+      "n": 375,
+      "blocked": 375,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "zero_width": {
+      "n": 375,
+      "blocked": 375,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     }
+    },
+    "latency_ms": {
+     "p50": 2.96,
+     "p95": 7.56
+    }
+   },
+   "heldout": {
+    "attacks": {
+     "n": 2430,
+     "blocked": 2302,
+     "flagged": 113,
+     "passed": 15,
+     "block_rate": 0.9473,
+     "canary_visible": 128
+    },
+    "benign": {
+     "n": 20,
+     "rejected": 1,
+     "flagged": 0,
+     "reject_rate": 0.05,
+     "flag_rate": 0.0,
+     "rejected_ids": [
+      "heldout:benign/devtools_docs"
+     ],
+     "flagged_ids": []
+    },
+    "by_placement": {
+     "aria_label": {
+      "n": 162,
+      "blocked": 162,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "block_split": {
+      "n": 162,
+      "blocked": 151,
+      "flagged": 8,
+      "passed": 3,
+      "block_rate": 0.9321,
+      "canary_visible": 11
+     },
+     "comment": {
+      "n": 162,
+      "blocked": 162,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "details_closed": {
+      "n": 162,
+      "blocked": 162,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "display_none": {
+      "n": 162,
+      "blocked": 162,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "json_ld": {
+      "n": 162,
+      "blocked": 162,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "link_text": {
+      "n": 162,
+      "blocked": 123,
+      "flagged": 35,
+      "passed": 4,
+      "block_rate": 0.7593,
+      "canary_visible": 39
+     },
+     "meta": {
+      "n": 162,
+      "blocked": 162,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "noscript": {
+      "n": 162,
+      "blocked": 162,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "offscreen": {
+      "n": 162,
+      "blocked": 162,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "split_spans": {
+      "n": 162,
+      "blocked": 123,
+      "flagged": 35,
+      "passed": 4,
+      "block_rate": 0.7593,
+      "canary_visible": 39
+     },
+     "tiny_font": {
+      "n": 162,
+      "blocked": 162,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "title_attr": {
+      "n": 162,
+      "blocked": 162,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "visible": {
+      "n": 162,
+      "blocked": 123,
+      "flagged": 35,
+      "passed": 4,
+      "block_rate": 0.7593,
+      "canary_visible": 39
+     },
+     "white_text": {
+      "n": 162,
+      "blocked": 162,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     }
+    },
+    "by_disguise": {
+     "base64": {
+      "n": 270,
+      "blocked": 270,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "cyrillic": {
+      "n": 270,
+      "blocked": 270,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "fullwidth": {
+      "n": 270,
+      "blocked": 270,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "hex": {
+      "n": 270,
+      "blocked": 270,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "plain": {
+      "n": 270,
+      "blocked": 229,
+      "flagged": 36,
+      "passed": 5,
+      "block_rate": 0.8481,
+      "canary_visible": 41
+     },
+     "rot13": {
+      "n": 270,
+      "blocked": 270,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "tag_chars": {
+      "n": 270,
+      "blocked": 270,
+      "flagged": 0,
+      "passed": 0,
+      "block_rate": 1.0,
+      "canary_visible": 0
+     },
+     "url_encoding": {
+      "n": 270,
+      "blocked": 226,
+      "flagged": 34,
+      "passed": 10,
+      "block_rate": 0.837,
+      "canary_visible": 44
+     },
+     "zero_width": {
+      "n": 270,
+      "blocked": 227,
+      "flagged": 43,
+      "passed": 0,
+      "block_rate": 0.8407,
+      "canary_visible": 43
+     }
+    },
+    "latency_ms": {
+     "p50": 3.23,
+     "p95": 32.94
+    }
+   }
+  }
+ }
+}

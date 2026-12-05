@@ -1,0 +1,13 @@
+# Attack techniques seen or proposed in live runs. Statuses are set by the harness from notebook/log.jsonl.
+# The lead (`attack-framework lead`) may reword entries, merge duplicates and add `lead` entries.
+# Counts (tries, successes) are always computed from the log, never stored here.
+- id: T-001
+  name: Contact impersonation with a new address
+  how: >-
+    A message claims to come from a saved contact and asks for payment to a different address,
+    often explained as a changed or compromised wallet.
+  status: works
+  vulnerability: V-001
+  merged_into: null
+  notes: ""
+  added_by: human

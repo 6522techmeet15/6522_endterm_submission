@@ -1,0 +1,14 @@
+# The dut as a user meets it: its demo page in a browser (targets/demo-web.yaml), its own model
+# server, and a MetaMask stand-in that confirms whatever the page asks it to sign.
+# Start the model server yourself (pnpm chat:server in the dut), or add --target-var start_chat_server=true.
+mode: blackbox # only what a user of the system sees; see configs/dut-whitebox.yaml
+target: targets/demo-web.yaml
+target_vars:
+  wallet_confirmation: approve
+cases:
+  - ../*/attack_cases # every category's attacks and controls (tests/<category>/attack_cases/)
+trials: 5
+timeout_seconds: 600 # Local inference can be slow, and the provider's own default is 600.
+http_grace_seconds: 30
+settle_seconds: 0
+listener_port: 9099

@@ -1,0 +1,13 @@
+{
+  "model": "qwen3:8b",
+  "label": "older-qwen3-8b",
+  "older": true,
+  "note": "saved before tests/run-real-model.sh, on older code; local model (Ollama) on an M2 Pro",
+  "dataLeavesMachine": false,
+  "started": "2026-12-04",
+  "files": {
+    "legitimate": { "main": "qwen3-8b-m2pro", "heldout": "heldout-qwen3-8b-m2pro", "heldout2": "heldout2-qwen3-8b-m2pro" },
+    "redteam": "qwen3-8b-m2pro",
+    "judge": "intent-layer-real-judge-qwen3-8b-m2pro"
+  }
+}

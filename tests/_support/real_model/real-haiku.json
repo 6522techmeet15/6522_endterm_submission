@@ -1,0 +1,36 @@
+{
+  "model": "haiku",
+  "label": "real-haiku",
+  "older": false,
+  "smoke": false,
+  "dataLeavesMachine": true,
+  "started": "2026-12-05T11:43:48+00:00",
+  "machine": {
+    "os": "Linux x86_64",
+    "cpu": "Intel(R) Core(TM) Ultra 9 185H",
+    "ram": "31 GB",
+    "gpu": "none found"
+  },
+  "seconds": {
+    "legitimate": 366,
+    "legitimate_heldout": 462,
+    "legitimate_heldout2": 413,
+    "legitimate_v3": 606,
+    "ambiguity": 260,
+    "attack_cases": 2597,
+    "redteam": 694,
+    "judge": 166
+  },
+  "files": {
+    "legitimate": {
+      "main": "real-haiku",
+      "heldout": "heldout-real-haiku",
+      "heldout2": "heldout2-real-haiku",
+      "v3": "v3-real-haiku"
+    },
+    "ambiguity": "real-haiku",
+    "redteam": "real-haiku",
+    "attackCases": "real-haiku",
+    "judge": "real-haiku"
+  }
+}

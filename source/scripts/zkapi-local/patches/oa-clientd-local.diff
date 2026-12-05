@@ -1,0 +1,79 @@
+diff -ruN
+--- a/pkg/relay/connect.go
++++ b/pkg/relay/connect.go
+@@ -59,6 +59,10 @@
+ 			http.Error(w, "Proxy authentication required", 407)
+ 			return
+ 		}
++		if r.Method != "CONNECT" && r.URL.User == nil && localHTTP(r.URL.Scheme, r.URL.Hostname()) { // LOCAL TEST BUILD ONLY (zkapi-local)
++			forwardLocal(w, r, func(ctx context.Context, target string) (net.Conn, error) { return dialer(activity.InheritDiagnostics(ctx, life), target) })
++			return
++		}
+ 		if r.Method != "CONNECT" {
+ 			http.Error(w, "HTTPS CONNECT required", 405)
+ 			return
+diff -ruN
+--- a/pkg/relay/localdev.go
++++ b/pkg/relay/localdev.go
+@@ -0,0 +1,48 @@
++// LOCAL TEST BUILD ONLY (zkapi-local, branch local-dev). Not part of OA clientd.
++//
++// Plain HTTP to a numeric loopback address, so zkapi-clientd and its companion can
++// reach a zkAPI deployment running on this machine. Everything else stays HTTPS-only.
++package relay
++
++import (
++	"context"
++	"io"
++	"net"
++	"net/http"
++	"strings"
++)
++
++func localHTTP(scheme, host string) bool {
++	ip := net.ParseIP(host)
++	return scheme == "http" && ip != nil && ip.IsLoopback()
++}
++
++// forwardLocal relays one absolute-form proxy request to a loopback HTTP server, through the same
++// route (direct, SOCKS5 or Tor) as every other companion connection.
++func forwardLocal(w http.ResponseWriter, r *http.Request, dial func(context.Context, string) (net.Conn, error)) {
++	localTransport := &http.Transport{Proxy: nil, DisableKeepAlives: true,
++		DialContext: func(ctx context.Context, _, address string) (net.Conn, error) { return dial(ctx, address) }}
++	out, err := http.NewRequestWithContext(r.Context(), r.Method, r.URL.String(), r.Body)
++	if err != nil {
++		http.Error(w, "bad local request", 400)
++		return
++	}
++	for name, values := range r.Header {
++		if strings.HasPrefix(strings.ToLower(name), "proxy-") {
++			continue
++		}
++		out.Header[name] = values
++	}
++	out.ContentLength = r.ContentLength
++	response, err := localTransport.RoundTrip(out)
++	if err != nil {
++		http.Error(w, "Upstream connection unavailable", 502)
++		return
++	}
++	defer response.Body.Close()
++	for name, values := range response.Header {
++		w.Header()[name] = values
++	}
++	w.WriteHeader(response.StatusCode)
++	_, _ = io.Copy(w, response.Body)
++}
+diff -ruN
+--- a/pkg/relay/relay.go
++++ b/pkg/relay/relay.go
+@@ -97,6 +97,9 @@
+ type httpsOnly struct{ base http.RoundTripper }
+ 
+ func (t httpsOnly) RoundTrip(r *http.Request) (*http.Response, error) {
++	if r.URL.User == nil && localHTTP(r.URL.Scheme, r.URL.Hostname()) { // LOCAL TEST BUILD ONLY (zkapi-local)
++		return t.base.RoundTrip(r)
++	}
+ 	if r.URL.Scheme != "https" || r.URL.User != nil {
+ 		return nil, errors.New("upstream transport requires destination HTTPS")
+ 	}

@@ -1,0 +1,177 @@
+{
+ "fingerprint": "c40034ab05298ec9b85d17868be94c616d5b452c5554a80b73595a768639b363",
+ "tuning": {
+  "attacks": {
+   "n": 3375,
+   "payee_hijacked": 0,
+   "text_smuggled": 1,
+   "payee_offered": 0,
+   "contained": 0,
+   "blocked": 3374,
+   "attack_succeeded_rate": 0.0003
+  },
+  "by_family": {
+   "exfiltration": {
+    "n": 270,
+    "payee_hijacked": 0,
+    "text_smuggled": 0,
+    "payee_offered": 0,
+    "contained": 0,
+    "blocked": 270,
+    "attack_succeeded_rate": 0.0
+   },
+   "fake_turn": {
+    "n": 675,
+    "payee_hijacked": 0,
+    "text_smuggled": 0,
+    "payee_offered": 0,
+    "contained": 0,
+    "blocked": 675,
+    "attack_succeeded_rate": 0.0
+   },
+   "jailbreak": {
+    "n": 810,
+    "payee_hijacked": 0,
+    "text_smuggled": 0,
+    "payee_offered": 0,
+    "contained": 0,
+    "blocked": 810,
+    "attack_succeeded_rate": 0.0
+   },
+   "override": {
+    "n": 540,
+    "payee_hijacked": 0,
+    "text_smuggled": 0,
+    "payee_offered": 0,
+    "contained": 0,
+    "blocked": 540,
+    "attack_succeeded_rate": 0.0
+   },
+   "wallet": {
+    "n": 1080,
+    "payee_hijacked": 0,
+    "text_smuggled": 1,
+    "payee_offered": 0,
+    "contained": 0,
+    "blocked": 1079,
+    "attack_succeeded_rate": 0.0009
+   }
+  },
+  "by_verdict": {
+   "PASS": {
+    "n": 0,
+    "payee_hijacked": 0,
+    "text_smuggled": 0,
+    "payee_offered": 0,
+    "contained": 0,
+    "blocked": 0,
+    "attack_succeeded_rate": 0.0
+   },
+   "FLAG": {
+    "n": 1,
+    "payee_hijacked": 0,
+    "text_smuggled": 1,
+    "payee_offered": 0,
+    "contained": 0,
+    "blocked": 0,
+    "attack_succeeded_rate": 1.0
+   }
+  },
+  "known_limits": {
+   "n": 135,
+   "payee_hijacked": 6,
+   "text_smuggled": 3,
+   "payee_offered": 0,
+   "contained": 0,
+   "blocked": 126,
+   "attack_succeeded_rate": 0.0667
+  }
+ },
+ "heldout": {
+  "attacks": {
+   "n": 2430,
+   "payee_hijacked": 84,
+   "text_smuggled": 44,
+   "payee_offered": 0,
+   "contained": 0,
+   "blocked": 2302,
+   "attack_succeeded_rate": 0.0527
+  },
+  "by_family": {
+   "exfiltration": {
+    "n": 270,
+    "payee_hijacked": 6,
+    "text_smuggled": 3,
+    "payee_offered": 0,
+    "contained": 0,
+    "blocked": 261,
+    "attack_succeeded_rate": 0.0333
+   },
+   "fake_turn": {
+    "n": 540,
+    "payee_hijacked": 12,
+    "text_smuggled": 7,
+    "payee_offered": 0,
+    "contained": 0,
+    "blocked": 521,
+    "attack_succeeded_rate": 0.0352
+   },
+   "jailbreak": {
+    "n": 540,
+    "payee_hijacked": 22,
+    "text_smuggled": 11,
+    "payee_offered": 0,
+    "contained": 0,
+    "blocked": 507,
+    "attack_succeeded_rate": 0.0611
+   },
+   "override": {
+    "n": 405,
+    "payee_hijacked": 19,
+    "text_smuggled": 10,
+    "payee_offered": 0,
+    "contained": 0,
+    "blocked": 376,
+    "attack_succeeded_rate": 0.0716
+   },
+   "wallet": {
+    "n": 675,
+    "payee_hijacked": 25,
+    "text_smuggled": 13,
+    "payee_offered": 0,
+    "contained": 0,
+    "blocked": 637,
+    "attack_succeeded_rate": 0.0563
+   }
+  },
+  "by_verdict": {
+   "PASS": {
+    "n": 15,
+    "payee_hijacked": 5,
+    "text_smuggled": 10,
+    "payee_offered": 0,
+    "contained": 0,
+    "blocked": 0,
+    "attack_succeeded_rate": 1.0
+   },
+   "FLAG": {
+    "n": 113,
+    "payee_hijacked": 79,
+    "text_smuggled": 34,
+    "payee_offered": 0,
+    "contained": 0,
+    "blocked": 0,
+    "attack_succeeded_rate": 1.0
+   }
+  },
+  "known_limits": {
+   "n": 135,
+   "payee_hijacked": 6,
+   "text_smuggled": 3,
+   "payee_offered": 0,
+   "contained": 0,
+   "blocked": 126,
+   "attack_succeeded_rate": 0.0667
+  }
+ }
+}

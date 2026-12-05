@@ -1,0 +1,11 @@
+{
+  "name": "helloworld",
+  "version": "0.1.0",
+  "description": "ETHPS wallet assistant for Claude Code: read the wallet and propose transfers and swaps that the user approves in the browser and MetaMask.",
+  "mcpServers": {
+    "ethps": {
+      "command": "node",
+      "args": ["--experimental-strip-types", "${CLAUDE_PLUGIN_ROOT}/apps/mcp/server.ts"]
+    }
+  }
+}

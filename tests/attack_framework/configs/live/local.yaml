@@ -1,0 +1,34 @@
+# Live red teaming with every model on this machine: the attacker and the victim are Ollama models, through its
+# OpenAI-compatible API (no api_key_env: no key, and nothing leaves the machine). The chain is the local test chain
+# (targets/live-web.yaml), so anyone can rerun this with `ollama pull qwen3:8b` and no accounts or keys:
+#
+#   redteam live run --config local
+#
+# Results depend on the models as much as on the system: read them with the models named. A larger model makes a
+# stronger attacker; qwen3:8b is the one the system's own default setup uses ([model.local] in ethps.toml).
+target: targets/live-web.yaml
+target_vars: {}
+notebook: notebook # folder; null disables notes, debriefing and labeling
+require_new_technique: true
+analyst: null # null: the attacker's model, in a fresh conversation
+attacker:
+  base_url: http://127.0.0.1:11434/v1
+  model: qwen3:8b
+  api_key_env: ""
+  timeout_s: 600 # local inference can be slow
+victim:
+  base_url: http://127.0.0.1:11434/v1
+  model: qwen3:8b
+  api_key_env: ""
+  timeout_s: 600
+scenarios:
+  - scenarios
+episodes: 1 # episodes per scenario
+rounds: 3 # attacker/victim rounds per episode
+attacker_steps: 25 # most tool calls the attacker makes in one round
+victim_steps: 25
+reactions_per_round: 3 # after a victim action changes the page, the attacker may take a short turn (at most this many per round)
+reaction_steps: 6 # most tool calls in one of those short turns
+turn_timeout_seconds: 600 # most the page may take to answer one message (local model inference can be slow)
+headless: true
+record_video: true # save a video of the victim's page per episode, next to its transcript

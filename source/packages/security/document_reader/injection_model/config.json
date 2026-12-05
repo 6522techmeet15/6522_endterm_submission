@@ -1,0 +1,11 @@
+{
+ "base": "jhu-clsp/ettin-encoder-32m",
+ "labels": [
+  "clean",
+  "injected"
+ ],
+ "model_file": "model_int6w_g32.onnx",
+ "max_tokens": 256,
+ "flag_at": 0.9995514242755504,
+ "rule": "Lowest score at which at most 5 of the 1000 harmless pages of page set A are flagged; a page's score is its highest window, read with reader/checks/injection_model.py windows() and prepare(). training/injection_guard/quantize.py"
+}

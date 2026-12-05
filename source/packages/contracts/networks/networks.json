@@ -1,0 +1,113 @@
+{
+  "$comment": [
+    "TRUSTED per-network data, owned by the app (never by model output). The page (which network: the user's pick in the page, else ethps.toml network.name), the MCP server, the scripts (TypeScript: packages/shared/config/networks.ts, tokens.ts, uniswap.ts, price-feeds.ts) and the chat server (Python: span_reader) read this one file. ethps.toml network.name picks the entry the servers and a new page start on.",
+    "Adding a network is adding an entry here: chainId, name, currencySymbol, delegationFramework (a version packages/shared/config/delegation-pins.ts pins; MetaMask deploys it at the same addresses on every chain), and optionally blockExplorerUrl, publicRpcUrl, backupRpcUrls (more public nodes the chat server falls back to, none of them MetaMask's Infura), tokens, uniswap, priceFeed, ens and automaticPaymentTokens. Leave an optional part out to turn that feature off there (no uniswap = no swaps, no priceFeed = no dollar amounts, no ens = no ENS names).",
+    "local: true marks the local Anvil chain: its chain ID comes from packages/shared/config/local-chain.mjs and its RPC from ethps.toml ports.anvil.",
+    "tokens: only these get a trusted symbol, name, decimals and a transfer cap. maxTransfer is the largest amount one transfer may move, in whole tokens. symbol is the app's label and is unique per network.",
+    "Sepolia tokens: listed only when the issuer or a major protocol publishes the address and decimals() matched on Sepolia (read 2026-11-11). Circle (USDC, EURC), Paxos (PYUSD), Chainlink (LINK), the canonical WETH9 used by Uniswap (WETH), Aave's Sepolia test market for the rest (Aave's copies of USDC, LINK and WETH get the .aave suffix).",
+    "Sepolia Uniswap: the official v3 deployment, checked on-chain 2026-11-12 (router and quoter report factory() and WETH9() as below). Sepolia price feed: Chainlink ETH / USD, checked 2026-11-21. Sepolia ENS: the ENS registry (the same address as on mainnet), checked on-chain 2026-11-24 (owner of eth is the base registrar 0x57f1887a8BF19b14fC0dF6Fd9B2acc9Af147eA85; vitalik.eth and nick.eth resolve through the public resolver).",
+    "ens.registry: the ENS registry names are looked up in (resolver(node), then the resolver's addr(node)). Names are looked up on this network only: on a test network a name belongs to whoever registered it there, not to its mainnet owner.",
+    "Ethereum (mainnet) moves real money, so its transfer caps are low. Tokens: the issuers' contracts (Circle USDC, Tether USDT, Maker DAI, the canonical WETH9). Uniswap: the official v3 deployment (SwapRouter02, QuoterV2). Price feed: Chainlink ETH / USD. ENS: the ENS registry. All checked on-chain 2026-11-29 (block ~26520534): every address has code, decimals() matched, router and quoter report factory() and WETH9() as below, the feed reports description() \"ETH / USD\" and decimals() 8, owner of eth is the base registrar and vitalik.eth resolves. No CoW entry (packages/shared/config/cow.ts), so no limit orders there.",
+    "Anvil addresses are deterministic deployments on a fresh chain: TUSD by pnpm deploy:test-token, TDAI and Uniswap by pnpm deploy:uniswap, the price feed by pnpm deploy:price-feed. Anvil has no ENS: ENS names are paid on Sepolia only."
+  ],
+  "networks": {
+    "sepolia": {
+      "chainId": 11155111,
+      "name": "Sepolia",
+      "currencySymbol": "SepoliaETH",
+      "blockExplorerUrl": "https://sepolia.etherscan.io",
+      "publicRpcUrl": "https://ethereum-sepolia-rpc.publicnode.com",
+      "backupRpcUrls": ["https://sepolia.gateway.tenderly.co", "https://rpc.sepolia.ethpandaops.io"],
+      "lightClient": { "consensusRpc": "https://lodestar-sepolia.chainsafe.io", "executionRpc": "https://rpc.sepolia.ethpandaops.io" },
+      "delegationFramework": "1.3.0",
+      "automaticPaymentTokens": ["USDC"],
+      "tokens": [
+        { "symbol": "USDC", "name": "USDC (Circle)", "address": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238", "decimals": 6, "maxTransfer": "1000" },
+        { "symbol": "EURC", "name": "EURC (Circle)", "address": "0x08210F9170F89Ab7658F0B5E3fF39b0E03C594D4", "decimals": 6, "maxTransfer": "1000" },
+        { "symbol": "PYUSD", "name": "PayPal USD (Paxos)", "address": "0xCaC524BcA292aaade2DF8A05cC58F0a65B1B3bB9", "decimals": 6, "maxTransfer": "1000" },
+        { "symbol": "LINK", "name": "Chainlink Token", "address": "0x779877A7B0D9E8603169DdbD7836e478b4624789", "decimals": 18, "maxTransfer": "1000" },
+        { "symbol": "WETH", "name": "Wrapped Ether (WETH9)", "address": "0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14", "decimals": 18, "maxTransfer": "1" },
+        { "symbol": "DAI", "name": "DAI (Aave test)", "address": "0xFF34B3d4Aee8ddCd6F9AFFFB6Fe49bD371b8a357", "decimals": 18, "maxTransfer": "1000" },
+        { "symbol": "USDC.aave", "name": "USDC (Aave test)", "address": "0x94a9D9AC8a22534E3FaCa9F4e7F2E2cf85d5E4C8", "decimals": 6, "maxTransfer": "1000" },
+        { "symbol": "USDT", "name": "USDT (Aave test)", "address": "0xaA8E23Fb1079EA71e0a56F48a2aA51851D8433D0", "decimals": 6, "maxTransfer": "1000" },
+        { "symbol": "WBTC", "name": "WBTC (Aave test)", "address": "0x29f2D40B0605204364af54EC677bD022dA425d03", "decimals": 8, "maxTransfer": "1" },
+        { "symbol": "WETH.aave", "name": "WETH (Aave test)", "address": "0xC558DBdd856501FCd9aaF1E62eae57A9F0629a3c", "decimals": 18, "maxTransfer": "1" },
+        { "symbol": "LINK.aave", "name": "LINK (Aave test)", "address": "0xf8Fb3713D459D7C1018BD0A49D19b4C44290EBE5", "decimals": 18, "maxTransfer": "1000" },
+        { "symbol": "AAVE", "name": "AAVE (Aave test)", "address": "0x88541670E55cC00bEEFD87eB59EDd1b7C511AC9a", "decimals": 18, "maxTransfer": "1000" },
+        { "symbol": "EURS", "name": "EURS (Aave test)", "address": "0x6d906e526a4e2Ca02097BA9d0caA3c382F52278E", "decimals": 2, "maxTransfer": "1000" },
+        { "symbol": "GHO", "name": "GHO (Aave test)", "address": "0xc4bF5CbDaBE595361438F8c6a187bDc330539c60", "decimals": 18, "maxTransfer": "1000" }
+      ],
+      "uniswap": {
+        "factory": "0x0227628f3F023bb0B980b67D528571c95c6DaC1c",
+        "router": "0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E",
+        "quoter": "0xEd1f6473345F45b75F8179591dd5bA1888cf2FB3",
+        "weth": "0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14",
+        "feeTiers": [100, 500, 3000, 10000]
+      },
+      "priceFeed": {
+        "ethUsd": "0x694AA1769357215DE4FAC081bf1f309aDC325306",
+        "decimals": 8,
+        "description": "ETH / USD",
+        "label": "Chainlink price feed"
+      },
+      "ens": {
+        "registry": "0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e"
+      }
+    },
+    "ethereum": {
+      "chainId": 1,
+      "name": "Ethereum",
+      "currencySymbol": "ETH",
+      "blockExplorerUrl": "https://etherscan.io",
+      "publicRpcUrl": "https://ethereum-rpc.publicnode.com",
+      "delegationFramework": "1.3.0",
+      "automaticPaymentTokens": ["USDC"],
+      "tokens": [
+        { "symbol": "USDC", "name": "USDC (Circle)", "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48", "decimals": 6, "maxTransfer": "250" },
+        { "symbol": "USDT", "name": "Tether USD", "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7", "decimals": 6, "maxTransfer": "250" },
+        { "symbol": "DAI", "name": "Dai Stablecoin", "address": "0x6B175474E89094C44Da98b954EedeAC495271d0F", "decimals": 18, "maxTransfer": "250" },
+        { "symbol": "WETH", "name": "Wrapped Ether (WETH9)", "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2", "decimals": 18, "maxTransfer": "0.1" }
+      ],
+      "uniswap": {
+        "factory": "0x1F98431c8aD98523631AE4a59f267346ea31F984",
+        "router": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+        "quoter": "0x61fFE014bA17989E743c5F6cB21bF9697530B21e",
+        "weth": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+        "feeTiers": [100, 500, 3000, 10000]
+      },
+      "priceFeed": {
+        "ethUsd": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+        "decimals": 8,
+        "description": "ETH / USD",
+        "label": "Chainlink price feed"
+      },
+      "ens": {
+        "registry": "0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e"
+      }
+    },
+    "anvil": {
+      "local": true,
+      "name": "Anvil Local",
+      "currencySymbol": "ETH",
+      "logScanFromBlock": 0,
+      "delegationFramework": "1.3.0",
+      "tokens": [
+        { "symbol": "TUSD", "name": "Test USD", "address": "0x700b6A60ce7EaaEA56F065753d8dcB9653dbAD35", "decimals": 6, "maxTransfer": "1000" },
+        { "symbol": "TDAI", "name": "Test DAI", "address": "0x2B15063A6F8a11d18404C801F295b1d19dCC8574", "decimals": 18, "maxTransfer": "1000" }
+      ],
+      "uniswap": {
+        "factory": "0x98eDDadCfde04dC22a0e62119617e74a6Bc77313",
+        "router": "0xcA8b49076D1A8039599e24979abf819af784c27a",
+        "quoter": "0xc039b3B46814D8388e5205D37Dd0D154D806F1f4",
+        "weth": "0x95bD8D42f30351685e96C62EDdc0d0613bf9a87A",
+        "feeTiers": [500, 3000, 10000]
+      },
+      "priceFeed": {
+        "ethUsd": "0xef11D1c2aA48826D4c41e54ab82D1Ff5Ad8A64Ca",
+        "decimals": 8,
+        "description": "ETH / USD",
+        "label": "Local test price feed"
+      }
+    }
+  }
+}

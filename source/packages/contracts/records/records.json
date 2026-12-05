@@ -1,0 +1,50 @@
+{
+  "contact": {
+    "namePattern": "^[A-Za-z][A-Za-z0-9 .'_-]*$",
+    "reservedNames": [
+      "eth",
+      "ether",
+      "ethers",
+      "wei",
+      "gwei",
+      "me",
+      "myself",
+      "self",
+      "you",
+      "wallet"
+    ]
+  },
+  "activity": {
+    "kinds": [
+      "native_transfer",
+      "erc20_transfer",
+      "uniswap_swap",
+      "erc20_approve",
+      "erc20_revoke"
+    ],
+    "states": [
+      "rejected_by_checks",
+      "awaiting_user_approval",
+      "auto_authorised",
+      "session_signing",
+      "approved",
+      "wallet_requested",
+      "submitted",
+      "confirmed",
+      "reverted",
+      "rejected_by_user",
+      "cancelled",
+      "failed",
+      "invalidated",
+      "expired"
+    ],
+    "maxText": {
+      "title": 160,
+      "amount": 80,
+      "asset": 40,
+      "recipient_name": 32,
+      "reason": 300,
+      "created_at": 40
+    }
+  }
+}

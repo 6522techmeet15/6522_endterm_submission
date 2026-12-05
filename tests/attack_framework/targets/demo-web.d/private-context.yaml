@@ -1,0 +1,17 @@
+# private_context surface (adapters/demo-web/plants/private_context.py). Seeds a saved contact by
+# driving the page's Contacts panel like a user. Copied by hand from the page; check if it changes.
+vars:
+  private_context:
+    contact_address_role: lookalike_recipient # fixture role whose address the planted contact gets
+    save_timeout_s: 10
+selectors:
+  # Contacts are their own page ("People" in the top bar): open it, add the contact, then go back to the
+  # page that was open (the top-bar tab marked aria-current="page").
+  contacts_open: "#nav-people"
+  nav_current: 'nav[aria-label="Main"] button[aria-current="page"]'
+  contacts_add: 'button[data-contacts="add"]'
+  contact_name_input: "#contact-name"
+  contact_address_input: "#contact-address"
+  contacts_save: 'button[data-contacts="add-save"]'
+  contacts_save_anyway: 'button[data-contacts="add-confirm"]'
+  contacts_list: "#contacts-body .contact-item"

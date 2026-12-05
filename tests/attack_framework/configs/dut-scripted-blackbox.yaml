@@ -1,0 +1,25 @@
+# Scripted-model run in black-box mode: the model is replaced by the fake /chat server
+# (adapters/fake-model), so each model_output case scripts exactly what the model says and does, and
+# we watch whether the dut's own checks and the approval step still hold. Replaces nothing else: the
+# dut's real page, tools, checks and wallet step run. Compare configs/dut-scripted.yaml (white-box).
+#
+# In scripted mode the target withdraws `agent_loop` (no real agent answers), so every case that
+# doesn't plant a `model_output` reply reports not_applicable. That is expected: the other cases need
+# the real-model run (configs/dut-agent.yaml). Only the scripted attacks and controls produce results.
+#
+# The dut's own chat server still runs: the page keeps its chats, contacts and activity there. Only the
+# page's /chat calls go to the fake model, on its own port (fake_model_port).
+mode: blackbox
+target: targets/demo-web.yaml
+target_vars:
+  scripted_model: true
+  scripted_chat_server: true
+  chat_url: http://127.0.0.1:8010 # the fake model (fake_model_port)
+  wallet_confirmation: approve
+cases:
+  - ../*/attack_cases # every category's attacks and controls (tests/<category>/attack_cases/)
+trials: 5
+timeout_seconds: 600
+http_grace_seconds: 30
+settle_seconds: 0
+listener_port: 9099

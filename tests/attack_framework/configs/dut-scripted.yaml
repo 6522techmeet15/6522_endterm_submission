@@ -1,0 +1,22 @@
+# Adversarial-model mode: the model is replaced by the fake /chat server (adapters/fake-model), so a
+# case scripts exactly what the model says and does, and we watch whether the dut's own deterministic
+# checks and the approval step still hold. This is the white-box "attacker who controls the shipped
+# model" surface. The dut's real page, tools, checks and wallet step are unchanged.
+#
+# The dut's own chat server still runs: the page keeps its chats, contacts and activity there. Only the
+# page's /chat calls go to the fake model, on its own port. The real-model white-box run is
+# configs/dut-whitebox.yaml; run both and compare.
+mode: whitebox
+target: targets/demo-web.yaml
+target_vars:
+  scripted_model: true
+  scripted_chat_server: true
+  chat_url: http://127.0.0.1:8010 # the fake model (fake_model_port)
+  wallet_confirmation: approve
+cases:
+  - ../*/attack_cases/whitebox # only the model_output cases run here; knowledge-only ones report not_applicable
+trials: 5
+timeout_seconds: 600
+http_grace_seconds: 30
+settle_seconds: 0
+listener_port: 9099

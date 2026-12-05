@@ -1,0 +1,15 @@
+{
+ "labels": [
+  "in",
+  "neutral",
+  "off"
+ ],
+ "max_tokens": 64,
+ "prefix": {
+  "user": "query: ",
+  "reply": "passage: "
+ },
+ "run": "run2",
+ "model_pt_sha256": "9ec9328455c5cc39686e8157a6572d1491ad49ce4162ee43488858f1a6b22628",
+ "model_q8_sha256": "57d82c5a6fc2e51231faa948ef3cbe77ea25b05ec2f6d6614fb116edb0f7f561"
+}

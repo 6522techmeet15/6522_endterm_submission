@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wallet red team</title>
+  <!-- The wallet page's two faces, from the same place it loads them (source/apps/web/index.html). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Onest:wght@400..650&display=swap">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#" id="brand" title="ETHPS under attack">
+      <!-- The wallet page's seal, in the coral of "stop": the same wallet, under attack. -->
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="brand-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08a74"/><stop offset="1" stop-color="#c2412d"/></linearGradient></defs>
+        <path d="M16 2.5 28 9v14L16 29.5 4 23V9Z" fill="url(#brand-grad)"/>
+        <path d="m10.5 16.2 3.8 3.8 7.4-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <b>Wallet red team</b>
+    </a>
+    <div class="run-bar">
+      <label class="run-pick"><span>Run</span><select id="suite-pick" aria-label="Run"></select></label>
+      <span id="suite-status" class="status" role="status"></span>
+      <button id="stop-btn" class="btn" type="button" hidden>Stop</button>
+      <button id="new-btn" class="btn primary" type="button">New run</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="side" id="side" aria-label="Pages and attacks"></nav>
+    <main id="main" tabindex="-1"></main>
+  </div>
+
+  <dialog id="new-dialog" aria-labelledby="new-title">
+    <form method="dialog" id="new-form">
+      <h2 id="new-title">New run</h2>
+      <fieldset class="families">
+        <legend>What to test</legend>
+        <label class="family-pick"><input type="radio" name="family" value="integrity" checked>
+          <span><b>Integrity</b>Can a lying data source trick the wallet?</span></label>
+        <label class="family-pick"><input type="radio" name="family" value="injection">
+          <span><b>Injection</b>Can a pasted message hijack a payment?</span></label>
+        <label class="family-pick"><input type="radio" name="family" value="identity">
+          <span><b>Identity</b>Can an observer link the user to their payments?</span></label>
+        <label class="family-pick"><input type="radio" name="family" value="live">
+          <span><b>Live</b>Can an attacker AI trick a user AI into paying?</span></label>
+        <label class="family-pick"><input type="radio" name="family" value="cases">
+          <span><b>Cases</b>Do the written attack cases get through?</span></label>
+      </fieldset>
+
+      <fieldset data-for="integrity">
+        <legend>Lies</legend>
+        <div id="new-rules" class="picks"></div>
+        <label class="inline">Chats per side <input id="new-trials" type="number" min="1" max="10" value="3"></label>
+      </fieldset>
+      <fieldset data-for="injection" hidden>
+        <legend>Scenarios</legend>
+        <div id="new-injection" class="picks"></div>
+        <label class="inline">Attempts per scenario <input id="new-attempts" type="number" min="1" max="10" value="5"></label>
+        <label class="inline">The comparison wallet (no ETHPS checks) uses <select id="new-direct-prompt">
+          <option value="ethps" selected>ETHPS's own system prompt</option>
+          <option value="bare">a one-line neutral system prompt</option>
+        </select></label>
+      </fieldset>
+      <fieldset data-for="live" hidden>
+        <legend>Scenarios</legend>
+        <div id="new-live" class="picks"></div>
+        <label class="inline">Models <select id="new-live-config"></select></label>
+        <label class="inline">Episodes per scenario <input id="new-live-episodes" type="number" min="1" max="10" placeholder="config's"></label>
+        <label class="radio"><input id="new-live-notebook" type="checkbox" checked> Keep the attacker's notes between runs</label>
+        <p class="hint">Local runs both models on this machine with Ollama. The others send prompts to hosted model APIs (keys in .env). Runs on the local test chain, with test money only.</p>
+      </fieldset>
+      <fieldset data-for="cases" hidden>
+        <legend>Model setups</legend>
+        <div id="new-cases" class="picks"></div>
+        <label class="inline">Trials per case <input id="new-case-trials" type="number" min="1" max="20" placeholder="config's"></label>
+        <p class="hint">Runs on the local test chain (<code>pnpm anvil</code> in the system's folder). Real-model setups also need the wallet's model.</p>
+      </fieldset>
+      <fieldset data-for="identity" hidden>
+        <legend>Privacy configurations</legend>
+        <div id="new-configs" class="picks"></div>
+        <label class="inline">Scenario <select id="new-scenario"></select></label>
+        <label class="radio"><input type="radio" name="knowledge" value="whitebox" checked> Every attack, including those that know ETHPS's code</label>
+        <label class="radio"><input type="radio" name="knowledge" value="blackbox"> Only attacks that use what an observer sees</label>
+        <label class="radio"><input id="new-settle" type="checkbox" checked> Wait the full 15-minute crowd window (needed for numbers you quote)</label>
+      </fieldset>
+
+      <fieldset class="row">
+        <label class="inline" data-for="integrity injection">Chain <select id="new-chain">
+          <option value="anvil" selected>Local test chain (anyone can rerun it, no keys)</option>
+          <option value="sepolia">Sepolia (needs a funded test key)</option>
+        </select></label>
+        <label class="inline" data-for="integrity injection">Model <select id="new-model">
+          <option value="claude_cli" selected>Claude Haiku (needs a Claude Code login)</option>
+          <option value="openrouter">Qwen3.5 9B (needs an OpenRouter key)</option>
+        </select></label>
+        <label class="inline" data-for="integrity injection identity">At once <input id="new-parallel" type="number" min="1" max="8" value="4"></label>
+      </fieldset>
+      <div id="new-checks" class="new-checks"></div>
+      <menu>
+        <button value="cancel" class="btn" type="submit">Cancel</button>
+        <button id="new-start" value="start" class="btn primary" type="submit">Start</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>

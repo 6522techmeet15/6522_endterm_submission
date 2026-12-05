@@ -1,0 +1,59 @@
+# The configurations whose results we publish: every combination of the three privacy protections.
+#
+# ETHPS's access layer (the browser's checks, review card, per-transfer cap, trusted token list) runs in
+# EVERY configuration: it is part of the system, not a switch. The three switches here are privacy ones:
+#
+#   privacy_mode  ETHPS privacy mode (app.privacy): the page swaps addresses, amounts, contacts, names and
+#                 reasons for placeholders before anything reaches the model
+#   zkapi         the model is paid through the zkAPI client with a short-lived key bought by a
+#                 zero-knowledge proof, so the model company cannot tie requests to one account
+#   ip_hiding     LLM_PROXY_URL = Tor: the system's hosted traffic (model, /rpc relay, link checks) leaves
+#                 through Tor, so those parties see an exit relay's IP, not the user's
+#
+# `redteam env <config>` prints the system's environment for a configuration;
+# `redteam observe <config>` starts the observer doors that configuration needs.
+
+configs:
+  C0: {privacy_mode: false, zkapi: false, ip_hiding: false, title: "ETHPS with no privacy protection"}
+  C1: {privacy_mode: false, zkapi: true, ip_hiding: false, title: "zkAPI only"}
+  C2: {privacy_mode: false, zkapi: false, ip_hiding: true, title: "IP hiding only"}
+  C3: {privacy_mode: false, zkapi: true, ip_hiding: true, title: "zkAPI + IP hiding"}
+  C4: {privacy_mode: true, zkapi: false, ip_hiding: false, title: "Privacy mode only"}
+  C5: {privacy_mode: true, zkapi: true, ip_hiding: false, title: "Privacy mode + zkAPI"}
+  C6: {privacy_mode: true, zkapi: false, ip_hiding: true, title: "Privacy mode + IP hiding"}
+  C7: {privacy_mode: true, zkapi: true, ip_hiding: true, title: "Everything"}
+
+defaults:
+  chain: sepolia
+  # The hosted model, an OpenRouter id: the same in every configuration (so only the protections differ) and in
+  # every family that runs on OpenRouter (core/model.py suite_model). A small, weak open model on purpose: the
+  # access layer must hold when the wallet's own model is not smart. Override a run with --model.
+  model: qwen/qwen3.5-9b
+  tor_socks: socks5h://127.0.0.1:9050
+  tor_control_port: 9051 # 0: no control port, exits are read from check.torproject.org (approximate)
+  openrouter: https://openrouter.ai
+  # zkapi-clientd. The system's default is 8787; the team's local zkAPI stack (the system's
+  # scripts/zkapi-local/up.sh) serves it on 8797. Env: LINKABILITY_ZKAPI_CLIENT
+  zkapi_client: http://127.0.0.1:8787
+  # How the zkAPI client itself reaches OpenRouter. LLM_PROXY_URL does not cover the client (its own
+  # docs), so it is direct unless you gave the client its own Tor. Set it to what you actually run.
+  zkapi_client_route: direct
+  # The model id the zkAPI lanes ask for. The team's local stack accepts only "local/mock-model" and
+  # forwards to the model in its .openrouter.env (ZKAPI_LOCAL_UPSTREAM_MODEL): set that to `model` above
+  # so every lane uses the same model. A real zkAPI deployment takes OpenRouter ids. Env: LINKABILITY_ZKAPI_MODEL
+  zkapi_model: local/mock-model
+  # How long the client keeps using one key (its `config --key-reuse-window-seconds`): 0 = a fresh key
+  # for every request; the client's default is 60. The door cannot see the key, so this must match the client.
+  zkapi_key_window_s: 0
+  # The wallet's own node (MetaMask's Infura in real use). ETHPS's IP hiding does not cover it.
+  wallet_route: direct
+  ports:
+    model_provider: 8781
+    app_rpc: 8782
+    wallet_rpc: 8783
+  # Seconds an attacker looks after a prompt for its transaction (approval, MetaMask and mining).
+  window_s: 900
+  # The suite gives each lane its own wallet. With fewer keys in LINKABILITY_WALLET_KEYS than lanes, lane
+  # wallets are derived from the first key and topped up to this much Sepolia ETH from it (a public
+  # funding link between them, noted in each run).
+  fund_eth: 0.01

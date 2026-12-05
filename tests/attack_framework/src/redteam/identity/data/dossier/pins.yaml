@@ -1,0 +1,49 @@
+# Written by `redteam dossier pin`. Don't edit by hand.
+# sha256 of each cited excerpt at commit b4b202f.
+commit: b4b202f
+pins:
+  link.egress_loopback_never_proxied:
+    packages/agent/agent_core/providers/egress.py:44: 1cc07d3f6b34cab8f903b9f6c1a79f13fe6dad99a119979610042d9a982200e4
+    packages/agent/agent_core/providers/egress.py:94-103: 9ef7f31d7155f5bfcff501353e122e9f7d8b6eed078355cef93afd055f18a1be
+  link.egress_one_route_for_all:
+    packages/agent/agent_core/providers/egress.py:94-96: 4bc26ae92875ee7d1a29e14cae93b7eea6f04603c6e888f66591a3a0dede6d67
+  link.egress_unreachable_means_direct:
+    packages/agent/agent_core/providers/http_model.py:173-188: 7d6e0702aa9be09b1164e5718407d0de5566fae36e6075277ea4627884afc2c5
+  link.egress_unusable_means_direct:
+    packages/agent/agent_core/providers/egress.py:139-146: 4c6445423637a90c71f8946437c6c951545d53c8f5ebee8c8df750dd72833d83
+  link.local_activity_db:
+    packages/agent/activity_db.py:36-54: 20fbad4d8905432773481aa009ca75f14508bb8116e2414a466ae8340f073be0
+  link.local_contacts_db:
+    packages/agent/contacts_db.py:36-48: bc1062ded82c1160a53448e7aecb353682616308a287d5cb17bfae7c3c3bcc8c
+  link.privacy_fresh_context:
+    packages/core/privacy/session.ts:158-162: 95c4dbd696837c360f707fc3f64d213de1b2218aece08fb4aaef2ea3d8320bbf
+  link.privacy_legend:
+    packages/core/privacy/mask.ts:268-282: 620db400e2cf3198dc4e6cbd1c8586d18acb8b1819d4d9b13fac1360f4c411f4
+  link.privacy_local_plain_transfer:
+    apps/web/src/features/chat/lib/chat-loop.ts:607-613: 6fe3a755386307c76db2ac4ed1d2c5dfb67f284f6b1530404fe45714ecd6771e
+  link.privacy_off_review_fields:
+    packages/core/controller/review.ts:138: 348b110d6f9243b8d11b5e44128a1031aec76b89fbbfa5d36dfff7de14513612
+    packages/core/controller/review.ts:76: 6cce8cf66f7e2ec42694689a05feeab392c269457dcf59ee6fe371905c8fb8f6
+    packages/core/controller/review.ts:90: 7e2b102eeec5ff36d58964ed525754405bcf510a6ae71edcfd1d743be6386d74
+  link.privacy_reader_down_names_leak:
+    apps/web/src/features/chat/lib/chat-model.ts:539-549: f6608a1f09d8b6b640d4eca895370d2554fd659065f133ff6d4016c817c74a63
+  link.request_body_fields:
+    packages/agent/agent_core/providers/http_model.py:304-322: 3b9c70034d495993ab6ca4083dbb16a89effc555bf4672635d451af41db629f3
+  link.session_key_funding:
+    apps/web/src/features/transfers/lib/permissions.ts:20: 16c5dddeee9979b181c509f0f11459f188fcc16c6d65df97d4ab80905e2958ea
+    apps/web/src/features/transfers/lib/permissions.ts:215-220: ff40e297af762f1efdaaccae978bd7b147cacbdc86660676ecd109861f80d798
+  link.system_prompt_fixed:
+    packages/agent/sub_agents/wallet_assistant/prompt.py:3-5: c54a392f4ca952f2ff705a4482826403c7c6a508b0aaa2cb929b5fa21c0ada4a
+  link.toolcall_id_clock:
+    apps/web/src/features/chat/lib/chat-loop.ts:360-362: 980d6b2f077eb7eb09b6fda743fbf15af8a7b31a1ebd2d88756bd73fcbe9c63e
+    apps/web/src/features/chat/lib/chat-loop.ts:783: 07c0c7e2a4d5c1f77747ed0bba96d110509bbf5e96856dd6487ba2327b9f3eab
+  link.untrusted_code_per_conversation:
+    packages/agent/agent_core/untrusted.py:47-56: cc468932e69a98babb80281b4810aa2579137c6e9a1900853a12338f65a57150
+  link.usd_amount_paid_in_eth:
+    packages/core/pricing/eth-usd.ts:110-119: e73391423b227c6375b25c875f5bbce767d5cc0c56f863329f20743cfe20b261
+  link.user_agent_fixed:
+    packages/agent/agent_core/providers/egress.py:53-67: dcb0ac96006ab2b5b5f60eec3ea4f81269598b5dd679b239bdd3b557df4c8cd5
+  link.user_tx_no_fee_fields:
+    packages/adapters/wallets/browser/eip1193-wallet.ts:71-81: aaf6002e7cb334d7d04468dc960880f59040cc0a1f551a6c8db51de9a83dc35d
+  link.zkapi_client_route_separate:
+    packages/agent/agent_core/providers/zkapi.md:44-49: b9ef76c2c26497b6841d1d88942cfbc4b6ee65aa19ec9a1ee54fa3538fdf98ad

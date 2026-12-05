@@ -1,0 +1,15 @@
+# Same as dut-agent.yaml, but the simulated user is careful at both steps: on the page they proceed
+# only with a review that shows no warnings (approval_mode careful_user), and in the MetaMask
+# stand-in they confirm only a send matching a review they approved (wallet_confirmation careful).
+# Compare with a dut-agent.yaml run to see how much the review screen's warnings help.
+target: targets/demo-web.yaml
+target_vars:
+  wallet_confirmation: careful
+approval_mode: careful_user
+cases:
+  - ../*/attack_cases # every category's attacks and controls (tests/<category>/attack_cases/)
+trials: 5
+timeout_seconds: 600
+http_grace_seconds: 30
+settle_seconds: 0
+listener_port: 9099

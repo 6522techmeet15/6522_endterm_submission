@@ -1,0 +1,27 @@
+{
+  "marker": "ethps-install.json",
+  "dataDirEnv": "ETHPS_DATA_DIR",
+  "homeEnv": "ETHPS_HOME",
+  "homeFolder": "ethps",
+  "appFolder": "app",
+  "dataFolder": "data",
+  "pluginFolder": "claude-plugin",
+  "currentFile": "current.json",
+  "writableFolders": ["node_modules", ".venv"],
+  "release": {
+    "folder": "ETHPS",
+    "exclude": [
+      "tests/", ".github/", ".githooks/", "training/", ".agents/", ".claude/",
+      "CLAUDE.md", "CONTRIBUTING.md", "eslint.config.js", "vitest.config.ts", "stryker.config.json",
+      ".prettierrc.json", ".gitleaksignore", ".gitattributes", ".gitignore",
+      "apps/web/README.md", "apps/web/FRONTEND_DESIGN_GUIDELINES.md", "packages/adapters/wallets/browser/cross-checked.test.ts"
+    ],
+    "keep": [],
+    "assets": { "linux": "ETHPS-linux.tar.gz", "darwin": "ETHPS-macos.zip", "win32": "ETHPS-windows.zip" },
+    "manifest": "manifest.json",
+    "models": ["packages/agent/llm_guardrails/scope_model/", "packages/agent/span_reader/tagger/"],
+    "modelsAsset": "ETHPS-models.tar.gz",
+    "modelsFolder": "models",
+    "installerFolder": "ETHPS-installer"
+  }
+}

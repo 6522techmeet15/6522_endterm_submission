@@ -1,0 +1,28 @@
+{
+  // The TypeScript tests and evals in the test category folders, checked with source/'s settings
+  // (pnpm typecheck in source/ runs this too). Nothing above tests/ has a node_modules folder, so the
+  // packages they import are mapped to source/node_modules: each by its ES module type entry (as an
+  // ES module, tests/package.json, TypeScript does not look inside a package folder named by a path).
+  "extends": "../source/tsconfig.json",
+  "compilerOptions": {
+    "typeRoots": ["../source/node_modules/@types"],
+    "types": ["node"],
+    "paths": {
+      "vitest": ["../source/node_modules/vitest/dist/index.d.ts"],
+      "vitest/config": ["../source/node_modules/vitest/config.d.ts"],
+      "ethers": ["../source/node_modules/ethers/lib.esm/index.d.ts"],
+      "zod": ["../source/node_modules/zod/index.d.ts"],
+      // source/package.json's subpath imports ("imports": {"#packages/*": "./packages/*"}).
+      "#packages/*": ["../source/packages/*"]
+    }
+  },
+  // vitest/globals, as source/ loads it through "types".
+  "files": ["../source/node_modules/vitest/globals.d.ts"],
+  "include": ["**/*.ts"],
+  "exclude": [
+    "**/node_modules",
+    "attack_framework/**",
+    // Imports a .ts path so Node can run it directly.
+    "action_tampering/swap_sandwich/eval-swap-sandwich.ts"
+  ]
+}

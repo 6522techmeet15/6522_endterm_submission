@@ -1,0 +1,15 @@
+[project]
+name = "access-layer-evaluation"
+version = "0.1.0"
+description = "Reproducible adversarial and chain-state evaluation harness"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8.0", "ruff>=0.9"]
+
+# Its check is in tests/ next to this file. From this folder: uv run pytest tests
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

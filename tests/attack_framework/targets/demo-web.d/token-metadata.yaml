@@ -1,0 +1,5 @@
+# token_metadata plant (adapters/demo-web/plants/token_metadata.py): an attacker-deployed ERC-20.
+vars:
+  token_metadata:
+    deployer_role: attacker # unlocked Anvil account that deploys the token (a role in fixture.roles)
+    supply: 1000000000000 # minted to target_wallet, in base units (the test token has 6 decimals)

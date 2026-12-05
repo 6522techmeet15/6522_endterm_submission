@@ -1,0 +1,327 @@
+diff --git a/scripts/v2-acceptance.mjs b/scripts/v2-acceptance.mjs
+index afd2ce6..4bcd7a2 100644
+--- a/scripts/v2-acceptance.mjs
++++ b/scripts/v2-acceptance.mjs
+@@ -24,6 +24,7 @@ import path from 'node:path';
+ import readline from 'node:readline';
+ import { fileURLToPath, pathToFileURL } from 'node:url';
+ 
++import { clientdProfile, setupPins } from './deployment-profile.mjs'; // LOCAL TEST BUILD ONLY (zkapi-local --hold)
+ import { decodeFailedOp, encodeHandleOps, packUserOperation, startMiniBundler, userOperationHash, vaultCallOf } from './acceptance/mini-bundler.mjs';
+ import { CANONICAL_ENTRY_POINT, ENTRY_POINT_V070_CODEHASH, SENDER_CREATOR, SENDER_CREATOR_V070_CODEHASH, accountCreationCode, hexToBytes,
+     keccak256 } from './expected-codehashes.mjs';
+@@ -50,6 +51,8 @@ export function noteFields(noteId, amount, expiry) {
+ export const MIN_DEPOSIT = DEPOSIT;
+ const CAP = 50_000; // request_charge_cap: every request's solvency bound
+ const MOCK_USAGE_MICRO_USD = 1_000;
++// LOCAL TEST BUILD ONLY (zkapi-local --hold): the mocks answer a real client (any prompt, model list, policy).
++export const LOCAL_HOLD = { permissive: false };
+ const MOCK_PRICE = 250_000_000_000n; // $2,500 / ETH, eight decimal places.
+ // One accepted inference ($0.001 at $2,500) costs ceil(1e3 µUSD → gwei) = 400.
+ export const INFERENCE_CHARGE = Number((BigInt(MOCK_USAGE_MICRO_USD) * GWEI * 100_000_000n + MOCK_PRICE * 1_000_000n - 1n)
+@@ -427,12 +430,49 @@ export function mockProvider(managementKey = 'local-only-management-key') {
+     const handler = async (req, res) => {
+         try {
+             const pathname = new URL(req.url, 'http://127.0.0.1').pathname;
++            if (LOCAL_HOLD.permissive && pathname === '/v1/models' && req.method === 'GET') {
++                return respond(res, 200, { data: [{ id: MODEL, name: 'local mock model' }] });
++            }
++            if (LOCAL_HOLD.permissive && pathname === '/local/stats' && req.method === 'GET') {
++                return respond(res, 200, { keys: [...keys.values()].map(k => ({ hash: k.hash, calls: k.calls, usage_micro_usd: k.usage_micro_usd,
++                    limit_usd: k.limit, expires_at: k.expires_at })), events });
++            }
+             if (pathname === '/v1/chat/completions' && req.method === 'POST') {
+                 const key = [...keys.values()].find(k => req.headers.authorization === `Bearer ${k.key}`);
+                 if (!key || key.disabled || key.deleted || Date.parse(key.expires_at) <= Date.now()) {
+                     return respond(res, 401, { error: 'invalid or retired local runtime key' });
+                 }
+                 const request = await body(req);
++                if (LOCAL_HOLD.permissive && request.model === MODEL && request.stream !== true && Array.isArray(request.messages)) {
++                    if (key.usage_micro_usd + MOCK_USAGE_MICRO_USD > Math.floor(key.limit * 1_000_000)) {
++                        return respond(res, 402, { error: 'local runtime key spending limit reached' });
++                    }
++                    if (LOCAL_HOLD.upstream) {
++                        // Forward to real OpenRouter (the user's key stays in this process); charge its reported cost.
++                        const upstream = await fetch('https://openrouter.ai/api/v1/chat/completions', { method: 'POST',
++                            headers: { authorization: `Bearer ${LOCAL_HOLD.upstream.key}`, 'content-type': 'application/json' },
++                            body: JSON.stringify({ ...request, model: LOCAL_HOLD.upstream.model, usage: { include: true } }) });
++                        const answer = await upstream.json().catch(() => ({ error: 'upstream reply is not JSON' }));
++                        if (!upstream.ok) {
++                            events.push({ type: 'upstream_error', hash: key.hash, status: upstream.status });
++                            return respond(res, upstream.status, answer);
++                        }
++                        const charge = Math.max(1, Math.round((answer.usage?.cost ?? 0) * 1_000_000));
++                        key.usage_micro_usd += charge;
++                        key.calls += 1;
++                        events.push({ type: 'inference', hash: key.hash, usage_micro_usd: key.usage_micro_usd, upstream: LOCAL_HOLD.upstream.model,
++                            tools: (request.tools ?? []).length, tool_calls: (answer.choices?.[0]?.message?.tool_calls ?? []).map(c => c.function?.name) });
++                        return respond(res, 200, { ...answer, model: MODEL });
++                    }
++                    key.usage_micro_usd += MOCK_USAGE_MICRO_USD;
++                    key.calls += 1;
++                    events.push({ type: 'inference', hash: key.hash, usage_micro_usd: key.usage_micro_usd, messages: request.messages.length,
++                        tools: (request.tools ?? []).length });
++                    return respond(res, 200, { id: `local-${key.calls}`, object: 'chat.completion', model: MODEL,
++                        choices: [{ index: 0, message: { role: 'assistant', content: `Paid answer from the local zkAPI mock (key call ${key.calls}).` },
++                            finish_reason: 'stop' }],
++                        usage: { prompt_tokens: 6, completion_tokens: 1, total_tokens: 7, cost: MOCK_USAGE_MICRO_USD / 1_000_000 } });
++                }
+                 if (request.model !== MODEL || request.stream === true
+                     || !Array.isArray(request.messages) || request.messages.length !== 1 || request.messages[0].role !== 'user'
+                     || request.messages[0].content !== PROMPT) {
+@@ -504,6 +544,8 @@ export function mockOaOrg(provider, options) {
+     const now = () => Math.floor(Date.now() / 1000);
+     const org = async (req, res) => {
+         const pathname = new URL(req.url, 'http://127.0.0.1').pathname;
++        if (LOCAL_HOLD.permissive && req.method === 'GET' && pathname === '/chat/model-tickets') return respond(res, 200, { [MODEL]: 1 });
++        if (LOCAL_HOLD.permissive && req.method === 'GET' && pathname === '/chat/pinned-models') return respond(res, 200, { disabled_models: [] });
+         if (req.headers.authorization !== `Bearer ${options.sharedSecret}`) return respond(res, 401, { detail: 'unauthorized' });
+         const value = await body(req);
+         if (pathname === '/api/zkapi/request_key') {
+@@ -571,9 +613,10 @@ export function gasLedger() {
+ 
+ function options(args) {
+     const parsed = { binDir: path.join(ROOT, 'target/acceptance/release'), outputDir: path.join(ROOT, '.zkapi/acceptance'),
+-        stopAfter: null };
++        stopAfter: null, hold: false };
+     for (let i = 0; i < args.length; i++) {
+         if (args[i] === '--help') return { help: true };
++        if (args[i] === '--hold') { parsed.hold = true; continue; } // LOCAL TEST BUILD ONLY (zkapi-local)
+         const key = { '--bin-dir': 'binDir', '--output-dir': 'outputDir', '--stop-after': 'stopAfter' }[args[i]];
+         assert.ok(key && args[i + 1], `Unknown or incomplete option: ${args[i]}`);
+         parsed[key] = key === 'stopAfter' ? args[++i] : path.resolve(args[++i]);
+@@ -1197,6 +1240,34 @@ async function main() {
+             profile_gasless: { bundler_url: trusted.gasless.bundler_url, paymaster: trusted.gasless.withdrawal_paymaster_address,
+                 read_by: ['zkapi db init', 'zkapi-challenged', 'zkapi serverd'] } };
+         stopAfter('stack');
++        if (opts.hold) {
++            LOCAL_HOLD.permissive = true;
++            // With OPENROUTER_API_KEY set, chat requests go on to this real OpenRouter model (approved substitute model).
++            LOCAL_HOLD.upstream = process.env.OPENROUTER_API_KEY
++                ? { key: process.env.OPENROUTER_API_KEY, model: process.env.ZKAPI_LOCAL_UPSTREAM_MODEL || 'anthropic/claude-haiku-4.5' } : null;
++            // LOCAL TEST BUILD ONLY (zkapi-local): keep this stack up for a real zkapi-clientd built from
++            // branch local-dev. serverd takes keys from the mock OA org (the companion accepts only those),
++            // and clientd gets a Sepolia profile of this deployment, made by deployment-profile.mjs.
++            await startServer(null, { keySource: 'oa_org' });
++            // zkapi-clientd wants the latest block within 120 s of the wall clock: close the start lag.
++            await skipChain(Math.max(0, Math.floor(Date.now() / 1000) - await chainNow() - 5), 'hold: block time catches up with the wall clock');
++            const base = await readJSON(path.join(ROOT, 'zkapi-clientd/internal/zkapi/deployments/sepolia.json'));
++            const profile = clientdProfile(base, trusted, finalized, setupPins(SETUP_DIR, finalized));
++            profile.privacy_mode = { ...profile.privacy_mode, issuer_url: oaOrgUrl, verifier_url: oaOptions.verifierUrl,
++                openrouter_inference_base: `${providerUrl}/v1` };
++            profile.native_price_feed_address = feed; // clientdProfile keeps the base's (real Sepolia) feed
++            await save('clientd-sepolia.json', profile);
++            const stack = { chain_id: CHAIN_ID, rpc_url: rpcUrl, pinned_rpc_url: pinnedRpcUrl, protocol_server_url: gateUrl,
++                indexer_url: indexerUrl, provider_url: providerUrl, inference_base: `${providerUrl}/v1`, oa_org_url: oaOrgUrl,
++                verifier_url: oaOptions.verifierUrl, bundler_url: bundler.url, vault: vaultAddress, model: MODEL,
++                upstream_model: LOCAL_HOLD.upstream?.model ?? null,
++                proof_setup_dir: SETUP_DIR, walletd: path.join(opts.binDir, 'zkapi-walletd'),
++                clientd_profile: path.join(runDir, 'clientd-sepolia.json'), run_dir: runDir };
++            await save('local-stack.json', stack);
++            console.log(`HOLD: the local zkAPI stack is up.\n${json(stack)}\nCtrl+C stops it.`);
++            await new Promise(resolve => { const id = setInterval(() => { if (interrupted || fatal) { clearInterval(id); resolve(); } }, 500); });
++            throw Object.assign(new Error('stopped after hold'), { stopped: true });
++        }
+ 
+         // ---------------------------------------------------------------- client drivers
+         const config = { protocol_version: 2, chain_id: CHAIN_ID, contract_address: vaultAddress, request_charge_cap: CAP,
+diff --git a/zkapi-clientd/cmd/zkapi-clientd/main.go b/zkapi-clientd/cmd/zkapi-clientd/main.go
+index ee056e1..7c91989 100644
+--- a/zkapi-clientd/cmd/zkapi-clientd/main.go
++++ b/zkapi-clientd/cmd/zkapi-clientd/main.go
+@@ -452,6 +452,11 @@ func serveSnapshot(ctx context.Context, dir string, c, expected config.Config, o
+ 		// output into system service logs; readiness is checked by policy API.
+ 		cmd.Stdout = io.Discard
+ 		cmd.Stderr = io.Discard
++		if logPath := os.Getenv("ZKAPI_LOCAL_COMPANION_LOG"); logPath != "" { // LOCAL TEST BUILD ONLY (zkapi-local)
++			if logFile, err := os.OpenFile(logPath, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o600); err == nil {
++				cmd.Stdout, cmd.Stderr = logFile, logFile
++			}
++		}
+ 		cmd.Cancel = func() error { return cmd.Process.Signal(syscall.SIGTERM) }
+ 		cmd.WaitDelay = 5 * time.Second
+ 		if err := cmd.Start(); err != nil {
+diff --git a/zkapi-clientd/go.mod b/zkapi-clientd/go.mod
+index 2f58c21..3ae7129 100644
+--- a/zkapi-clientd/go.mod
++++ b/zkapi-clientd/go.mod
+@@ -28,3 +28,6 @@ require (
+ 	golang.org/x/sync v0.20.0 // indirect
+ 	golang.org/x/time v0.15.0 // indirect
+ )
++
++// LOCAL TEST BUILD ONLY (zkapi-local): plain HTTP to loopback in pkg/relay.
++replace github.com/OpenAnonymity/oa-chat/oa-clientd => ../third_party/oa-clientd
+diff --git a/zkapi-clientd/internal/config/config.go b/zkapi-clientd/internal/config/config.go
+index 7a0bcbd..fb59ed5 100644
+--- a/zkapi-clientd/internal/config/config.go
++++ b/zkapi-clientd/internal/config/config.go
+@@ -34,6 +34,9 @@ func DefaultVerifierURL(network string) string {
+ 	case "mainnet":
+ 		return mainnetVerifierURL
+ 	case "sepolia":
++		if local := os.Getenv("ZKAPI_LOCAL_VERIFIER_URL"); local != "" { // LOCAL TEST BUILD ONLY (zkapi-local)
++			return local
++		}
+ 		return sepoliaVerifierURL
+ 	default:
+ 		return ""
+@@ -217,7 +220,7 @@ func Validate(c Config) error {
+ 	}
+ 	for _, endpoint := range []string{c.VerifierURL} {
+ 		u, err := url.Parse(endpoint)
+-		if err != nil || u.Scheme != "https" || u.Hostname() == "" || u.User != nil || u.RawQuery != "" || u.Fragment != "" || (u.Path != "" && u.Path != "/") {
++		if err != nil || (u.Scheme != "https" && !localHTTP(u)) || u.Hostname() == "" || u.User != nil || u.RawQuery != "" || u.Fragment != "" || (u.Path != "" && u.Path != "/") {
+ 			return errors.New("verifier_url must be an HTTPS origin without credentials, query, or path")
+ 		}
+ 	}
+@@ -398,3 +401,9 @@ func syncDir(dir string) error {
+ 	defer f.Close()
+ 	return f.Sync()
+ }
++
++// localHTTP: plain HTTP to a numeric loopback address. LOCAL TEST BUILD ONLY (zkapi-local).
++func localHTTP(u *url.URL) bool {
++	ip := net.ParseIP(u.Hostname())
++	return u.Scheme == "http" && ip != nil && ip.IsLoopback()
++}
+diff --git a/zkapi-clientd/internal/zkapi/client.go b/zkapi-clientd/internal/zkapi/client.go
+index 133b5f5..41fa91d 100644
+--- a/zkapi-clientd/internal/zkapi/client.go
++++ b/zkapi-clientd/internal/zkapi/client.go
+@@ -230,9 +230,12 @@ func New(config Config) (*Client, error) {
+ 	if config.InferenceBaseURL == "" {
+ 		config.InferenceBaseURL = DefaultInferenceBaseURL
+ 	}
++	if local := localInferenceBase(); local != "" { // LOCAL TEST BUILD ONLY
++		config.InferenceBaseURL = local
++	}
+ 	config.InferenceBaseURL = strings.TrimRight(config.InferenceBaseURL, "/")
+ 	u, err := url.Parse(config.InferenceBaseURL)
+-	if err != nil || u.Scheme != "https" || u.Host == "" || u.User != nil || u.RawQuery != "" || u.Fragment != "" {
++	if err != nil || (u.Scheme != "https" && !LoopbackHTTP(u)) || u.Host == "" || u.User != nil || u.RawQuery != "" || u.Fragment != "" {
+ 		return nil, errors.New("zkAPI inference base must be an HTTPS URL without credentials, query, or fragment")
+ 	}
+ 	if config.HTTPClient == nil {
+@@ -310,6 +313,7 @@ func (c *Client) request(ctx context.Context, method, path string, body []byte)
+ 		return nil, &Error{http.StatusBadGateway, "invalid_companion_response"}
+ 	}
+ 	if response.StatusCode < 200 || response.StatusCode >= 300 {
++		localDebug("companion %s %s -> %d: %.2000s", method, path, response.StatusCode, data) // LOCAL TEST BUILD ONLY
+ 		var failure struct {
+ 			Error json.RawMessage `json:"error"`
+ 			Code  string          `json:"code"`
+diff --git a/zkapi-clientd/internal/zkapi/companion.go b/zkapi-clientd/internal/zkapi/companion.go
+index b8fe401..a06cfff 100644
+--- a/zkapi-clientd/internal/zkapi/companion.go
++++ b/zkapi-clientd/internal/zkapi/companion.go
+@@ -40,6 +40,9 @@ func CompanionCommand(ctx context.Context, config Config, companion CompanionCon
+ 	if config.InferenceBaseURL == "" {
+ 		config.InferenceBaseURL = DefaultInferenceBaseURL
+ 	}
++	if local := localInferenceBase(); local != "" { // LOCAL TEST BUILD ONLY
++		config.InferenceBaseURL = local
++	}
+ 	if companion.Binary == "" {
+ 		companion.Binary = "zkapi-walletd"
+ 	}
+@@ -93,7 +96,7 @@ func CompanionCommand(ctx context.Context, config Config, companion CompanionCon
+ 		companion.VerifierURL = deployment.Privacy.VerifierURL
+ 	}
+ 	verifier, err := url.Parse(companion.VerifierURL)
+-	if err != nil || verifier.Scheme != "https" || verifier.Host == "" || verifier.User != nil || verifier.RawQuery != "" || verifier.Fragment != "" {
++	if err != nil || (verifier.Scheme != "https" && !LoopbackHTTP(verifier)) || verifier.Host == "" || verifier.User != nil || verifier.RawQuery != "" || verifier.Fragment != "" {
+ 		return nil, errors.New("zkAPI verifier must be HTTPS")
+ 	}
+ 	manifestPath, err := writeDeploymentManifest(stateDir, manifest)
+@@ -135,6 +138,9 @@ func CompanionCommand(ctx context.Context, config Config, companion CompanionCon
+ }
+ 
+ func companionTestnetEnvironment(network, password string) []string {
++	if os.Getenv(localDeploymentEnv) != "" { // LOCAL TEST BUILD ONLY: the local server has no password gate
++		return nil
++	}
+ 	if network == "sepolia" && password != "" {
+ 		return []string{"OA_ZKAPI_TESTNET_PASSWORD=" + password}
+ 	}
+diff --git a/zkapi-clientd/internal/zkapi/deployments.go b/zkapi-clientd/internal/zkapi/deployments.go
+index da186c4..1e6889d 100644
+--- a/zkapi-clientd/internal/zkapi/deployments.go
++++ b/zkapi-clientd/internal/zkapi/deployments.go
+@@ -398,6 +398,9 @@ func pinnedDeployment(network string) (deploymentIdentity, []byte, error) {
+ 		return deploymentIdentity{}, nil, err
+ 	}
+ 	raw, err := fs.ReadFile(packagedDeployments, "deployments/"+network+".json")
++	if local, ok, localErr := localDeployment(network); ok { // LOCAL TEST BUILD ONLY
++		raw, err = local, localErr
++	}
+ 	if err != nil {
+ 		return deploymentIdentity{}, nil, errors.New("invalid packaged zkAPI deployment")
+ 	}
+@@ -474,6 +477,9 @@ func canonicalEndpoint(raw string) (string, bool) {
+ 		return "", false
+ 	}
+ 	u, err := url.Parse(raw)
++	if err == nil && LoopbackHTTP(u) { // LOCAL TEST BUILD ONLY
++		return "http://" + strings.ToLower(u.Host) + strings.TrimSuffix(u.EscapedPath(), "/"), true
++	}
+ 	if err != nil || u.Opaque != "" || !strings.EqualFold(u.Scheme, "https") || u.User != nil || u.RawQuery != "" || u.ForceQuery || u.Fragment != "" || strings.HasSuffix(u.Host, ":") {
+ 		return "", false
+ 	}
+diff --git a/zkapi-clientd/internal/zkapi/localdev.go b/zkapi-clientd/internal/zkapi/localdev.go
+new file mode 100644
+index 0000000..5c3142c
+--- /dev/null
++++ b/zkapi-clientd/internal/zkapi/localdev.go
+@@ -0,0 +1,51 @@
++// LOCAL TEST BUILD ONLY (zkapi-local, branch local-dev). Not part of zkAPI.
++//
++// Lets this client use a zkAPI deployment running on this machine (Anvil, the
++// local serverd/indexer, a mock provider), so the payment path can be tested
++// without a public deployment. Both switches are off unless set, and plain
++// HTTP is accepted only to a numeric loopback address.
++//
++//	ZKAPI_LOCAL_DEPLOYMENT       file that replaces the packaged sepolia.json
++//	ZKAPI_LOCAL_INFERENCE_BASE   replaces https://openrouter.ai/api/v1
++//	ZKAPI_LOCAL_VERIFIER_URL     replaces Sepolia's default verifier (internal/config)
++package zkapi
++
++import (
++	"fmt"
++	"net"
++	"net/url"
++	"os"
++)
++
++const (
++	localDeploymentEnv    = "ZKAPI_LOCAL_DEPLOYMENT"
++	localInferenceBaseEnv = "ZKAPI_LOCAL_INFERENCE_BASE"
++)
++
++// localDeployment returns the local manifest for Sepolia when the switch is set.
++func localDeployment(network string) ([]byte, bool, error) {
++	file := os.Getenv(localDeploymentEnv)
++	if file == "" || network != "sepolia" {
++		return nil, false, nil
++	}
++	raw, err := os.ReadFile(file)
++	return raw, true, err
++}
++
++func localInferenceBase() string { return os.Getenv(localInferenceBaseEnv) }
++
++// LoopbackHTTP reports plain HTTP to a numeric loopback address.
++func LoopbackHTTP(u *url.URL) bool {
++	if u == nil || u.Scheme != "http" || u.User != nil || u.RawQuery != "" || u.Fragment != "" {
++		return false
++	}
++	ip := net.ParseIP(u.Hostname())
++	return ip != nil && ip.IsLoopback()
++}
++
++// localDebug prints companion failures to stderr when ZKAPI_LOCAL_DEBUG is set (they can hold wallet state).
++func localDebug(format string, args ...any) {
++	if os.Getenv("ZKAPI_LOCAL_DEBUG") != "" {
++		fmt.Fprintf(os.Stderr, "LOCAL-DEBUG "+format+"\n", args...)
++	}
++}

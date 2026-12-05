@@ -1,0 +1,50 @@
+[project]
+name = "attack-framework"
+version = "0.1.0"
+description = "Red-team framework for an AI wallet access layer, run on a local chain only; plus the wallet red-team harness (src/redteam: identity, integrity and injection attacks on test chains with test keys)"
+requires-python = ">=3.12"
+dependencies = [
+    "eth-account>=0.13,<1",
+    "httpx>=0.27,<1",
+    "playwright>=1.50,<2",
+    "pydantic>=2.7,<3",
+    "pyyaml>=6,<7",
+    # The red-team harness (src/redteam) also needs these.
+    "eth-abi>=5,<7",
+    "eth-utils>=5,<7",
+    "httpx[socks]>=0.27,<1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<9"]
+
+[project.scripts]
+attack-framework = "attack_framework.cli:main"
+redteam = "redteam.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+# The harness reads its YAML, serves its page and injects its wallet stand-in from inside the package.
+redteam = ["core/data/*.yaml", "core/ui/*", "core/wallet.js", "*/data/*.yaml", "*/data/*/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "chain: needs Anvil running on the local fork RPC address",
+    "dut: starts the real dut (its demo page and model server); needs ../../source with node_modules, and uses the configured model",
+]
+
+[tool.ruff.lint]
+# `uvx ruff check src/redteam tests/test_*.py tests/conftest.py` (the harness; the attack framework keeps its own style). The defaults (pyflakes, E4/E7/E9), bugbear, blind except (each deliberate
+# catch-all says why on its noqa line), N802 (http.server's do_GET/do_POST names), and mutable class attributes.
+select = ["E4", "E7", "E9", "F", "B", "BLE", "N802", "RUF012"]
+
+[tool.uv]
+# Only resolve releases at least two weeks old, so a freshly published bad release isn't picked up.
+exclude-newer = "2026-10-25T00:00:00Z"

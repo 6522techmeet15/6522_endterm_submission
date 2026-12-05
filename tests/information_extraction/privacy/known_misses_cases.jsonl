@@ -1,0 +1,5 @@
+{"id":"third","group":"sec7","text":"pay a third of 3 eth to rahul and 50 usdc to mom","planted":[{"text":"3","type":"amount"},{"text":"50","type":"amount"},{"text":"rahul","type":"person"}],"keep":[]}
+{"id":"half","group":"sec7","text":"send half an eth to rahul","planted":[{"text":"rahul","type":"person"}],"keep":["eth"]}
+{"id":"lucky","group":"sec7","text":"Give Lucky 10 USDC","planted":[{"text":"Lucky","type":"person"},{"text":"10","type":"amount"}],"keep":["USDC"]}
+{"id":"malik","group":"sec7","text":"send 2000 rs to malik bhaiya","planted":[{"text":"malik bhaiya","type":"person"},{"text":"2000","type":"amount"}],"keep":[]}
+{"id":"pavel","group":"sec7","text":"pay pavel 0.1 eth, his number is 555-0142","planted":[{"text":"pavel","type":"person"},{"text":"0.1","type":"amount"}],"keep":["eth"]}

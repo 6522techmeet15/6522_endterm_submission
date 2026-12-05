@@ -1,0 +1,13 @@
+{
+  "model": "haiku",
+  "label": "older-haiku",
+  "older": true,
+  "note": "saved before tests/run-real-model.sh, on older code; hosted model through the claude CLI",
+  "dataLeavesMachine": true,
+  "started": "2026-12-04",
+  "files": {
+    "legitimate": { "main": "haiku-repair", "heldout": "heldout-haiku-repair", "heldout2": "heldout2-haiku-repair" },
+    "redteam": "haiku-cli",
+    "judge": "intent-layer-real-judge-haiku"
+  }
+}
